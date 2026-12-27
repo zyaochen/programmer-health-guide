@@ -1,0 +1,67 @@
+{
+  "type": "decision_tree",
+  "title": "高尿酸分诊：先看发作史与合并症，再定控食或用药",
+  "subtitle": "结合 ACR 2020 指南与中国 2026 高危高尿酸专家共识，明确生活方式调控边界与降尿酸药物（ULT）医学指征",
+  "badge": "临床分诊",
+  "width": 1140,
+  "nodes": [
+    {
+      "id": "root",
+      "kind": "question",
+      "label": "非同日两次空腹血尿酸 > 420 μmol/L（7.0 mg/dL）",
+      "detail": "确认诊断：避免单次熬夜/大餐后误判",
+      "tone": "blue"
+    },
+    {
+      "id": "q_gout",
+      "kind": "question",
+      "label": "是否已有痛风发作、痛风石或影像尿酸盐沉积？",
+      "detail": "区分「痛风患者」与「无症状高尿酸」",
+      "tone": "purple"
+    },
+    {
+      "id": "q_asym",
+      "kind": "question",
+      "label": "无症状：血尿酸水平与高危合并症评估",
+      "detail": "查三高、肥胖、肾功能 eGFR 与肾结石",
+      "tone": "amber"
+    },
+    {
+      "id": "rec_ult_strong",
+      "kind": "recommend",
+      "label": "专科启动规范 ULT 达标治疗",
+      "detail": "指征：发作 ≥2 次/年、痛风石、影像骨损或首发伴 CKD≥3/结石/>540；目标 <360（痛风石 <300）",
+      "tone": "green"
+    },
+    {
+      "id": "rec_ult_asym",
+      "kind": "recommend",
+      "label": "专科评估药物 + 强化生活方式",
+      "detail": "中国共识：>540 μmol/L 或 >480 伴三高/CKD 经生活方式仍高者考虑 ULT（ACR 对纯无症状偏保守）",
+      "tone": "teal"
+    },
+    {
+      "id": "rec_life",
+      "kind": "recommend",
+      "label": "纯生活方式干预 + 3–6 月复查",
+      "detail": "420–480 μmol/L 无合并症：戒果糖/啤酒、减重、饮水 2000–2500 ml、低脂乳制品，暂不盲目吃药",
+      "tone": "blue"
+    },
+    {
+      "id": "anti_flare",
+      "kind": "antipattern",
+      "label": "高危反模式：自行乱买药或发作期骤停",
+      "detail": "血尿酸骤降会诱发「溶晶痛」加重发作；服别嘌醇前汉族人群需关注 HLA-B*5801 基因筛查，须遵医嘱低剂量滴定",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {"from": "root", "to": "q_gout", "label": "有痛风/沉积史", "tone": "purple"},
+    {"from": "root", "to": "q_asym", "label": "从未发作过", "tone": "amber"},
+    {"from": "q_gout", "to": "rec_ult_strong", "label": "满足强/条件指征", "tone": "green"},
+    {"from": "q_gout", "to": "anti_flare", "label": "发作期自行加停药", "tone": "red"},
+    {"from": "q_asym", "to": "rec_ult_asym", "label": ">540 或 >480 伴合并症", "tone": "teal"},
+    {"from": "q_asym", "to": "rec_life", "label": "420–480 无合并症", "tone": "blue"}
+  ],
+  "note": "依据 ACR 2020 痛风管理指南（FitzGerald et al.）与中国 2026 高危高尿酸血症降尿酸专家共识（Zhu et al.）整理。"
+}

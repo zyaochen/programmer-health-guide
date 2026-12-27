@@ -1,0 +1,34 @@
+{
+  "type": "spacetime",
+  "title": "早午两杯各 150 mg 咖啡因到 23:00 最高残留 107 mg",
+  "subtitle": "一级指数消除 C(t)=C0·2^(-t/t1/2) 在 CYP1A2 快(4h) / 均(5h) / 慢(7h) 三档半衰期下的全天时序",
+  "badge": "药代时序",
+  "width": 1140,
+  "lane_height": 106,
+  "nodes": [
+    {"id": "intake", "label": "饮品输入", "role": "早+午各 150 mg", "tone": "amber", "icon": "bolt"},
+    {"id": "fast", "label": "快代谢 (4h)", "role": "CYP1A2 强活性", "tone": "green", "icon": "clock"},
+    {"id": "mean", "label": "均值代谢 (5h)", "role": "健康成人平均", "tone": "blue", "icon": "clock"},
+    {"id": "slow", "label": "慢代谢 (7h)", "role": "慢型/避孕药等", "tone": "red", "icon": "crash"}
+  ],
+  "events": [
+    {"node": "intake", "t": 0.9, "label": "09:30 早杯 150 mg", "tone": "amber", "kind": "dot", "pos": "above"},
+    {"node": "intake", "t": 4.8, "label": "15:00 午杯 150 mg", "tone": "amber", "kind": "dot", "pos": "above"},
+    {"node": "intake", "t": 6.6, "label": "17:00 奶茶陷阱 170 mg", "tone": "red", "kind": "crash", "pos": "above"},
+    {"node": "fast", "t": 9.1, "label": "23:00 余 52.0 mg", "tone": "green", "kind": "commit", "pos": "above"},
+    {"node": "mean", "t": 9.1, "label": "23:00 余 72.6 mg", "tone": "blue", "kind": "dot", "pos": "above"},
+    {"node": "slow", "t": 9.1, "label": "23:00 余 107.3 mg", "tone": "red", "kind": "crash", "pos": "above"},
+    {"node": "mean", "t": 3.4, "label": "仅早杯到23:00仅余23.1mg", "tone": "teal", "kind": "commit", "pos": "below"},
+    {"node": "slow", "t": 5.2, "label": "慢代谢长尾：早杯叠加午杯", "tone": "red", "kind": "dot", "pos": "below"}
+  ],
+  "messages": [
+    {"from": "intake", "to": "fast", "t1": 0.9, "t2": 2.0, "label": "09:30 入血 150 mg", "tone": "green"},
+    {"from": "intake", "to": "mean", "t1": 4.8, "t2": 5.8, "label": "15:00 叠加 150 mg", "tone": "blue"},
+    {"from": "intake", "to": "slow", "t1": 6.6, "t2": 7.8, "label": "若17:00喝奶茶 -> 133.3 mg", "tone": "red", "dashed": true}
+  ],
+  "callouts": [
+    {"node": "fast", "t": 5.8, "text": "快代谢 23:00 残余 52.0 mg（早 14.5 + 午 37.5）", "side": "top", "tone": "green"},
+    {"node": "slow", "t": 3.0, "text": "慢代谢 23:00 残余 107.3 mg，约等于睡前喝一整杯标准咖啡", "side": "bottom", "tone": "red"}
+  ],
+  "note": "依据 IOM (2001, NBK223808) 半衰期 1.5–9.5 h（均值 ~5 h）、Nehlig (2018) 及 calc/06.py 精确复算绘制。"
+}

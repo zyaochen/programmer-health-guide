@@ -1,0 +1,32 @@
+{
+  "type": "state_machine",
+  "title": "睡眠限制先压卧床推高 SE 至 85%，再逐周放宽",
+  "subtitle": "以 32 岁慢性失眠程序员（基线 TIB 8.5 h / TST 6.0 h / SE 70.6%）为例的 CBT-I 滴定闭环",
+  "badge": "CBT-I 状态机",
+  "width": 1140,
+  "row_height": 170,
+  "states": [
+    {"id": "base", "label": "基线低效卧床", "sub": "23:00–07:30 / SE 70.6%", "row": 0, "col": 0, "tone": "red", "icon": "crash"},
+    {"id": "init", "label": "初始窗口压缩", "sub": "01:00–07:00 / TIB 6.0 h", "row": 0, "col": 1, "tone": "amber", "icon": "clock"},
+    {"id": "expand", "label": "达标逐周扩窗", "sub": "SE ≥ 85% -> +15 min", "row": 0, "col": 2, "tone": "green", "icon": "crown"},
+    {"id": "tighten", "label": "低效回缩保护", "sub": "SE < 80% -> −15 min", "row": 1, "col": 0, "tone": "purple", "icon": "bolt"},
+    {"id": "hold", "label": "平台观察保持", "sub": "80% ≤ SE < 85% -> 维持", "row": 1, "col": 1, "tone": "blue", "icon": "clock"},
+    {"id": "stable", "label": "稳态高效睡眠", "sub": "第6周后 23:45–07:00 / 89.3%", "row": 1, "col": 2, "tone": "teal", "icon": "zzz"}
+  ],
+  "transitions": [
+    {"from": "base", "to": "init", "label": "14天日志定初始TIB", "tone": "amber"},
+    {"from": "init", "to": "expand", "label": "第1–2周 SE≥87.5%", "tone": "green", "curve": -22},
+    {"from": "expand", "to": "hold", "label": "第3周 83.3% 暂停", "tone": "blue", "curve": -24},
+    {"from": "hold", "to": "expand", "label": "第4周 88.5% 恢复", "tone": "green", "curve": -24},
+    {"from": "init", "to": "tighten", "label": "若 SE < 80%", "tone": "purple", "style": "dashed"},
+    {"from": "tighten", "to": "hold", "label": "巩固回升", "tone": "purple", "style": "dashed"},
+    {"from": "expand", "to": "stable", "label": "第5–6周 88.9%→89.3%", "tone": "teal"}
+  ],
+  "guards_title": "CBT-I 睡眠限制安全护栏（Safety Guards）",
+  "guards": [
+    "硬底线：初始与回缩后的在床总时长 TIB 绝不低于 5.0 小时（300 min），避免过度剥夺诱发日间事故",
+    "固定锚点：无论昨晚几点睡着，每天起床时间锁定不变（如 07:00），周末亦不后移超过 1 小时",
+    "医学禁忌：双相情感障碍、癫痫、重度日间嗜睡或需高危驾驶/机械作业者，须在睡眠专科医生指导下实施"
+  ],
+  "note": "依据 Edinger et al. (AASM 2021)、Trauer et al. (2015)、Kyle et al. (Lancet HABIT 2023) 与 calc/06.py 算例绘制。"
+}

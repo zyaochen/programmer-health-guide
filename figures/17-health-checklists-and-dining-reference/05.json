@@ -1,0 +1,27 @@
+{
+  "type": "state_machine",
+  "title": "推翻12条高频伪科普，把情绪焦虑迁回循证稳态",
+  "subtitle": "从网络段子诱发的极端试错与无效消费，收敛到可复算、可持续的长期生理协议",
+  "badge": "循证纠偏",
+  "width": 1140,
+  "row_height": 182,
+  "states": [
+    {"id": "myth", "label": "伪科普误区态", "sub": "断碳/暴汗/怕喝水/禁豆类/信蓝光镜与21天", "row": 0, "col": 0, "tone": "red", "icon": "crash"},
+    {"id": "audit", "label": "循证核校态", "sub": "核查RCT与大队列：Pontzer/DIETFITS/Cochrane", "row": 0, "col": 1, "tone": "blue", "icon": "clock"},
+    {"id": "stable", "label": "低摩擦稳态", "sub": "周预算+66天渐近+每30m微中断+精准分龄体检", "row": 1, "col": 1, "tone": "green", "icon": "crown"},
+    {"id": "drift", "label": "加班波动/破窗态", "sub": "聚餐跳秤+1.9kg或连熬夜漏练，易触发自责放弃", "row": 1, "col": 0, "tone": "amber", "icon": "bolt"}
+  ],
+  "transitions": [
+    {"from": "myth", "to": "audit", "label": "用剂量与机制验伪", "tone": "blue", "curve": -22},
+    {"from": "audit", "to": "stable", "label": "12条纠偏落地为默认项", "tone": "green", "curve": 28},
+    {"from": "stable", "to": "drift", "label": "大促/发版/社交冲击", "tone": "amber", "curve": 36},
+    {"from": "drift", "to": "stable", "label": "Never Miss Twice+MVH", "tone": "green", "curve": 36},
+    {"from": "drift", "to": "myth", "label": "若转向绝食/神药/喝酒助眠", "tone": "red", "style": "dashed", "curve": -32}
+  ],
+  "guards_title": "全书 12 条纠偏不变量守卫（Evidence Guards）",
+  "guards": [
+    "能量与营养：20-60岁代谢稳、断碳非唯一解、肾排0.5-1.0L/h、西瓜看GL、植物嘌呤不致痛风、84%脂肪靠呼气排出",
+    "作息运动与体检：蓝光镜无效、周末狂睡难清债、习惯中位66天、单跑30m难抵久坐10h、酒精毁REM、拒绝CA19-9普筛"
+  ],
+  "note": "纠偏的核心不是增加禁忌清单，而是撤销无效内耗，把有限注意力聚焦到高证据杠杆。"
+}

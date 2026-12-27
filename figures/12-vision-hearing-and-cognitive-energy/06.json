@@ -1,0 +1,78 @@
+{
+  "type": "log_tape",
+  "title": "三段九十分钟深潜配离线休息，胜过全天碎片救火",
+  "subtitle": "8 小时（480 分钟）工作日槽位与课间恢复方式对照：真离线恢复 vs 刷手机假休息",
+  "badge": "超日排程",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 8 小时工作日槽位：随机打断碎片日 vs 3 × 90 分钟超日节律排程",
+      "replicas": [
+        {
+          "label": "超日排程",
+          "role": "4.5h 深潜 + 2.75h 批处理",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 6,
+          "entries": [
+            {"idx": 1, "cmd": "深潜 90m", "state": "committed"},
+            {"idx": 2, "cmd": "离线 15m", "state": "committed"},
+            {"idx": 3, "cmd": "深潜 90m", "state": "committed"},
+            {"idx": 4, "cmd": "离线 15m", "state": "committed"},
+            {"idx": 5, "cmd": "深潜 90m", "state": "committed"},
+            {"idx": 6, "cmd": "消息批处理", "state": "committed"}
+          ]
+        },
+        {
+          "label": "碎片救火",
+          "role": "6 次打断 / 耗 169.5m",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "编码 44m", "state": "committed"},
+            {"idx": 2, "cmd": "IM 打断", "state": "conflict"},
+            {"idx": 3, "cmd": "重载 23m", "state": "conflict"},
+            {"idx": 4, "cmd": "编码 44m", "state": "committed"},
+            {"idx": 5, "cmd": "弹窗插队", "state": "conflict"},
+            {"idx": 6, "cmd": "加班补坑", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "3 × (90m 深潜 + 15m 离线) 锁定 270 min 高纯度输出并留出 165 min 集中回消息开会，避免碎片化内耗"
+    },
+    {
+      "label": "(b) 10–15 分钟工间休息质量：离线走动远眺 vs 刷短视频信息流",
+      "replicas": [
+        {
+          "label": "真离线恢复",
+          "role": "走动 / 远眺 / 补水",
+          "icon": "zzz",
+          "tone": "blue",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "离屏 6 米远眺", "state": "committed"},
+            {"idx": 2, "cmd": "轻步走 5m", "state": "committed"},
+            {"idx": 3, "cmd": "活力 d=0.36", "state": "committed"},
+            {"idx": 4, "cmd": "疲劳 d=0.35", "state": "committed"}
+          ]
+        },
+        {
+          "label": "刷手机假歇",
+          "role": "持续占视觉与注意",
+          "icon": "crash",
+          "tone": "amber",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "坐着刷信息流", "state": "committed"},
+            {"idx": 2, "cmd": "眨眼仍偏低", "state": "conflict"},
+            {"idx": 3, "cmd": "耗竭 330.5s", "state": "conflict"},
+            {"idx": 4, "cmd": "返工变慢", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "Albulescu (2022) 证实微休息提活力降疲劳；Kang (2019) 证实刷手机后继任务耗时 330.5 vs 277.1 s"
+    }
+  ],
+  "note": "依据 van der Veen & Gerkema (2024) 超日节律、Albulescu et al. (2022) 与 Kang & Kurtzberg (2019) 绘制。"
+}

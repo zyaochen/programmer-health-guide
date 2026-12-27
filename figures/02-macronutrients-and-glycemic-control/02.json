@@ -1,0 +1,34 @@
+{
+  "type": "spacetime",
+  "title": "先蔬菜蛋白再主食，压平餐后血糖峰值与午后犯困",
+  "subtitle": "同为 628 kcal 等热量餐（Shukla 2015），调换进食顺序即可把 0–120 min 血糖曲线下面积压低 73%",
+  "badge": "餐后时序",
+  "width": 1140,
+  "lane_height": 98,
+  "nodes": [
+    {"id": "gut", "label": "消化道", "role": "胃排空与吸收速率", "tone": "teal", "icon": "clock"},
+    {"id": "endo", "label": "胰腺与肠道", "role": "胰岛素 / GLP-1", "tone": "purple", "icon": "bolt"},
+    {"id": "blood", "label": "餐后血糖", "role": "30 / 60 / 120 min", "tone": "blue", "icon": "crown"},
+    {"id": "brain", "label": "大脑觉醒网", "role": "色氨酸 / 食欲素", "tone": "amber", "icon": "zzz"}
+  ],
+  "events": [
+    {"node": "gut", "t": 0.5, "kind": "dot", "label": "对照组：先吃精制碳水", "pos": "above", "tone": "red"},
+    {"node": "blood", "t": 2.2, "kind": "crash", "label": "60m 峰值 199.4 mg/dL (11.07 mmol/L)", "pos": "below", "tone": "red"},
+    {"node": "brain", "t": 3.5, "t2": 4.7, "kind": "gc_pause", "label": "14:00 午后犯困窗口", "pos": "above", "tone": "red"},
+    {"node": "gut", "t": 5.5, "kind": "dot", "label": "干预组：先菜+蛋白，15m 后主食", "pos": "above", "tone": "green"},
+    {"node": "blood", "t": 7.6, "kind": "commit", "label": "60m 压至 125.6 mg/dL (-37%)", "pos": "below", "tone": "green"},
+    {"node": "brain", "t": 9.1, "kind": "dot", "label": "血糖平稳，专注力延续", "pos": "above", "tone": "green"}
+  ],
+  "messages": [
+    {"from": "gut", "to": "blood", "t1": 0.8, "t2": 1.9, "label": "快速排空入血", "tone": "red"},
+    {"from": "blood", "to": "endo", "t1": 2.3, "t2": 3.0, "label": "高胰岛素脉冲 (125.4 uIU/mL)", "tone": "red"},
+    {"from": "endo", "to": "brain", "t1": 3.1, "t2": 3.8, "label": "Trp:LNAA 升高 + 抑制食欲素", "tone": "amber"},
+    {"from": "gut", "to": "endo", "t1": 5.7, "t2": 6.5, "label": "刺激 GLP-1 上升并延缓胃排空", "tone": "green"},
+    {"from": "gut", "to": "blood", "t1": 6.8, "t2": 7.5, "label": "主食后吃，葡萄糖缓释入血", "tone": "green"},
+    {"from": "blood", "to": "brain", "t1": 7.9, "t2": 8.9, "label": "血糖 iAUC 降 73% / 胰岛素降 48.5%", "tone": "green"}
+  ],
+  "callouts": [
+    {"node": "brain", "t": 5.8, "text": "落地动作：不减总热量，先把每餐头 5–10 分钟留给半盘绿叶菜与瘦肉蛋豆，再动米面主食。", "side": "bottom", "tone": "green"}
+  ],
+  "note": "数据依据 Shukla et al. (Diabetes Care 2015, n=11; BMJ Open DRC 2017, n=16) 及 Afaghi et al. (AJCN 2007)。"
+}

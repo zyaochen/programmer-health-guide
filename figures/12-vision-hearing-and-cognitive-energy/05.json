@@ -1,0 +1,30 @@
+{
+  "type": "spacetime",
+  "title": "六次即时消息打断可吞噬约三成工作日深度工时",
+  "subtitle": "单次 5 分钟消息插队叠加 15–23 分钟注意力残余恢复，让高负荷编程退化为焦虑救火",
+  "badge": "打断时序",
+  "width": 1120,
+  "lane_height": 96,
+  "nodes": [
+    {"id": "im", "label": "IM / 告警源", "role": "随机打断流", "tone": "red", "icon": "bolt"},
+    {"id": "wm", "label": "工作记忆", "role": "20% 静息能耗", "tone": "blue", "icon": "crown"},
+    {"id": "ctx", "label": "代码心智模型", "role": "调用栈与状态", "tone": "teal", "icon": "clock"},
+    {"id": "stress", "label": "压力与皮质醇", "role": "代偿提速负载", "tone": "amber", "icon": "crash"}
+  ],
+  "events": [
+    {"node": "ctx", "t": 1.0, "kind": "dot", "label": "已进入深度编码", "tone": "green"},
+    {"node": "wm", "t": 3.0, "t2": 4.3, "kind": "gc_pause", "label": "处理消息 5 min", "pos": "above", "tone": "amber"},
+    {"node": "ctx", "t": 4.5, "t2": 8.0, "kind": "gc_pause", "label": "注意力残余 / 重载 15–23 min", "pos": "above", "tone": "purple"},
+    {"node": "stress", "t": 8.8, "kind": "crash", "label": "刚复原又遇下次弹窗", "tone": "red"}
+  ],
+  "messages": [
+    {"from": "im", "to": "wm", "t1": 2.3, "t2": 2.9, "label": "@全员 弹窗插队", "tone": "red"},
+    {"from": "wm", "to": "ctx", "t1": 3.0, "t2": 3.8, "label": "上下文被逐出缓存", "tone": "amber", "dashed": true},
+    {"from": "wm", "to": "stress", "t1": 4.8, "t2": 6.2, "label": "加速代偿 -> 挫败与紧迫感", "tone": "red"},
+    {"from": "im", "to": "wm", "t1": 8.2, "t2": 8.8, "label": "第 2 次打断", "tone": "red", "dashed": true}
+  ],
+  "callouts": [
+    {"node": "stress", "t": 5.0, "text": "日均 6 次打断：纯恢复耗 90–139.5 min，含直接处理共吞噬 2.00–2.83 h（占 8h 的 25%–35.3%）。", "side": "bottom", "tone": "amber"}
+  ],
+  "note": "依据 Raichle & Gusnard (2002)、Leroy (2009) 注意力残余及 Mark et al. (CHI 2005, CHI 2008) 打断成本绘制。"
+}

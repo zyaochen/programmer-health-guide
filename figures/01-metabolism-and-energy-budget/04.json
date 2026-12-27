@@ -1,0 +1,27 @@
+{
+  "type": "state_machine",
+  "title": "摄入落在 BMR 与 TDEE 之间可保肌，跌破触发降载",
+  "subtitle": "用系统容量控制视角看能量稳态、温和减脂窗口与极端节食引发的代谢适应回路",
+  "badge": "能量状态机",
+  "width": 1120,
+  "row_height": 184,
+  "states": [
+    {"id": "surplus", "label": "长期能量盈余", "sub": "摄入 > TDEE，脂肪持续扩容", "row": 0, "col": 0, "tone": "amber", "icon": "bolt"},
+    {"id": "window", "label": "可持续减脂窗口", "sub": "BMR ≤ 摄入 ≤ TDEE - 300~500", "row": 0, "col": 1, "tone": "green", "icon": "crown"},
+    {"id": "crash", "label": "极端节食降载", "sub": "摄入 < BMR（如 1200 kcal/d）", "row": 1, "col": 0, "tone": "red", "icon": "crash"},
+    {"id": "steady", "label": "动态能量稳态", "sub": "摄入 ≈ TDEE，体重进入新平衡", "row": 1, "col": 1, "tone": "blue", "icon": "clock"}
+  ],
+  "transitions": [
+    {"from": "surplus", "to": "window", "label": "提 NEAT + 设 300–500 缺口", "tone": "green", "curve": -22},
+    {"from": "window", "to": "steady", "label": "随体重下降趋近新平衡", "tone": "blue", "curve": 28},
+    {"from": "surplus", "to": "crash", "label": "盲目断食压低热量", "tone": "red", "curve": -54},
+    {"from": "crash", "to": "surplus", "label": "RMR/NEAT 下调后反弹", "tone": "red", "style": "dashed", "curve": -54},
+    {"from": "crash", "to": "window", "label": "回补蛋白与热量脱离降载", "tone": "teal", "curve": 18}
+  ],
+  "guards_title": "能量窗口护栏（Energy Budget Guards）",
+  "guards": [
+    "动态衰减规律（Hall, Lancet 2011）：每永久减少 100 kJ/d（约 24 kcal/d）最终减重约 1 kg，半衰期约 1 年，绝非 7700 kcal/kg 直线",
+    "极端降载代价（Fothergill/Hall, Obesity 2016）：30 周激进减重后 6 年，受试者实测 RMR 仍较预期偏低约 500 kcal/d"
+  ],
+  "note": "先提 NEAT 拉高 TDEE，再切温和缺口，使摄入自然落在 BMR 之上。"
+}

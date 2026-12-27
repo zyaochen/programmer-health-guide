@@ -1,0 +1,39 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "代谢四高同源于内脏脂肪、果糖与高钠久坐输入",
+  "subtitle": "脂肪肝、高尿酸、血脂异常与高血压不是四起独立故障，而是同一条代谢过载链路上的四个下游告警",
+  "badge": "四高耦合",
+  "width": 1120,
+  "body_height": 500,
+  "nodes": [
+    {"id": "ir", "label": "内脏脂肪与胰岛素抵抗", "tag": "核心上游根因", "angle": -90, "tone": "red", "icon": "crash"},
+    {"id": "masld", "label": "MASLD 脂肪肝", "tag": "减重 5%–10% 逆转", "angle": -18, "tone": "amber", "icon": "bolt"},
+    {"id": "ua", "label": "高尿酸与痛风", "tag": ">420 μmol/L 预警", "angle": 54, "tone": "purple", "icon": "crash"},
+    {"id": "lipid", "label": "血脂异常", "tag": "高 TG/低 HDL 或高 LDL", "angle": 126, "tone": "blue", "icon": "clock"},
+    {"id": "bp", "label": "高血压前期/高血压", "tag": "高钠低钾血管收缩", "angle": 198, "tone": "teal", "icon": "bolt"}
+  ],
+  "groups": [
+    {"label": "肝脏果糖-脂质-尿酸共通路", "members": ["ir", "masld", "ua", "lipid"], "tone": "amber"},
+    {"label": "血管与肾脏协同损伤", "members": ["ir", "ua", "bp"], "tone": "red"}
+  ],
+  "edges": [
+    {"from": "ir", "to": "masld", "label": "DNL 脂肪沉积", "tone": "amber", "curve": 16},
+    {"from": "ir", "to": "lipid", "label": "VLDL/TG 升高", "tone": "blue", "curve": -16},
+    {"from": "ir", "to": "ua", "label": "肾排尿酸受抑", "tone": "purple", "curve": 14},
+    {"from": "ua", "to": "bp", "label": "内皮功能受损", "tone": "red", "dashed": true, "curve": 18}
+  ],
+  "side_notes": [
+    {
+      "title": "瘦子同样会中招",
+      "text": "全球 NAFLD 中 40.8% 为非肥胖、19.2% 为瘦型（亚洲 BMI < 23）；肚腩内脏脂与含果糖饮料即可引爆脂肪肝。",
+      "tone": "amber"
+    },
+    {
+      "title": "一揽子减载收益最高",
+      "text": "同步减重 5%–10%、戒含糖饮与酒精、把外卖盐从 10.7 g 压到 < 5 g，能同时撬动四张体检单。",
+      "tone": "green"
+    }
+  ],
+  "note": "依据 EASL (2024)、Ye (2020)、Hannou (2018)、Jensen (2018) 与 ACC/AHA (2017) 代谢协同机制绘制。"
+}

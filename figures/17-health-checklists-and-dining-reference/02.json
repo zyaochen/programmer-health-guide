@@ -1,0 +1,76 @@
+{
+  "type": "log_tape",
+  "title": "22项核心动作按日周季年分层，收敛全书192条清单",
+  "subtitle": "高频靠环境默认项自动触发，低频靠日历事件定点审计，不靠意志力硬扛",
+  "badge": "四级节奏",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 高频底座：每日 8 项自动槽位 + 每周 6 项均值回归窗口",
+      "replicas": [
+        {
+          "label": "每日 8 项",
+          "role": "默认项自动触发",
+          "icon": "clock",
+          "tone": "green",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "3大杯水+先菜肉", "state": "committed"},
+            {"idx": 2, "cmd": "14点停咖啡因", "state": "committed"},
+            {"idx": 3, "cmd": "30-45m微中断", "state": "committed"},
+            {"idx": 4, "cmd": "20-20-20与60/60", "state": "committed"},
+            {"idx": 5, "cmd": "30s叹息+固定晨光", "state": "committed"}
+          ]
+        },
+        {
+          "label": "每周 6 项",
+          "role": "趋势校准与训练",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "7日均重+腰围", "state": "committed"},
+            {"idx": 2, "cmd": "周预算均值回归", "state": "committed"},
+            {"idx": 3, "cmd": "150m Z2/零食动", "state": "committed"},
+            {"idx": 4, "cmd": "2x35m全身抗阻", "state": "committed"},
+            {"idx": 5, "cmd": "周末<=+1h+SRR", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "85% 履约率（不连漏两天）年累 310 有效健康日，远胜追求 100% 在第 21 天崩盘"
+    },
+    {
+      "label": "(b) 低频观测：每季 4 项系统盘点 + 每年 4 项体检巡检",
+      "replicas": [
+        {
+          "label": "每季 4 项",
+          "role": "90 天架构复核",
+          "icon": "crown",
+          "tone": "purple",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "工位几何复核", "state": "committed"},
+            {"idx": 2, "cmd": "PHQ-9/GAD-7", "state": "committed"},
+            {"idx": 3, "cmd": "RHR/HRV基线", "state": "committed"},
+            {"idx": 4, "cmd": "66天链条调优", "state": "committed"}
+          ]
+        },
+        {
+          "label": "每年 4 项",
+          "role": "年度体检与防线",
+          "icon": "crown",
+          "tone": "amber",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "分龄体检清单", "state": "committed"},
+            {"idx": 2, "cmd": "3-5年纵向曲线", "state": "committed"},
+            {"idx": 3, "cmd": "检前72h防污染", "state": "committed"},
+            {"idx": 4, "cmd": "牙科/眼底/疫苗", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "每条核心项均回链至 HLT-01 至 HLT-16 对应正文，按需下钻原理解释与实操细节"
+    }
+  ],
+  "note": "全书 16 章每章 12 条 Runbook（共 192 条）按执行周期折叠为 8 + 6 + 4 + 4 = 22 个核心检查点。"
+}

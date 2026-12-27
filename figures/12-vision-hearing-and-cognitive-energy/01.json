@@ -1,0 +1,37 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "视觉、听力与专注力共用有限的日内恢复配额",
+  "subtitle": "程序员 8 小时工位感官系统拓扑：泪膜刷新、声压剂量与超日节律三条防线相互耦合",
+  "badge": "感官架构",
+  "body_height": 480,
+  "nodes": [
+    {"id": "tear", "label": "泪膜与睑板腺", "tag": "盯屏仅 5 次/分", "angle": -90, "tone": "blue", "icon": "clock"},
+    {"id": "lens", "label": "睫状肌调节", "tag": "20-20-20 卸载", "angle": -18, "tone": "teal", "icon": "bolt"},
+    {"id": "cochlea", "label": "内耳毛细胞", "tag": "NIOSH 3 dB 剂量", "angle": 54, "tone": "amber", "icon": "crash"},
+    {"id": "canal", "label": "外耳道微环境", "tag": "60/60 摘机透气", "angle": 126, "tone": "purple", "icon": "clock"},
+    {"id": "pfc", "label": "前额叶认知池", "tag": "90 分超日节律", "angle": 198, "tone": "green", "icon": "crown"}
+  ],
+  "groups": [
+    {"label": "视觉与近距光学负荷", "members": ["tear", "lens", "pfc"], "tone": "blue"},
+    {"label": "声学隔离与认知恢复", "members": ["cochlea", "canal", "pfc"], "tone": "green"}
+  ],
+  "edges": [
+    {"from": "pfc", "to": "tear", "label": "高专注压低眨眼", "tone": "red", "dashed": true, "curve": 18},
+    {"from": "cochlea", "to": "pfc", "label": "ANC 降噪降音量", "tone": "green", "curve": -18},
+    {"from": "lens", "to": "tear", "label": "远眺叠加完整眨眼", "tone": "teal", "curve": 16}
+  ],
+  "side_notes": [
+    {
+      "title": "感官过载的共同根因",
+      "text": "连续盯屏同时压低眨眼频次、推高睫状肌紧张并拉长耳机佩戴时长，靠单一装备难以兜底。",
+      "tone": "amber"
+    },
+    {
+      "title": "最小干预杠杆",
+      "text": "20-20-20 全天仅耗 8 分钟；ANC 降音量可让通勤声压剂量降 25 倍；90 分钟块后离线 15 分钟重启注意力。",
+      "tone": "green"
+    }
+  ],
+  "note": "依据 Sheppard & Wolffsohn (2018)、NIOSH (1998/2023)、WHO-ITU H.870 (2019) 与 Raichle & Gusnard (2002) 绘制。"
+}

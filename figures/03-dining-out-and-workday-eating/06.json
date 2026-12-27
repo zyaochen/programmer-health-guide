@@ -1,0 +1,29 @@
+{
+  "type": "decision_tree",
+  "title": "13 类外食通用点菜四步法：先看烹调与蘸料再控主食",
+  "subtitle": "把火锅、烤肉、日料、中餐、快餐、街边小吃等 13 类外食压缩为一套 30 秒点菜分流规则",
+  "badge": "点菜决策",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "第 1 步看烹调：是否裹粉油炸或红烧糖醋？"},
+    {"id": "a1", "kind": "recommend", "label": "切换低油基底与烹调", "detail": "选清蒸/白灼/烤瘦肉/清汤番茄冬阴功锅底；过油菜先涮清汤再吃", "tone": "green"},
+    {"id": "q2", "kind": "question", "label": "第 2 步查蘸料：是否含麻酱、沙茶或蛋黄酱？"},
+    {"id": "a2", "kind": "recommend", "label": "换蒜泥酱油或油醋干料", "detail": "蒜泥小米辣海鲜酱油（49 kcal）替 50 g 麻酱（296 kcal），单碗省 ~247 kcal", "tone": "blue"},
+    {"id": "q3", "kind": "question", "label": "第 3 步控主食：菜里是否含土豆粉条等淀粉？"},
+    {"id": "a3", "kind": "recommend", "label": "先菜肉垫底，主食不叠加", "detail": "低能密清汤/绿叶菜开场增强饱腹，熟米饭或面点封顶 150 g 且不双碳水叠加", "tone": "teal"},
+    {"id": "q4", "kind": "question", "label": "第 4 步拦液体：佐餐是否含糖饮品或连喝多杯酒？"},
+    {"id": "a4", "kind": "recommend", "label": "改无糖茶/美式/白水", "detail": "13 类外食绿灯组合比红灯组合单顿平均省 696 kcal（515 vs 1212 kcal）", "tone": "green"},
+    {"id": "anti", "kind": "antipattern", "label": "高频反模式：红锅 + 麻酱 + 酥肉油条 + 酸梅汤/啤酒", "detail": "单顿轻松突破 1400–1850 kcal 且钠超 3000 mg，一餐吃掉全天 80% 预算", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "a1", "label": "是（高油红灯）", "tone": "green"},
+    {"from": "q1", "to": "q2", "label": "否 / 已选低油", "tone": "blue"},
+    {"from": "q2", "to": "a2", "label": "是（高脂酱料）", "tone": "blue"},
+    {"from": "q2", "to": "q3", "label": "否 / 已控蘸料", "tone": "teal"},
+    {"from": "q3", "to": "a3", "label": "是（隐形淀粉）", "tone": "teal"},
+    {"from": "q3", "to": "q4", "label": "否 / 结构清晰", "tone": "blue"},
+    {"from": "q4", "to": "a4", "label": "是（含糖或饮酒）", "tone": "green"},
+    {"from": "q4", "to": "anti", "label": "四关全放行", "tone": "red"}
+  ],
+  "note": "依据 Rolls (2017) 低能密前置饱腹规律、USDA FDC 核校数据与 13 类场景单顿复算（calc/03.py）绘制。"
+}

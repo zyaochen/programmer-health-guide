@@ -1,0 +1,72 @@
+{
+  "type": "log_tape",
+  "title": "八成弹性履约与大杯低摩擦模型大幅跑赢完美主义",
+  "subtitle": "两帧对比展示工位饮水摩擦工程与 365 天习惯复利的真实数量级差距",
+  "badge": "履约对比纸带",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 日饮 1,950 ml 摩擦工程：3×650 ml 固定锚点（全达标 85.7%）vs 10×200 ml 纸杯（19.7%）",
+      "replicas": [
+        {
+          "label": "650ml 大杯",
+          "role": "3 次 / 1.5 min",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 3,
+          "entries": [
+            {"idx": 1, "cmd": "到岗 650ml", "state": "committed"},
+            {"idx": 2, "cmd": "午后 650ml", "state": "committed"},
+            {"idx": 3, "cmd": "三点 650ml", "state": "committed"}
+          ]
+        },
+        {
+          "label": "200ml 纸杯",
+          "role": "10 次 / 15 min",
+          "icon": "crash",
+          "tone": "amber",
+          "commit_idx": 2,
+          "entries": [
+            {"idx": 1, "cmd": "跑茶水间×7", "state": "committed"},
+            {"idx": 2, "cmd": "写码忘喝×3", "state": "conflict"},
+            {"idx": 3, "cmd": "下班欠 550ml", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "装水摩擦次数直降 70%（10 次→3 次）；繁忙日全达标概率 61.4% vs 2.8%，绑定情境后升至 85.7%（期望 1,852 ml）"
+    },
+    {
+      "label": "(b) 365 天健康习惯槽位：80% 弹性+MVH（292 天 / 115.6 h）vs 完美主义第 3 周崩盘（17 天 / 12.8 h）",
+      "replicas": [
+        {
+          "label": "80% 弹性派",
+          "role": "292 天 / 年",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "稳过 66d 平台", "state": "committed"},
+            {"idx": 2, "cmd": "全年 219d 标准", "state": "committed"},
+            {"idx": 3, "cmd": "高压 73d MVH", "state": "committed"},
+            {"idx": 4, "cmd": "容错跳过 73d", "state": "committed"}
+          ]
+        },
+        {
+          "label": "完美主义派",
+          "role": "17 天 / 年",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "前17d硬扛", "state": "committed"},
+            {"idx": 2, "cmd": "第18d破窗", "state": "conflict"},
+            {"idx": 3, "cmd": "自责停摆", "state": "conflict"},
+            {"idx": 4, "cmd": "年仅12.8h", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "80% 弹性派全年有效日是完美主义崩盘的 17.2 倍（是 3 次周一重启 42 天的 7.0 倍），累计有效训练时长多 9.1 倍"
+    }
+  ],
+  "note": "所有次数、概率与时长均由标准库复算脚本 calc/13.py 生成，与正文第 2、3、5 章表格口径完全一致。"
+}

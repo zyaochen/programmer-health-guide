@@ -1,0 +1,78 @@
+{
+  "type": "log_tape",
+  "title": "减脂期蛋白质拉到 1.2 至 1.6 g/kg，保肌又增热效应",
+  "subtitle": "以 75 kg 程序员为例（RDA 仅 60 g），同样 1800 kcal 不同宏量切分的 TEF 与三餐手掌槽位对比",
+  "badge": "营养槽位",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 同为 1800 kcal/d 减脂摄入：高精制碳水外卖结构 vs 高蛋白均衡结构",
+      "replicas": [
+        {
+          "label": "高精碳外卖",
+          "role": "12%P · 60%C · 28%F",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 3,
+          "entries": [
+            {"idx": 1, "cmd": "蛋白 54.0 g", "state": "conflict"},
+            {"idx": 2, "cmd": "碳水 270.0 g", "state": "normal"},
+            {"idx": 3, "cmd": "脂肪 56.0 g", "state": "normal"},
+            {"idx": 4, "cmd": "TEF 142.6 kcal", "state": "conflict"},
+            {"idx": 5, "cmd": "低于RDA/易掉肌", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "高蛋白均衡",
+          "role": "25%P · 45%C · 30%F",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "蛋白 112.5 g", "state": "committed"},
+            {"idx": 2, "cmd": "碳水 202.5 g", "state": "committed"},
+            {"idx": 3, "cmd": "脂肪 60.0 g", "state": "committed"},
+            {"idx": 4, "cmd": "TEF 181.4 kcal", "state": "committed"},
+            {"idx": 5, "cmd": "保肌+强饱腹", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "高精碳方案蛋白低于 75 kg RDA (60 g)；高蛋白方案单靠结构每天多耗 38.8 kcal（12 周 +3258 kcal，1 年 +14158 kcal）"
+    },
+    {
+      "label": "(b) 75 kg 程序员锚定 1.4 g/kg (105 g 蛋白) 的减脂期与维稳期无秤三餐槽位",
+      "replicas": [
+        {
+          "label": "减脂 1800 kcal",
+          "role": "23%P · 49%C · 28%F",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "早: 蛋奶豆 35gP", "state": "committed"},
+            {"idx": 2, "cmd": "午: 1.5掌肉 35gP", "state": "committed"},
+            {"idx": 3, "cmd": "晚: 1.5掌鱼 35gP", "state": "committed"},
+            {"idx": 4, "cmd": "碳219g / 脂56g", "state": "committed"},
+            {"idx": 5, "cmd": "蔬300-500g", "state": "committed"}
+          ]
+        },
+        {
+          "label": "维稳 2200 kcal",
+          "role": "19–22%P · 50–53%C",
+          "icon": "clock",
+          "tone": "teal",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "蛋白 105–120 g", "state": "committed"},
+            {"idx": 2, "cmd": "碳水 276–291 g", "state": "committed"},
+            {"idx": 3, "cmd": "脂肪 68.4 g", "state": "committed"},
+            {"idx": 4, "cmd": "每餐>=25–30g P", "state": "committed"},
+            {"idx": 5, "cmd": "纤维 25–29 g", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "1 掌心熟瘦肉 ≈ 25–30 g 蛋白，跨过单餐亮氨酸与 PYY/GLP-1 饱腹阈值；抗阻期上限参考 1.62 g/kg (121.5 g)"
+    }
+  ],
+  "note": "TEF 按 Westerterp (2004) 中值核算（蛋白 25%、碳水 7.5%、脂肪 1.5%）；蛋白目标据 Leidy (2015) 与 Morton (2018)。"
+}

@@ -1,0 +1,41 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "十二组健康公式构成六维可复算观测闭环",
+  "subtitle": "tools/arith.py 以纯标准库串联饮食代谢、睡眠节律、运动工学与心理体检四类计算域",
+  "badge": "算术拓扑",
+  "width": 1120,
+  "body_height": 480,
+  "nodes": [
+    {"id": "d1", "label": "能量代谢", "tag": "bmr / gl", "angle": -90, "tone": "blue", "icon": "bolt"},
+    {"id": "d2", "label": "预算四高", "tag": "budget / metabolic", "angle": -30, "tone": "teal", "icon": "crown"},
+    {"id": "d3", "label": "睡眠药代", "tag": "sleep / caffeine", "angle": 30, "tone": "purple", "icon": "zzz"},
+    {"id": "d4", "label": "心肺工学", "tag": "hr / ergo", "angle": 90, "tone": "green", "icon": "clock"},
+    {"id": "d5", "label": "声压应激", "tag": "noise / hrv", "angle": 150, "tone": "amber", "icon": "clock"},
+    {"id": "d6", "label": "心理体检", "tag": "screen / checkup", "angle": 210, "tone": "red", "icon": "crash"}
+  ],
+  "groups": [
+    {"label": "输入与代谢域 (HLT-01..04)", "members": ["d1", "d2"], "tone": "blue"},
+    {"label": "节律与载荷域 (HLT-05..12)", "members": ["d3", "d4", "d5"], "tone": "green"},
+    {"label": "告警与分诊域 (HLT-14..16)", "members": ["d5", "d6"], "tone": "amber"}
+  ],
+  "edges": [
+    {"from": "d1", "to": "d2", "label": "缺口与钠盐", "tone": "blue", "curve": 16},
+    {"from": "d3", "to": "d5", "label": "睡眠债降 HRV", "tone": "purple", "curve": 16},
+    {"from": "d4", "to": "d1", "label": "METs 抬升 PAL", "tone": "green", "dashed": true, "curve": 18},
+    {"from": "d2", "to": "d6", "label": "血脂与 FIB-4", "tone": "red", "dashed": true, "curve": -18}
+  ],
+  "side_notes": [
+    {
+      "title": "单一真相源",
+      "text": "12 个子命令统一沿用全书 01–16 章公式与常数，支持 --json 管道接入个人日志，并由 test_arith.py 13 组公式单测（tools/ 共 34 项测试）守护零漂移。",
+      "tone": "blue"
+    },
+    {
+      "title": "耦合红线",
+      "text": "单看体重或单次肌酐易误判；把能量、睡眠、HRV 与生化面板联合交叉核算，才能区分短期波动与真趋势。",
+      "tone": "amber"
+    }
+  ],
+  "note": "HLT-18 全局算术映射：6 大健康维度与 12 个 tools/arith.py 子命令的耦合关系。"
+}

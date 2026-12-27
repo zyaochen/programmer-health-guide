@@ -1,0 +1,28 @@
+{
+  "type": "state_machine",
+  "title": "时间、泛化快感缺失与功能损害驱动临床跃迁",
+  "subtitle": "从短期高压波动到需要医学介入的状态流转，PHQ-9 第 9 题具备无条件危机硬覆盖权",
+  "badge": "边界状态机",
+  "width": 1140,
+  "row_height": 196,
+  "states": [
+    {"id": "base", "label": "日常稳态", "sub": "PHQ-9/GAD-7 0–4 分，睡眠与快感正常", "row": 0, "col": 0, "tone": "green", "icon": "crown"},
+    {"id": "burnout", "label": "短期应激 / 职业倦怠", "sub": "限工作域耗竭，量表 5–9 分，假期仍可恢复", "row": 0, "col": 1, "tone": "amber", "icon": "clock"},
+    {"id": "clinical", "label": "临床筛查阳性", "sub": "≥10 分或持续 ≥2 周泛化无快感 + 功能受损", "row": 1, "col": 1, "tone": "purple", "icon": "bolt"},
+    {"id": "crisis", "label": "P0 危机红旗", "sub": "PHQ-9 第 9 题 ≥1 分或自伤冲动，立刻 12356/120", "row": 1, "col": 0, "tone": "red", "icon": "crash"}
+  ],
+  "transitions": [
+    {"from": "base", "to": "burnout", "label": "慢性高压 / 欠恢复", "tone": "amber", "curve": -24},
+    {"from": "burnout", "to": "base", "label": "减压 + 补觉回稳", "tone": "green", "curve": -24},
+    {"from": "burnout", "to": "clinical", "label": "≥2 周泛化 + 功能受损", "tone": "purple", "curve": 48},
+    {"from": "clinical", "to": "burnout", "label": "规范医疗 + CBT 缓解", "tone": "teal", "style": "dashed", "curve": 48},
+    {"from": "clinical", "to": "crisis", "label": "第 9 题 ≥1 分", "tone": "red", "curve": -20},
+    {"from": "burnout", "to": "crisis", "label": "任意总分 + 第 9 题 ≥1", "tone": "red", "style": "dashed", "curve": 18}
+  ],
+  "guards_title": "状态机安全护栏（Safety Guards）",
+  "guards": [
+    "危机硬覆盖：无论 PHQ-9 总分高低（即便仅 7 分），只要第 9 题 ≥ 1 分即刻触发 P0 危机救助",
+    "防误判护栏：筛查阳性（≥10 分）不等同确诊，先由精神科医生鉴别甲减、贫血、B12/维 D 缺乏与 OSA"
+  ],
+  "note": "示意状态跃迁模型；临床确诊与危机处置由执业精神科医师及专业急救体系执行。"
+}

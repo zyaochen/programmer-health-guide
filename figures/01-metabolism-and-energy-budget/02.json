@@ -1,0 +1,61 @@
+{
+  "type": "evolution_chain",
+  "title": "三大供能通路按比例切换，减掉脂肪 84% 经肺呼出",
+  "subtitle": "供能底物并非串行开关而是混合比例平滑偏移，脂肪氧化本质是呼吸碳排出",
+  "badge": "供能通路",
+  "cols": 4,
+  "steps": [
+    {
+      "era": "第 1 级 · 0–10 秒",
+      "title": "ATP-PCr 磷酸原",
+      "problem": "肌细胞现货 ATP 仅够数秒全力收缩",
+      "breakthrough": "磷酸肌酸一步再生 ATP，功率最高无需氧气",
+      "new_pain": "储量极小，十余秒即耗竭转交糖酵解",
+      "tone": "amber"
+    },
+    {
+      "era": "第 2 级 · 秒至数十分",
+      "title": "糖原与血糖通路",
+      "problem": "中高强度脑力与肌肉负荷呼唤快速供能",
+      "breakthrough": "无氧糖酵解与有氧氧化双通道稳定输血",
+      "new_pain": "肝肌糖原总量有限，耗竭即感乏力头晕",
+      "tone": "blue"
+    },
+    {
+      "era": "第 3 级 · 静息与耐力",
+      "title": "脂肪动员 β-氧化",
+      "problem": "长程稳态需要高能量密度储库（39.5 MJ/kg）",
+      "breakthrough": "甘油三酯分解经线粒体氧化，84% 变 CO2 呼出",
+      "new_pain": "动员速率慢，高强度下功率追不上糖氧化",
+      "tone": "green"
+    },
+    {
+      "era": "第 4 级 · 极端兜底",
+      "title": "瘦体重蛋白分解",
+      "problem": "极低热量叠加蛋白不足且糖原长期见底",
+      "breakthrough": "肌蛋白糖异生勉强维持中枢血糖基线",
+      "new_pain": "肌肉流失拉低 BMR，埋下反弹与乏力隐患",
+      "tone": "red"
+    }
+  ],
+  "branches": [
+    {
+      "title": "CO2 经肺呼出（84.1%）",
+      "detail": "10 kg 脂肪氧化需 29.0 kg O2，产物 28.1 kg CO2 中含 8.4 kg 脂肪原质量，肺是核心排脂器官",
+      "tone": "green"
+    },
+    {
+      "title": "H2O 经体液排出（15.9%）",
+      "detail": "产物 10.9 kg H2O 中含 1.6 kg 脂肪原质量，随尿液、汗液与呼吸水汽离开人体",
+      "tone": "teal"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "化学计量核验（Meerman & Brown, BMJ 2014）",
+      "text": "C55H104O6 + 78 O2 -> 55 CO2 + 52 H2O；10.0 kg 脂肪 + 29.0 kg 氧气 = 28.1 kg 二氧化碳 + 10.9 kg 水，质量严格守恒。",
+      "tone": "purple"
+    }
+  ],
+  "note": "依据 Alghannam et al. (2021)、Meerman & Brown (2014) 与 Hall et al. (2011) 组织能量密度绘制。"
+}

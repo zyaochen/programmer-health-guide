@@ -1,0 +1,27 @@
+{
+  "type": "state_machine",
+  "title": "用 McGill Big 3 建脊柱刚度，避开反复弯腰压迫",
+  "subtitle": "久坐下交叉失衡向慢性腰痛演化的机制，以及通过中性位脊柱稳定耐力重建保护壳的状态转移",
+  "badge": "腰椎状态",
+  "width": 1140,
+  "row_height": 190,
+  "states": [
+    {"id": "slouch", "label": "久坐塌腰屈曲", "sub": "髂腰肌短缩 / 失前凸", "row": 0, "col": 0, "tone": "amber", "icon": "clock"},
+    {"id": "glute_off", "label": "臀肌抑制与代偿", "sub": "伸髋弱 / 竖脊肌过载", "row": 0, "col": 1, "tone": "purple", "icon": "zzz"},
+    {"id": "pain", "label": "非特异性下腰痛", "sub": "弯腰久坐诱发酸痛", "row": 1, "col": 0, "tone": "red", "icon": "crash"},
+    {"id": "mcgill", "label": "McGill 稳定刚度", "sub": "改良卷腹 + 侧桥 + 鸟狗", "row": 1, "col": 1, "tone": "green", "icon": "crown"}
+  ],
+  "transitions": [
+    {"from": "slouch", "to": "glute_off", "label": "长年久坐无伸髋唤醒", "tone": "amber", "curve": -18},
+    {"from": "glute_off", "to": "pain", "label": "弯腰搬物 / 仰卧起坐过载", "tone": "red", "curve": -22},
+    {"from": "slouch", "to": "pain", "label": "持续后突剪切力累积", "tone": "red", "curve": -44},
+    {"from": "pain", "to": "mcgill", "label": "中性脊柱等长耐力训练", "tone": "green", "curve": 20},
+    {"from": "mcgill", "to": "glute_off", "label": "停练并回归 10h 久坐", "tone": "slate", "style": "dashed", "curve": 46}
+  ],
+  "guards_title": "腰椎稳定护栏（Lumbar Stability Guards）",
+  "guards": [
+    "动作选型（Axler & McGill 1997 / McGill 2001）：中性位改良卷腹、侧桥、鸟狗式（8–10 秒短等长、6-4-2 递减）兼顾腹/腰方/竖脊肌耐力与低椎间压",
+    "临床指南（WHO 2023）：慢性原发性腰痛推荐规律运动与自我管理教育，不建议常规佩戴护腰带、牵引或使用阿片类镇痛药"
+  ],
+  "note": "依据 McGill (2001)、Axler & McGill (1997)、Ghorbanpour et al. (2018) 与 WHO 慢性腰痛指南 (2023) 绘制。"
+}

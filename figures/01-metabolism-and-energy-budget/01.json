@@ -1,0 +1,37 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "TDEE 由四分量构成，久坐者唯一高弹性变量是 NEAT",
+  "subtitle": "30 岁男性工程师（78 kg）从纯伏案 PAL 1.2 提至日常站走 PAL 1.45，日消耗由 2075 升至 2507 kcal",
+  "badge": "能量架构",
+  "body_height": 480,
+  "nodes": [
+    {"id": "bmr", "label": "BMR 基础代谢", "tag": "60%–70% 稳态底座", "angle": -90, "tone": "blue", "icon": "crown"},
+    {"id": "neat", "label": "NEAT 非运动生热", "tag": "15%–30% 高弹性", "angle": -18, "tone": "green", "icon": "bolt"},
+    {"id": "eat", "label": "EAT 计划运动", "tag": "5%–10% 可选加成", "angle": 54, "tone": "teal", "icon": "clock"},
+    {"id": "tef", "label": "TEF 食物热效应", "tag": "~10% 蛋白最高", "angle": 126, "tone": "purple", "icon": "bolt"},
+    {"id": "intake", "label": "膳食热量输入", "tag": "预算控制闸门", "angle": 198, "tone": "amber", "icon": "clock"}
+  ],
+  "groups": [
+    {"label": "总日能耗 TDEE 四分量", "members": ["bmr", "neat", "eat", "tef"], "tone": "blue"},
+    {"label": "日常可快速调节杠杆", "members": ["neat", "tef", "intake"], "tone": "green"}
+  ],
+  "edges": [
+    {"from": "intake", "to": "tef", "label": "蛋白 20–30%", "tone": "purple", "curve": 16},
+    {"from": "intake", "to": "neat", "label": "过度节食下调 NEAT", "tone": "red", "dashed": true, "curve": -18},
+    {"from": "neat", "to": "bmr", "label": "保肌稳底座", "tone": "green", "curve": 16}
+  ],
+  "side_notes": [
+    {
+      "title": "久坐者的 NEAT 杠杆",
+      "text": "BMR 短期难拉升，EAT 每周仅占数小时；唯有站立、通勤与微步走（NEAT）每天可拉开 350–700 kcal 差距。",
+      "tone": "green"
+    },
+    {
+      "title": "30 岁男性算例",
+      "text": "BMR 约 1729 kcal/d；PAL 1.2 为 2075 kcal/d，提至 PAL 1.45 达 2507 kcal/d（+432 kcal/d）。",
+      "tone": "blue"
+    }
+  ],
+  "note": "依据 Westerterp (2004)、Levine (2002, 2005, 2023) 与 Mifflin-St Jeor (1990) 能量四分量模型绘制。"
+}

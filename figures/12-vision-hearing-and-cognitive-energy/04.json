@@ -1,0 +1,27 @@
+{
+  "type": "state_machine",
+  "title": "每高 3 dB 安全时长减半，ANC 价值在降音量",
+  "subtitle": "NIOSH 85 dBA/8h 与 WHO 80 dBA/40h 周配额下的耳机听音状态迁移与护栏",
+  "badge": "声压状态机",
+  "width": 1140,
+  "row_height": 188,
+  "states": [
+    {"id": "safe", "label": "安全聆听稳态", "sub": "≤ 75 dBA（ANC + 60/60，日剂量 2.5%）", "row": 0, "col": 0, "tone": "green", "icon": "crown"},
+    {"id": "warn", "label": "警戒累积区间", "sub": "80–85 dBA（WHO 40h 缩至 12.6h/周）", "row": 0, "col": 1, "tone": "amber", "icon": "clock"},
+    {"id": "damage", "label": "过载损伤区", "sub": "88–100 dBA（NIOSH 4h 缩至 15 min）", "row": 1, "col": 1, "tone": "red", "icon": "crash"},
+    {"id": "canal", "label": "耳道闷堵感染", "sub": "连续入耳 >60 min，湿热致外耳道炎", "row": 1, "col": 0, "tone": "purple", "icon": "bolt"}
+  ],
+  "transitions": [
+    {"from": "safe", "to": "warn", "label": "无 ANC 进地铁/嘈杂办公区", "tone": "amber", "curve": -22},
+    {"from": "warn", "to": "damage", "label": "拉高音量盖过环境噪（>85 dBA）", "tone": "red", "curve": 24},
+    {"from": "damage", "to": "safe", "label": "开 ANC 并将音量压至 ≤60%", "tone": "green", "curve": -28},
+    {"from": "safe", "to": "canal", "label": "低音量连续佩戴 3–4 h 不摘", "tone": "purple", "curve": 52},
+    {"from": "canal", "to": "safe", "label": "每 60 min 摘机透气 + 清洁", "tone": "teal", "curve": 52}
+  ],
+  "guards_title": "听力安全硬护栏（Acoustic Dose Guards）",
+  "guards": [
+    "3 dB 交换率（NIOSH 1998/2023）：T(L) = 8 × 2^((85 - L)/3)，85 dBA 8h / 88 dBA 4h / 94 dBA 1h / 100 dBA 仅 15 min",
+    "ANC 真效（Hoshina 2022）：80 dBA 地铁下普通耳机均超 85 dBA，ANC 入耳降至 <75 dBA（单程 1h 剂量降 25.4 倍）"
+  ],
+  "note": "依据 WHO-ITU H.870 (2019)、Themann et al. (NIOSH 2023)、Hoshina et al. (2022) 与 Kim et al. (2025) 绘制。"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "state_machine",
+  "title": "运动触发 28% 能量代偿，核心价值在心肺而非抵消暴食",
+  "subtitle": "结合 Pontzer (2016) 约束能量模型与 Careau (2021, n=1,754) 双标水代偿机制",
+  "badge": "代谢状态机",
+  "row_height": 172,
+  "states": [
+    {"id": "add", "label": "高估运动燃脂", "sub": "75 kg 慢跑 32 min 标称耗 300 kcal", "row": 0, "col": 0, "tone": "amber", "icon": "bolt"},
+    {"id": "comp", "label": "28% 基础能耗代偿", "sub": "仅 72%（216 kcal）转为净日耗增量", "row": 0, "col": 1, "tone": "red", "icon": "crash"},
+    {"id": "rebound", "label": "补偿多吃与久坐", "sub": "一杯 450 kcal 奶茶即倒挂全日缺口", "row": 1, "col": 1, "tone": "red"},
+    {"id": "steady", "label": "心肺与胰岛素获益", "sub": "VO2max 与控糖独立于体重变化改善", "row": 1, "col": 0, "tone": "green"}
+  ],
+  "transitions": [
+    {"from": "add", "to": "comp", "label": "身体下调非运动与基础开销", "tone": "red", "curve": -22},
+    {"from": "comp", "to": "rebound", "label": "奖励进食 + 回家瘫坐", "tone": "red", "curve": 76},
+    {"from": "add", "to": "steady", "label": "饮食控预算 + 规律有氧", "tone": "green", "curve": -76},
+    {"from": "rebound", "to": "steady", "label": "放弃抵消幻想·回到饮食管控", "tone": "teal", "style": "dashed", "curve": 24}
+  ],
+  "guards_title": "能量与健康职责解耦护栏（Decoupling Guards）",
+  "guards": [
+    "体重与热量缺口由饮食与日常 NEAT 担主责；单靠每周 150 分钟有氧通常仅减重 0–2 kg（Swift 2018）",
+    "有氧的不可替代产出是 VO2max 长寿储备、肌细胞胰岛素敏感性提升与减重后的长期不反弹"
+  ],
+  "note": "依据 Pontzer (Curr Biol 2016)、Careau (Curr Biol 2021) 与 Swift (Prog Cardiovasc Dis 2018) 绘制。"
+}

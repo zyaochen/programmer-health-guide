@@ -1,0 +1,80 @@
+{
+  "type": "log_tape",
+  "title": "每周两次 35 分钟拮抗超级组把每大肌群推到 6 组",
+  "subtitle": "上帧展示单次 35 分钟时间槽位；下帧展示 12 周双渐进下高脚杯深蹲的锯齿爬坡日志",
+  "badge": "周训练纸带",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 单次 35 min 全身时间槽位（每周 2 次 = 70 min，四大核心肌群各 6 组/周）",
+      "replicas": [
+        {
+          "label": "周二 Session A",
+          "role": "推举主导",
+          "icon": "clock",
+          "tone": "blue",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "5m 动态热身", "state": "committed"},
+            {"idx": 2, "cmd": "10.5m 蹲+划船×3", "state": "committed"},
+            {"idx": 3, "cmd": "10.5m 硬拉+卧推×3", "state": "committed"},
+            {"idx": 4, "cmd": "5m 推举+死虫×2", "state": "committed"},
+            {"idx": 5, "cmd": "4m 静态拉伸", "state": "committed"}
+          ]
+        },
+        {
+          "label": "周五 Session B",
+          "role": "下拉主导",
+          "icon": "bolt",
+          "tone": "green",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "5m 动态热身", "state": "committed"},
+            {"idx": 2, "cmd": "10.5m 蹲+划船×3", "state": "committed"},
+            {"idx": 3, "cmd": "10.5m 硬拉+卧推×3", "state": "committed"},
+            {"idx": 4, "cmd": "5m 下拉+侧桥×2", "state": "committed"},
+            {"idx": 5, "cmd": "4m 静态拉伸", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "两练间隔 72h 充分恢复，用拮抗肌交替做组省去近半组间等待（Iversen 2021）"
+    },
+    {
+      "label": "(b) 12 周双渐进日志（30 岁 78 kg 示意：先 8→12 次再加负重回 8 次，周总容量 +41.7%）",
+      "replicas": [
+        {
+          "label": "深蹲单次日志",
+          "role": "3 组 × 次数 × 负重",
+          "icon": "crown",
+          "tone": "purple",
+          "commit_idx": 6,
+          "entries": [
+            {"idx": 1, "cmd": "W1: 3×8×30kg", "state": "committed"},
+            {"idx": 2, "cmd": "W3: 3×10×30kg", "state": "committed"},
+            {"idx": 3, "cmd": "W5: 3×12×30kg", "state": "committed"},
+            {"idx": 4, "cmd": "W6: 3×8×35kg", "state": "uncommitted"},
+            {"idx": 5, "cmd": "W10: 3×12×35kg", "state": "committed"},
+            {"idx": 6, "cmd": "W12: 3×9×40kg", "state": "committed"}
+          ]
+        },
+        {
+          "label": "周总容量负荷",
+          "role": "全身 5 动作合计",
+          "icon": "bolt",
+          "tone": "teal",
+          "commit_idx": 6,
+          "entries": [
+            {"idx": 1, "cmd": "W1: 6160 kg", "state": "committed"},
+            {"idx": 2, "cmd": "W3: 7620 kg", "state": "committed"},
+            {"idx": 3, "cmd": "W5: 9120 kg", "state": "committed"},
+            {"idx": 4, "cmd": "W6: 7120 kg", "state": "uncommitted"},
+            {"idx": 5, "cmd": "W10: 10170 kg", "state": "committed"},
+            {"idx": 6, "cmd": "W12: 8730 kg", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "W6 与 W11 升重重置后容量呈锯齿回落（7120/7815 kg），但波谷与波峰逐轮抬升，属健康渐进信号"
+    }
+  ],
+  "note": "所有时间槽位与 12 周容量负荷数值与本篇复算模型输出完全一致。"
+}

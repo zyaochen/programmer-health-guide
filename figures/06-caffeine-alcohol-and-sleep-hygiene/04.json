@@ -1,0 +1,51 @@
+{
+  "type": "evolution_chain",
+  "title": "关机坡道配 5 分钟明日待办可平均快 9 分钟入睡",
+  "subtitle": "针对深夜编码认知高唤醒（Cognitive Hyperarousal）的四步 60 分钟降载协议",
+  "badge": "关机坡道",
+  "width": 1140,
+  "cols": 4,
+  "steps": [
+    {
+      "era": "T − 60 min",
+      "title": "硬切编码与告警",
+      "problem": "临睡前改代码/追 bug 维持交感与皮质醇高位",
+      "breakthrough": "停止提交代码、关闭工作 IM 与高刺激信息流",
+      "new_pain": "未竟问题仍驻留工作记忆",
+      "tone": "amber"
+    },
+    {
+      "era": "T − 45 min",
+      "title": "5 分钟明日待办倾倒",
+      "problem": "大脑反复演练明天要修的故障，阻断入睡",
+      "breakthrough": "纸笔写具体明日待办（Scullin 2018：15.82 vs 25.09 min）",
+      "new_pain": "写已完成日志反而不助眠",
+      "tone": "blue"
+    },
+    {
+      "era": "T − 30 min",
+      "title": "调暗暖光与体温下降",
+      "problem": "强蓝光与过热卧室延迟松果体褪黑素分泌",
+      "breakthrough": "切换低照度暖光、温水浴或纸书/呼吸放松",
+      "new_pain": "勿在床上刷短视频假放松",
+      "tone": "teal"
+    },
+    {
+      "era": "T − 0 min",
+      "title": "困倦上床与 20 min 熔断",
+      "problem": "清醒躺床看表焦虑，把床训练成觉醒触发器",
+      "breakthrough": "仅在明显困意时躺下，>20 min 未眠即离床重置",
+      "new_pain": "需配合固定起床时间巩固",
+      "tone": "green"
+    }
+  ],
+  "branches": [
+    {"title": "有效卸载路径（明日待办清单）", "detail": "写得越具体入睡越快（平均快 9.3 min，d=0.63），把未竟任务从工作记忆外置到纸面。", "tone": "green"},
+    {"title": "反模式路径（床上复盘/硬躺看表）", "detail": "躺床想架构或复盘今日失误，强化条件性高唤醒（Riemann 2010），拖长入睡潜伏期。", "tone": "red"}
+  ],
+  "sticky_notes": [
+    {"title": "纸笔优于屏幕", "text": "用纸质便签写明日 3–5 项具体动作，避免打开手机备忘录被通知拉回工作群。", "tone": "amber"},
+    {"title": "不设睡眠 KPI", "text": "把表扣过来不盯几点几分，盯着时间算「还剩几小时可睡」会直接拉升交感兴奋。", "tone": "blue"}
+  ],
+  "note": "依据 Riemann (2010) 高唤醒模型、Scullin et al. (2018, PMC5758411) PSG 随机试验与 AASM 刺激控制原则绘制。"
+}

@@ -1,0 +1,32 @@
+{
+  "type": "state_machine",
+  "title": "失控压力经四类异稳态负荷滑向三维度职业倦怠",
+  "subtitle": "从正常稳态到 ICD-11 QD85 职业倦怠不是一夜崩盘，而是恢复闭环长期失灵的结果",
+  "badge": "过载状态机",
+  "width": 1120,
+  "row_height": 176,
+  "states": [
+    {"id": "homeo", "label": "稳态绿区", "sub": "RMSSD 在基线 ±0.5 SD 内", "row": 0, "col": 0, "tone": "green", "icon": "crown"},
+    {"id": "eustress", "label": "良性应激", "sub": "SAM 短时聚焦，事后可关闭", "row": 0, "col": 1, "tone": "blue", "icon": "bolt"},
+    {"id": "load", "label": "异稳态代偿", "sub": "高频冲击 / 延迟关闭 / 失适应", "row": 0, "col": 2, "tone": "amber", "icon": "clock"},
+    {"id": "overload", "label": "过载预警", "sub": "RMSSD < -1.5 SD，RHR +6 bpm", "row": 1, "col": 2, "tone": "red", "icon": "crash"},
+    {"id": "burnout", "label": "职业倦怠 QD85", "sub": "耗竭 + 犬儒疏离 + 低效能", "row": 1, "col": 1, "tone": "red", "icon": "crash"},
+    {"id": "recover", "label": "主动降载恢复", "sub": "呼吸 + 户外 + 心理抽离 + 睡眠", "row": 1, "col": 0, "tone": "teal"}
+  ],
+  "transitions": [
+    {"from": "homeo", "to": "eustress", "label": "阶段冲刺 / 挑战", "tone": "blue", "curve": -18},
+    {"from": "eustress", "to": "homeo", "label": "任务结束关闭", "tone": "green", "curve": 28},
+    {"from": "eustress", "to": "load", "label": "压力源未清空", "tone": "amber", "curve": -18},
+    {"from": "load", "to": "overload", "label": "睡眠债 + 持续 HPA", "tone": "red", "curve": 22},
+    {"from": "overload", "to": "burnout", "label": "长期高需求低控制", "tone": "red", "curve": -20},
+    {"from": "overload", "to": "recover", "label": "识别红灯及时降载", "tone": "teal", "curve": -108},
+    {"from": "burnout", "to": "recover", "label": "边界重构 + 专业支持", "tone": "purple", "curve": -18},
+    {"from": "recover", "to": "homeo", "label": "7 日均值回归基线", "tone": "green", "curve": -22}
+  ],
+  "guards_title": "四类异稳态负荷护栏（McEwen 1998/2006）",
+  "guards": [
+    "防高频重复冲击与延迟关闭：高强任务后插入显式下线仪式，避免晚间继续挂起 HPA 轴",
+    "防跨过倦怠边界才止损：单夜 RMSSD 跌破 -1.5 SD 或 7 天均值低于 -0.5 SD 伴 RHR 升 >=4 bpm 即触发降载"
+  ],
+  "note": "结合 McEwen 异稳态负荷模型与 WHO ICD-11 QD85 / Maslach 三维度倦怠框架绘制。"
+}

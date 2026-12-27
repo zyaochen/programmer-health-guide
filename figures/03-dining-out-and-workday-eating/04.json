@@ -1,0 +1,80 @@
+{
+  "type": "log_tape",
+  "title": "按周核算预算平滑回归，比次日极端节食稳态得多",
+  "subtitle": "工作日四餐隐形热量对比（+1425 kcal）与 7 天周预算均值回归（13950 vs 15200 kcal）",
+  "badge": "预算槽位",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 办公工作日四餐槽位：隐形超标日（3160 kcal） vs 精明搭配日（1735 kcal）",
+      "replicas": [
+        {
+          "label": "隐形超标日",
+          "role": "合计 3160 kcal",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "早 700（煎饼+拿铁）", "state": "conflict"},
+            {"idx": 2, "cmd": "午 890（红烧盖饭）", "state": "conflict"},
+            {"idx": 3, "cmd": "茶 750（奶盖+零食）", "state": "conflict"},
+            {"idx": 4, "cmd": "晚 820（外卖炒饭）", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "精明搭配日",
+          "role": "合计 1735 kcal",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "早 415（蛋豆浆美式）", "state": "committed"},
+            {"idx": 2, "cmd": "午 545（清蒸鱼青菜）", "state": "committed"},
+            {"idx": 3, "cmd": "茶 95（美式+番茄）", "state": "committed"},
+            {"idx": 4, "cmd": "晚 680（清汤麻辣烫）", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "单日差值 +1425 kcal：其中饮品与下午茶占 830 kcal、烹调油糖占 460 kcal、精制碳水差占 135 kcal"
+    },
+    {
+      "label": "(b) 周预算 14000 kcal（日均 2000）：均值回归周（13950） vs 周末漂移周（15200）",
+      "replicas": [
+        {
+          "label": "均值回归周",
+          "role": "日均 1993 kcal",
+          "icon": "crown",
+          "tone": "blue",
+          "commit_idx": 7,
+          "entries": [
+            {"idx": 1, "cmd": "周一 1850", "state": "committed"},
+            {"idx": 2, "cmd": "周二 1850", "state": "committed"},
+            {"idx": 3, "cmd": "周三 1850", "state": "committed"},
+            {"idx": 4, "cmd": "周四 1850", "state": "committed"},
+            {"idx": 5, "cmd": "周五 1850", "state": "committed"},
+            {"idx": 6, "cmd": "聚餐 2800", "state": "pending"},
+            {"idx": 7, "cmd": "周日 1900", "state": "committed"}
+          ]
+        },
+        {
+          "label": "周末漂移周",
+          "role": "日均 2171 kcal",
+          "icon": "crash",
+          "tone": "amber",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "周一 2000", "state": "committed"},
+            {"idx": 2, "cmd": "周二 2000", "state": "committed"},
+            {"idx": 3, "cmd": "周三 2000", "state": "committed"},
+            {"idx": 4, "cmd": "周四 2000", "state": "committed"},
+            {"idx": 5, "cmd": "周五 2000", "state": "committed"},
+            {"idx": 6, "cmd": "周六 2600", "state": "conflict"},
+            {"idx": 7, "cmd": "周日 2600", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "周六超标 800 kcal 靠 5 个工作日各留 150 kcal 缓冲即可归零；若放任周末双日 +600 kcal，周盈余达 +1200 kcal"
+    }
+  ],
+  "note": "依据 Racette et al. (Obesity 2008)、Orsama et al. (Obes Facts 2014) 与 calc/03.py 复算绘制。"
+}

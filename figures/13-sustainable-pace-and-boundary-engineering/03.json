@@ -1,0 +1,38 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "环境默认项比意志力更稳：降好习惯摩擦并抬坏习惯阻力",
+  "subtitle": "用物理布置与数字开关重构选择架构，把健康动作做成低阻力默认路径",
+  "badge": "默认项拓扑",
+  "width": 1140,
+  "body_height": 470,
+  "nodes": [
+    {"id": "water", "label": "650ml 大杯", "tag": "桌边 ≤5秒", "angle": -90, "tone": "green", "icon": "crown"},
+    {"id": "shoes", "label": "门后跑鞋", "tag": "出门即见", "angle": -30, "tone": "green", "icon": "bolt"},
+    {"id": "cal", "label": "日历锁块", "tag": "运动/下班", "angle": 30, "tone": "teal", "icon": "clock"},
+    {"id": "snack", "label": "工位零零食", "tag": "移出视线", "angle": 90, "tone": "red", "icon": "crash"},
+    {"id": "phone", "label": "客厅充手机", "tag": "远离床头", "angle": 150, "tone": "amber", "icon": "zzz"},
+    {"id": "push", "label": "关外卖推送", "tag": "卸载诱因", "angle": 210, "tone": "purple", "icon": "clock"}
+  ],
+  "groups": [
+    {"label": "好习惯降摩擦（≤20 秒）", "members": ["water", "shoes", "cal"], "tone": "green"},
+    {"label": "坏习惯增摩擦（≥3 步阻断）", "members": ["snack", "phone", "push"], "tone": "red"}
+  ],
+  "edges": [
+    {"from": "water", "to": "cal", "label": "固定情境锚点", "tone": "green", "curve": 16},
+    {"from": "snack", "to": "push", "label": "阻断冲动触发", "tone": "red", "dashed": true, "curve": -16}
+  ],
+  "side_notes": [
+    {
+      "title": "决策结构优势（Mertens 2022）",
+      "text": "200+ 研究元分析显示，调整选项组织与默认项（决策结构 d=0.55）显著优于单纯告知信息（0.38）或事后提醒（0.31）。",
+      "tone": "blue"
+    },
+    {
+      "title": "对抗晚间决策疲劳",
+      "text": "全天高密度编码后前额叶带宽见底，人会退回最省力的默认项；提前把物理环境改对，就不用在 21:00 与本能拔河。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Mertens et al. (PNAS 2022)、Pignatiello et al. (J Health Psychol 2020) 与 Wood & Rünger (Annu Rev Psychol 2016) 绘制。"
+}

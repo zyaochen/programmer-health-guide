@@ -1,0 +1,27 @@
+{
+  "type": "decision_tree",
+  "title": "肌酐与转氨酶升高先排除训练肌酸等采样假阳性",
+  "subtitle": "面对健身与加班程序员最常出现的两类生化箭头，按采样前暴露史分流复查",
+  "badge": "异常分流",
+  "width": 1200,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "血肌酐偏高（如 115 umol/L）或 ALT/AST 升高？"},
+    {"id": "q_cr", "kind": "question", "label": "是否高肌肉量、补肌酸或近 72h 剧烈训练？"},
+    {"id": "q_alt", "kind": "question", "label": "近 7 天大重量举重/饮酒/熬夜且 GGT 正常？"},
+    {"id": "r_cys", "kind": "recommend", "label": "加查胱抑素 C 与 UACR", "detail": "用 CKD-EPI 2021 eGFRcr-cys 复算：正常 CysC 0.78 拉回 97.2；若仍降（64.1）转肾内科", "tone": "green"},
+    {"id": "r_neph", "kind": "recommend", "label": "两周内复查并挂肾内科", "detail": "核查高血压、高尿酸、止痛药 NSAIDs 暴露及尿蛋白，排除真性肾功能下降", "tone": "blue"},
+    {"id": "r_retest", "kind": "recommend", "label": "停训戒酒 1–2 周复查", "detail": "Pettersson 2008 证实举重致 AST/ALT 升高持续 >=7 天，规律休息后回落即证实假警报", "tone": "teal"},
+    {"id": "r_hep", "kind": "recommend", "label": "消化/肝病科完善病因排查", "detail": "查乙肝/丙肝、腹部超声或 FibroScan，核对用药与中草药/补剂肝损风险", "tone": "amber"},
+    {"id": "anti", "kind": "antipattern", "label": "反模式：不问采血前史直接盲买护肝片或自行停药", "detail": "部分成分不明的保肝保健品反而加重药物性肝损伤，掩盖真实基线", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "q_cr", "label": "肌酐 / eGFR 异常", "tone": "blue"},
+    {"from": "q1", "to": "q_alt", "label": "ALT / AST 异常", "tone": "purple"},
+    {"from": "q_cr", "to": "r_cys", "label": "是（疑似假升）", "tone": "green"},
+    {"from": "q_cr", "to": "r_neph", "label": "否 / 伴尿蛋白", "tone": "blue"},
+    {"from": "q_alt", "to": "r_retest", "label": "是（单一肝酶轻升）", "tone": "teal"},
+    {"from": "q_alt", "to": "r_hep", "label": "否 / GGT 同步升", "tone": "amber"},
+    {"from": "r_hep", "to": "anti", "label": "常见踩坑", "tone": "red"}
+  ],
+  "note": "依据 Inker NEJM 2021、KDIGO 2024、Naeini 2025 肌酸荟萃分析及 Pettersson 2008 抗阻肝酶试验整理。"
+}

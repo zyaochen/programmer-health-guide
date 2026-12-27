@@ -1,0 +1,70 @@
+{
+  "type": "log_tape",
+  "title": "高 TG 戒糖酒、高 LDL 降饱和脂，换菜日减钠 2350 mg",
+  "subtitle": "血脂异常须按异常轴线精准选杠杆；外卖减盐不必吃水煮草，去掉咸菜、酱汁拌饭与面汤即可跨过 WHO 5 g 红线",
+  "badge": "饮食杠杆",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 血脂异常双轨杠杆：不同异常切不同输入",
+      "replicas": [
+        {
+          "label": "高 TG / 低 HDL 轨",
+          "role": "胰岛素抵抗型",
+          "tone": "amber",
+          "icon": "bolt",
+          "entries": [
+            {"idx": 1, "cmd": "戒酒精+果糖饮料", "state": "conflict"},
+            {"idx": 2, "cmd": "精碳水换全谷物", "state": "committed"},
+            {"idx": 3, "cmd": "减重+规律有氧", "state": "committed"},
+            {"idx": 4, "cmd": "深海鱼/处方ω-3", "state": "normal"}
+          ]
+        },
+        {
+          "label": "高 LDL-C 轨",
+          "role": "致动脉硬化主力",
+          "tone": "blue",
+          "icon": "crown",
+          "entries": [
+            {"idx": 1, "cmd": "零反式脂/降饱和脂", "state": "conflict"},
+            {"idx": 2, "cmd": "换不饱和植物油", "state": "committed"},
+            {"idx": 3, "cmd": "燕麦β-葡聚糖≥3g/d", "state": "committed"},
+            {"idx": 4, "cmd": "算 non-HDL 与残粒 C", "state": "normal"}
+          ]
+        }
+      ],
+      "callout": "燕麦 β-葡聚糖 ≥3 g/d 可降 LDL-C 0.25 mmol/L；处方 ω-3（4 g/d）降高 TG 20%–30%+；切忌拿精碳水替代饱和脂肪。"
+    },
+    {
+      "label": "(b) 程序员一日外卖隐形钠核算 vs 换菜减钠方案",
+      "replicas": [
+        {
+          "label": "典型三餐外卖",
+          "role": "4200 mg ≈ 10.7 g 盐",
+          "tone": "red",
+          "icon": "crash",
+          "entries": [
+            {"idx": 1, "cmd": "早：汤面咸菜 1100", "state": "conflict"},
+            {"idx": 2, "cmd": "午：川湘盖饭 1750", "state": "conflict"},
+            {"idx": 3, "cmd": "晚：汤面卤味 1350", "state": "conflict"},
+            {"idx": 4, "cmd": "WHO 上限 2.10 倍", "state": "ghost"}
+          ]
+        },
+        {
+          "label": "低钠换菜方案",
+          "role": "1850 mg ≈ 4.7 g 盐",
+          "tone": "green",
+          "icon": "clock",
+          "entries": [
+            {"idx": 1, "cmd": "早：豆浆煮蛋 350", "state": "committed"},
+            {"idx": 2, "cmd": "午：清蒸少酱 800", "state": "committed"},
+            {"idx": 3, "cmd": "晚：清汤不喝汤 700", "state": "committed"},
+            {"idx": 4, "cmd": "日减钠 2350 mg", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "中国成人 24h 尿钠实测均值约 4318–4347 mg/d（≈11.0 g 盐），超 WHO <2000 mg（<5 g 盐）红线一倍以上。"
+    }
+  ],
+  "note": "依据 Whitehead (2014)、AHA (2017, 2019)、WHO (2026)、Tan (2019)、Action on Salt China (2020) 与 calc/04.py 绘制。"
+}

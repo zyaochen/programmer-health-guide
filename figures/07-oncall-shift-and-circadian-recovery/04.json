@@ -1,0 +1,28 @@
+{
+  "type": "state_machine",
+  "title": "白天狂睡 3 小时抽干夜间睡眠压，把单夜告警拖成连环崩",
+  "subtitle": "熬夜或夜间 On-Call 后的四种生理恢复状态与触发迁移的工程护栏",
+  "badge": "恢复状态机",
+  "width": 1140,
+  "row_height": 188,
+  "states": [
+    {"id": "steady", "label": "节律稳态基线", "sub": "23:30–07:00 · S_bed 0.639 / S_wake 0.107", "row": 0, "col": 0, "tone": "blue", "icon": "clock"},
+    {"id": "debt", "label": "夜间中断欠债", "sub": "02:30–04:00 告警 · 07:00 残余 S=0.180", "row": 0, "col": 1, "tone": "amber", "icon": "bolt"},
+    {"id": "recover", "label": "T+0/8/16 精准止损", "sub": "20m 午睡 + 22:45 早睡 · Day3 S=0.088", "row": 1, "col": 0, "tone": "green", "icon": "crown"},
+    {"id": "collapse", "label": "双夜连环失眠", "sub": "白天狂睡 3h · 23:30 S=0.452(-29.4%)", "row": 1, "col": 1, "tone": "red", "icon": "crash"}
+  ],
+  "transitions": [
+    {"from": "steady", "to": "debt", "label": "P0 告警 / 深夜发布", "tone": "amber", "curve": -22},
+    {"from": "debt", "to": "recover", "label": "07:00 定起 + 晨光 + 20m 小睡", "tone": "green", "curve": 18},
+    {"from": "recover", "to": "steady", "label": "48h 内 S 回到 0.632", "tone": "blue", "curve": -32},
+    {"from": "debt", "to": "collapse", "label": "午后狂睡 3h 或赖床至 10:00", "tone": "red", "curve": 46},
+    {"from": "collapse", "to": "debt", "label": "次夜 01:00 才睡，继续欠债", "tone": "red", "style": "dashed", "curve": 46},
+    {"from": "collapse", "to": "recover", "label": "停白天长睡并锁次晨光照", "tone": "teal", "curve": 24}
+  ],
+  "guards_title": "防连环崩护栏（Recovery Guards）",
+  "guards": [
+    "睡眠压力学（Daan 1984）：Process S 清除速度（tau_s=4.2 h）约为累积速度（tau_w=18.2 h）的 4.3 倍，白天睡 3 小时即可大幅掏空夜间入睡驱动力",
+    "周末补觉边界（Depner, Curr Biol 2019）：工作日限睡 5h + 周末自由补觉仍使次周全身/肝/肌胰岛素敏感性下降 9%–27%，且推迟褪黑素相位"
+  ],
+  "note": "先保住次晨起床锚点与夜间入睡窗口，再在当晚提前 30–60 分钟把真实睡眠债一次还清。"
+}

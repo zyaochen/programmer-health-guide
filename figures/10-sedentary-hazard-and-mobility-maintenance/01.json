@@ -1,0 +1,67 @@
+{
+  "type": "evolution_chain",
+  "title": "久坐从电静默到内皮受损，靠单次慢跑难以清零",
+  "subtitle": "下肢大肌群长时间零收缩触发独立代谢与血管衰退链路，日坐超 8 小时需高剂量活动才可抵消",
+  "badge": "毒性链路",
+  "width": 1140,
+  "cols": 4,
+  "steps": [
+    {
+      "era": "第 1 环 · 分钟至小时",
+      "title": "下肢肌群电静默",
+      "problem": "股四头肌与小腿抗重力肌停止收缩",
+      "breakthrough": "血管内皮 LPL 活性降幅达 90%–95%",
+      "new_pain": "肌肉摄取甘油三酯能力显著衰减",
+      "tone": "amber"
+    },
+    {
+      "era": "第 2 环 · 餐后 1–5 h",
+      "title": "脂糖清除迟滞",
+      "problem": "餐后血糖与血脂滞留循环时间拉长",
+      "breakthrough": "胰岛素分泌负荷升高、HDL 走低",
+      "new_pain": "腰围扩大与胰岛素敏感性受损",
+      "tone": "purple"
+    },
+    {
+      "era": "第 3 环 · 连续 3 h",
+      "title": "股动脉内皮受损",
+      "problem": "下肢静脉回流减缓、动脉剪切率下降",
+      "breakthrough": "股浅动脉 FMD 由 4.72% 降至 0.52%–2.2%",
+      "new_pain": "血管舒张响应钝化、收缩压偏高",
+      "tone": "blue"
+    },
+    {
+      "era": "第 4 环 · 数年累积",
+      "title": "全因死亡风险抬升",
+      "problem": "日坐 >8h 低活动组 HR 达 1.59",
+      "breakthrough": "客观日坐 >9.5h 风险加速抬升",
+      "new_pain": "日坐 10h/12h 对应 HR 1.48 / 2.92",
+      "tone": "red"
+    }
+  ],
+  "branches": [
+    {
+      "title": "代谢微中断（Duran MSSE 2023）",
+      "detail": "每 30 min 起身轻步走 5 min，餐后血糖峰值降 58%，收缩压降 4–5 mmHg",
+      "tone": "green"
+    },
+    {
+      "title": "血管剪切保护（Thosar MSSE 2015）",
+      "detail": "每小时轻走 5 min（约 3.2 km/h），完全阻断 3 小时久坐导致的 FMD 下滑",
+      "tone": "teal"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "为什么每周跑两次步抵消不了日坐 10 小时？",
+      "text": "Ekelund (Lancet 2016, 逾百万人) 证实日坐 >8h 需 >35.5 MET-h/周（每日 60–75 min 中等运动）才抵消额外风险；每周 2×30 min 慢跑仅 7.0 MET-h/周，不足该门槛的 20%。",
+      "tone": "amber"
+    },
+    {
+      "title": "WHO 2020 久坐行为指南要点",
+      "text": "每周 150–300 min 中等有氧与减少久坐属两条独立收益轨道：即便尚未达标计划运动，把整块静坐切碎为任意强度的日常轻活动即可显著降低过早死亡风险。",
+      "tone": "blue"
+    }
+  ],
+  "note": "依据 Bey & Hamilton (2003)、Hamilton (2007)、Thosar (2015)、Ekelund (2016, 2019)、WHO (2020) 与 Duran (2023) 绘制。"
+}

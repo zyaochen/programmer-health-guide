@@ -1,0 +1,39 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "晨光锚定、体温下降与腺苷压三力齐聚才稳健入睡",
+  "subtitle": "光线授时（ipRGC 480 nm）、核心体温斜率与腺苷稳态压构成低摩擦入睡的生理交集",
+  "badge": "授时耦合环",
+  "width": 1120,
+  "body_height": 490,
+  "nodes": [
+    {"id": "am_light", "label": "晨起户外光", "tag": "10,000+ lx 30m", "angle": -90, "tone": "amber", "icon": "bolt"},
+    {"id": "scn", "label": "ipRGC -> SCN", "tag": "480 nm 校准 24.18h", "angle": -18, "tone": "blue", "icon": "clock"},
+    {"id": "pm_dark", "label": "晚间低照度", "tag": "护住 21:30 DLMO", "angle": 54, "tone": "purple", "icon": "zzz"},
+    {"id": "temp", "label": "室温与温水澡", "tag": "18–20°C 降核心温", "angle": 126, "tone": "teal", "icon": "clock"},
+    {"id": "aden", "label": "Process S 腺苷", "tag": "清醒 16h 累积达峰", "angle": 198, "tone": "green", "icon": "crown"}
+  ],
+  "groups": [
+    {"label": "日间相位锚定组（Process C）", "members": ["am_light", "scn", "pm_dark"], "tone": "blue"},
+    {"label": "夜间入睡执行组（S + C + 热）", "members": ["pm_dark", "temp", "aden"], "tone": "green"}
+  ],
+  "edges": [
+    {"from": "am_light", "to": "scn", "label": "前移相位 + 稳 CAR", "tone": "amber", "curve": 16},
+    {"from": "scn", "to": "pm_dark", "label": "定时触发褪黑素", "tone": "purple", "curve": 16},
+    {"from": "temp", "to": "pm_dark", "label": "外周散热协同困意", "tone": "teal", "curve": -16},
+    {"from": "aden", "to": "am_light", "label": "规律早起守睡眠压", "tone": "green", "dashed": true, "curve": 16}
+  ],
+  "side_notes": [
+    {
+      "title": "为什么单靠困意不够",
+      "text": "内源周期 24.18h（每日慢 10.8 分钟）；缺少晨光锚定或晚间 100 lx 亮屏，Process C 持续后漂，人困却睡不着。",
+      "tone": "blue"
+    },
+    {
+      "title": "热力学助眠杠杆",
+      "text": "睡前 1–2 小时 40–42.5°C 温水澡 ≥10 分钟，靠手足血管扩张加速散热降核心体温，配 18–20°C 卧室缩短入睡潜伏期。",
+      "tone": "teal"
+    }
+  ],
+  "note": "依据 Czeisler (1999)、Zeitzer (2000)、Blume (2019)、Haghayegh (2019) 与 Harding (2019) 绘制。"
+}

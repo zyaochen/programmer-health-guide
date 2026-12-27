@@ -1,0 +1,25 @@
+{
+  "type": "decision_tree",
+  "title": "自筛分诊路由：先排危机，再分精神科与咨询",
+  "subtitle": "按风险优先级逐层路由，区分具备诊断处方权的医院精神科与侧重谈话干预的循证咨询师",
+  "badge": "就医分诊树",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "PHQ-9 第 9 题 ≥1 或有自伤冲动？"},
+    {"id": "o_p0", "kind": "antipattern", "label": "P0 危机救助：立刻拨打 12356 / 120 或赴急诊", "detail": "切勿独处，立即通知信任亲友陪伴并移开危险物品", "tone": "red"},
+    {"id": "q2", "kind": "question", "label": "量表 ≥10 分，或三标尺越线？"},
+    {"id": "o_med", "kind": "recommend", "label": "公立三甲精神科 / 临床心理科医生", "detail": "有诊断权与处方权；先查甲减/贫血/B12/维D/OSA，评估药物或联合 CBT", "tone": "blue"},
+    {"id": "q3", "kind": "question", "label": "总分 5–9 分，或职场关系困扰？"},
+    {"id": "o_cbt", "kind": "recommend", "label": "受训扎实的循证心理咨询师（CBT / ACT / IPT）", "detail": "无处方权；结构化谈话训练叠加运动/睡眠/光照，2 周复测跟踪", "tone": "green"},
+    {"id": "o_self", "kind": "recommend", "label": "常规稳态维护（0–4 分）", "detail": "执行 HLT-14 减压、补觉与工作边界微协议，高压期后按需复筛", "tone": "teal"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_p0", "label": "是（硬触发）", "tone": "red"},
+    {"from": "q1", "to": "q2", "label": "否", "tone": "blue"},
+    {"from": "q2", "to": "o_med", "label": "是（P1/P2）", "tone": "blue"},
+    {"from": "q2", "to": "q3", "label": "否", "tone": "green"},
+    {"from": "q3", "to": "o_cbt", "label": "是（P3）", "tone": "green"},
+    {"from": "q3", "to": "o_self", "label": "否（P4）", "tone": "teal"}
+  ],
+  "note": "分诊原则：中重度或伴躯体化症状优先医院医学评估；发现自伤风险时跳过所有常规排队。"
+}

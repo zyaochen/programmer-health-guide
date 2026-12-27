@@ -1,0 +1,67 @@
+{
+  "type": "evolution_chain",
+  "title": "果糖绕过 PFK-1 限速，同步推高肝脂肪与血尿酸",
+  "subtitle": "同样摄入碳水，葡萄糖受 PFK-1 负反馈限流，而果糖在肝内无刹车磷酸化，成为脂肪肝与高尿酸的共同加速器",
+  "badge": "果糖链路",
+  "width": 1140,
+  "cols": 4,
+  "steps": [
+    {
+      "era": "步骤 1 · 门静脉首过",
+      "title": "含糖饮料高浓度入肝",
+      "problem": "奶茶/碳酸饮料/果汁缺乏纤维缓冲，游离果糖经 GLUT2/5 快速涌入肝脏",
+      "breakthrough": "不同于整果缓慢释放，液体果糖在 2 小时内冲击肝细胞",
+      "new_pain": "每 kg 体重摄入 1 g 果糖可在 2h 内推高血尿酸 1–2 mg/dL",
+      "tone": "amber"
+    },
+    {
+      "era": "步骤 2 · 绕过限速阀",
+      "title": "KHK 无反馈消耗 ATP",
+      "problem": "葡萄糖糖酵解受磷酸果糖激酶 PFK-1 严格按能量状态限流",
+      "breakthrough": "果糖激酶 KHK 磷酸化生成 F1P，直接越过 PFK-1 进入磷酸丙糖池",
+      "new_pain": "肝细胞内 ATP 与磷酸盐骤耗，大量 AMP 堆积触发嘌呤降解",
+      "tone": "red"
+    },
+    {
+      "era": "步骤 3 · 双路同步过载",
+      "title": "DNL 合成脂 + 尿酸抬升",
+      "problem": "AMP 经 AMPD 与黄嘌呤氧化酶生成尿酸，同时激活 SREBP1c/ChREBP",
+      "breakthrough": "磷酸丙糖源源不断驱动肝脏新生脂肪生成（DNL）并抑 β-氧化",
+      "new_pain": "肝内甘油三酯堆积成 MASLD，同步推高 VLDL-TG 与血尿酸",
+      "tone": "purple"
+    },
+    {
+      "era": "步骤 4 · 临床分级逆转",
+      "title": "戒糖 + 减重 5%–10%",
+      "problem": "靠护肝片不改输入无法清零肝脂肪与炎症",
+      "breakthrough": "80 kg 减 4.0 kg（5%）消脂，减 5.6–8.0 kg（7%–10%）改善肝炎/纤维化",
+      "new_pain": "需按每周约 0.5 kg 节奏持续 8–16 周并戒断含糖饮料",
+      "tone": "green"
+    }
+  ],
+  "branches": [
+    {
+      "title": "减重 ≥ 5%（80 kg → 76.0 kg，约 8 周）",
+      "detail": "显著减少肝脂肪变性；Vilar-Gomez 队列中 58% 达成 NASH 缓解、82% 活动度评分下降 ≥ 2 分",
+      "tone": "blue"
+    },
+    {
+      "title": "减重 ≥ 10%（80 kg → 72.0 kg，约 16 周）",
+      "detail": "100% 活动度评分下降、90% 达成 NASH 缓解、45% 实现早期肝纤维化逆转（瘦型 MASLD 目标 3%–5%）",
+      "tone": "green"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "为什么整果不必恐慌",
+      "text": "完整低糖水果的细胞壁纤维延缓吸收，小肠可先代谢部分果糖；真正高危的是奶茶、果汁与含高果糖玉米糖浆饮料。",
+      "tone": "teal"
+    },
+    {
+      "title": "关键提醒",
+      "text": "每周减重 0.5 kg 稳妥安全；切忌极低热量饿瘦，反易诱发脂肪快速动员与胆结石。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Hannou (JCI 2018)、Jensen (J Hepatol 2018)、Vilar-Gomez (Gastroenterology 2015)、EASL (2024) 与 AGA (2022) 绘制。"
+}

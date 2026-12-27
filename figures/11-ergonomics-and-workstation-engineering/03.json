@@ -1,0 +1,25 @@
+{
+  "type": "decision_tree",
+  "title": "屏幕先破笔记本死结，双屏按主副权重居中摆放",
+  "subtitle": "依据 OSHA eTool、CCOHS、Asundi (2012) 与 Fang (2023) 的视距、俯角与肌电证据",
+  "badge": "屏幕分流",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "日常是否直接用笔记本电脑作为主力屏幕？"},
+    {"id": "o_lap", "kind": "recommend", "label": "支架抬高屏幕 + 外接键盘鼠标", "detail": "屏幕顶边齐视平线、视距 50–70 cm，彻底解耦视高与肘高", "tone": "green"},
+    {"id": "w_lap", "kind": "antipattern", "label": "反模式：笔记本平放桌面或单配斜垫", "detail": "平放迫使 37.5°–42.0° 俯视伤颈；仅垫斜 25° 虽降颈屈却加剧腕背伸", "tone": "red"},
+    {"id": "q2", "kind": "question", "label": "外接显示器是单屏，还是双屏（主副 80/20 vs 50/50）？"},
+    {"id": "o_one", "kind": "recommend", "label": "单屏 / 超宽屏居中对齐", "detail": "视距 50–70 cm（一臂长），顶边齐或略低于视平线 2 cm，俯视 15°–20°", "tone": "blue"},
+    {"id": "o_l", "kind": "recommend", "label": "双屏主副 80/20：主屏正中 L 型布局", "detail": "主屏放正前方，副屏内倾偏侧，避免拼缝居中引发的持续扭颈与上斜方激活", "tone": "teal"},
+    {"id": "w_v", "kind": "antipattern", "label": "反模式：80/20 任务却把双屏拼缝摆正中", "detail": "迫使颈椎整天偏转 15°–25°；Fang (2023) 证对称 V 型肌电与视疲劳高于 L 型", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_lap", "label": "是（固定办公）", "tone": "green"},
+    {"from": "o_lap", "to": "w_lap", "label": "避坑警示", "tone": "red"},
+    {"from": "q1", "to": "q2", "label": "否（外接屏）", "tone": "blue"},
+    {"from": "q2", "to": "o_one", "label": "单屏 / 带鱼屏", "tone": "blue"},
+    {"from": "q2", "to": "o_l", "label": "主副双屏", "tone": "teal"},
+    {"from": "o_l", "to": "w_v", "label": "误摆警示", "tone": "red"}
+  ],
+  "note": "仅当两块屏幕使用时长严格接近 50/50 时，才将拼缝居中并做浅弧度内倾，查阅侧屏时优先转动座椅而非久扭颈椎。"
+}

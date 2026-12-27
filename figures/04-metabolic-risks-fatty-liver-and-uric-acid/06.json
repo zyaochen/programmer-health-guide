@@ -1,0 +1,32 @@
+{
+  "type": "state_machine",
+  "title": "减重 5%–10% 加 DASH 减钠，可让四高指标闭环逆转",
+  "subtitle": "把年度体检异常拆成 16 周分级里程碑：生活方式是底座，触达医学红线则及时启用规范药物协同",
+  "badge": "逆转闭环",
+  "width": 1140,
+  "row_height": 158,
+  "states": [
+    {"id": "base", "label": "代谢稳态", "sub": "WHtR<0.5 · 四高正常", "row": 0, "col": 0, "tone": "green", "icon": "crown"},
+    {"id": "drift", "label": "隐性漂移期", "sub": "腰围增大 · 外卖高钠果糖", "row": 0, "col": 1, "tone": "amber", "icon": "clock"},
+    {"id": "alert", "label": "体检四高告警", "sub": "MASLD/SUA/TG/BP 越界", "row": 0, "col": 2, "tone": "red", "icon": "crash"},
+    {"id": "phase1", "label": "8 周减载期", "sub": "减重 5% · 戒糖酒减钠", "row": 1, "col": 2, "tone": "blue", "icon": "bolt"},
+    {"id": "phase2", "label": "16 周深化期", "sub": "减重 7%–10% · DASH+有氧", "row": 1, "col": 1, "tone": "teal", "icon": "bolt"},
+    {"id": "clinic", "label": "专科药物协同", "sub": "ULT / 他汀 / 降压药", "row": 1, "col": 0, "tone": "purple", "icon": "clock"}
+  ],
+  "transitions": [
+    {"from": "base", "to": "drift", "label": "久坐 + 日均超钠/果糖", "tone": "amber"},
+    {"from": "drift", "to": "alert", "label": "内脏脂累积 1–3 年", "tone": "red"},
+    {"from": "alert", "to": "phase1", "label": "切 400 kcal + 换菜减钠", "tone": "blue"},
+    {"from": "phase1", "to": "phase2", "label": "肝脂下降 · 血脂血压回落", "tone": "teal"},
+    {"from": "phase2", "to": "base", "label": "复查全绿 · 转入长期维稳", "tone": "green", "curve": -22},
+    {"from": "alert", "to": "clinic", "label": "痛风反复/BP≥140/90/高危LDL", "tone": "purple", "dashed": true, "curve": 28},
+    {"from": "phase2", "to": "clinic", "label": "3–6 月仍未达标", "tone": "purple", "dashed": true}
+  ],
+  "guards_title": "临床逆转与安全不变量（Safety Guards）",
+  "guards": [
+    "DASH-Sodium：低钠 DASH 使高血压者收缩压降 11.5 mmHg、非高血压者降 7.1 mmHg；ACC/AHA 减重每 1 kg 约降 1 mmHg，有氧降 5–8 mmHg",
+    "安全降速：体重按每周约 0.5 kg 下降，血尿酸平稳回落防溶晶痛，避免靠极低热量饿瘦或盲目保健品替代规范诊疗",
+    "红旗即就医：BP 持续 ≥140/90、痛风发作 ≥2 次/年或痛风石、TG ≥5.6 mmol/L 防胰腺炎、ALT 持续升高或 FIB-4 提示纤维化风险须及时专科就诊"
+  ],
+  "note": "依据 Vilar-Gomez (2015)、EASL (2024)、Sacks DASH-Sodium (NEJM 2001)、ACC/AHA (2017) 与 ACR (2020) 绘制。"
+}

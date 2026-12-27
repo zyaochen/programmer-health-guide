@@ -1,0 +1,28 @@
+{
+  "type": "state_machine",
+  "title": "吃不饱的极低热量减脂餐极易触发晚间报复反扑",
+  "subtitle": "水煮草餐与去渣果汁同时拉低蛋白质与饱腹信号，把白天省下的缺口在深夜连本带利吃回来",
+  "badge": "食欲回路",
+  "width": 1100,
+  "row_height": 176,
+  "states": [
+    {"id": "steady", "label": "饱腹稳态", "sub": "每餐 >=25 g 蛋白 + 1 拳菜 + 慢碳", "row": 0, "col": 0, "tone": "green", "icon": "crown"},
+    {"id": "grass", "label": "伪轻食陷阱", "sub": "水煮生菜 + 少肉 + 果蔬汁，蛋白不足", "row": 0, "col": 1, "tone": "amber", "icon": "clock"},
+    {"id": "hungry", "label": "午后饥饿下滑", "sub": "PYY / GLP-1 偏低，16:00 专注力掉线", "row": 1, "col": 1, "tone": "purple", "icon": "zzz"},
+    {"id": "rebound", "label": "晚间报复反扑", "sub": "21:00 点烧烤奶茶零食，一次回吐缺口", "row": 1, "col": 0, "tone": "red", "icon": "crash"}
+  ],
+  "transitions": [
+    {"from": "steady", "to": "grass", "label": "盲目跟风极低脂草餐", "tone": "amber", "curve": -22},
+    {"from": "grass", "to": "hungry", "label": "2–3 小时胃排空见底", "tone": "purple", "curve": 28},
+    {"from": "hungry", "to": "rebound", "label": "加班决策疲劳 + 饿极了", "tone": "red", "curve": 24},
+    {"from": "rebound", "to": "grass", "label": "次日愧疚继续砍午饭", "tone": "red", "style": "dashed", "curve": -24},
+    {"from": "rebound", "to": "steady", "label": "补齐蛋白与整果，停掉惩罚节食", "tone": "green", "curve": -32}
+  ],
+  "guards_title": "防反扑护栏（Satiety & Meal Replacement Guards）",
+  "guards": [
+    "单餐蛋白 >=25–30 g + 足够体积蔬菜，主动触发 PYY / GLP-1 饱腹信号（Leidy 2015）",
+    "每天 200–350 g 完整水果替代果汁：整果降 T2D 风险，果汁反而升高风险（HR 1.08, Muraki 2013）",
+    "代餐仅作忙日 1 餐定量缓冲并配行为支持（1 年多减 1.44–3.87 kg, Astbury 2019），不替代全天咀嚼正餐"
+  ],
+  "note": "依据 Leidy (AJCN 2015)、Muraki (BMJ 2013)、Astbury (Obesity Reviews 2019) 及《中国居民膳食指南（2022）》。"
+}

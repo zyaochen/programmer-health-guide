@@ -1,0 +1,53 @@
+{
+  "type": "matrix_diff",
+  "title": "Mifflin-St Jeor 误差最窄，高体脂者宜用瘦体重校核",
+  "subtitle": "三大经典基础代谢（BMR/REE）预测公式输入变量、临床误差与程序员算例对照",
+  "badge": "公式对照",
+  "width": 1140,
+  "name_col_width": 200,
+  "name_col_title": "BMR 公式",
+  "columns": ["核心输入与形式", "临床精度结论", "30 岁男（78 kg / 26% 脂）", "28 岁女（58 kg / 28% 脂）", "适用建议"],
+  "col_weights": [1.3, 1.15, 0.9, 0.9, 1.05],
+  "rows": [
+    {
+      "name": "Mifflin-St Jeor",
+      "subtitle": "AJCN 1990（默认首选）",
+      "badge": "误差最窄",
+      "tone": "green",
+      "cells": [
+        "10W + 6.25H - 5A + 5（男）/ -161（女）",
+        "非肥胖与肥胖成人落入实测 ±10% 比例最高",
+        "1729 kcal/d（基线基准）",
+        "1298 kcal/d（基线基准）",
+        "不知道体脂率时的通用基线首选"
+      ]
+    },
+    {
+      "name": "Roza-Shizgal 修订 HB",
+      "subtitle": "AJCN 1984（经典修订）",
+      "badge": "易略高估",
+      "tone": "amber",
+      "cells": [
+        "男 88.362 + 13.397W + 4.799H - 5.677A",
+        "正常营养人群精度约 ±14%，常高估约 4%–5%",
+        "1803 kcal/d（比 MSJ +4.3%）",
+        "1368 kcal/d（比 MSJ +5.4%）",
+        "历史文献对照参考，减脂预算慎防高估"
+      ]
+    },
+    {
+      "name": "Katch-McArdle / Cunningham",
+      "subtitle": "AJCN 1991（瘦体重口径）",
+      "badge": "区分肌脂",
+      "tone": "blue",
+      "cells": [
+        "370 + 21.6 × 去脂体重 FFM（kg）",
+        "FFM 解释 65%–90% 静息能耗个体差异",
+        "1617 kcal/d（FFM 57.72 kg，-6.5%）",
+        "1272 kcal/d（FFM 41.76 kg，-2.0%）",
+        "高体脂泡芙身材或高肌肉量人群二次校核"
+      ]
+    }
+  ],
+  "note": "依据 Mifflin et al. (1990)、Roza & Shizgal (1984)、Cunningham (1991) 与 Frankenfield et al. (2005) 复算。"
+}

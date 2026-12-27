@@ -1,0 +1,48 @@
+{
+  "type": "log_tape",
+  "title": "运动心率、工位尺寸与声压剂量皆须量化控量",
+  "subtitle": "30 岁男性（175 cm / 78 kg）未校准工作日 vs 经 hr / ergo / noise 调校后的参数对比",
+  "badge": "载荷纸带",
+  "width": 1120,
+  "panels": [
+    {
+      "label": "(a) 未校准默认工作日：高颈载、偏高桌高与超标周声压叠加",
+      "replicas": [
+        {
+          "label": "未校准基线",
+          "role": "PAL 1.2 / 75cm 桌",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "久坐 PAL 1.2", "state": "committed"},
+            {"idx": 2, "cmd": "颈倾30度 18.1kg", "state": "conflict"},
+            {"idx": 3, "cmd": "固定桌 +5.9cm", "state": "conflict"},
+            {"idx": 4, "cmd": "声压周 234.1%", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "笔记本平放导致颈椎负荷升至中立位 3.64 倍；无降噪通勤 88 dBA 使 WHO 周声压剂量超标 2.34 倍"
+    },
+    {
+      "label": "(b) 经 arith.py 校准后的低损伤配置：心率落区、几何对齐、噪声降载 27 倍",
+      "replicas": [
+        {
+          "label": "校准后参数",
+          "role": "Zone 2 / 69.1cm 桌",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "Z2 137-150bpm", "state": "committed"},
+            {"idx": 2, "cmd": "颈倾0度 5.0kg", "state": "committed"},
+            {"idx": 3, "cmd": "桌69.1/屏122.1", "state": "committed"},
+            {"idx": 4, "cmd": "ANC 周 9.1%", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "Tanaka HRmax=187 bpm 锁定 Zone 2；升降桌与支架还原 15.8 度视俯角；ANC+60/60 把日剂量从 68.8% 压至 2.5%"
+    }
+  ],
+  "note": "HLT-18 运动心率、人体工学与听力声压三组子命令的实测参数校准对照。"
+}

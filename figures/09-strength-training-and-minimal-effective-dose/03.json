@@ -1,0 +1,39 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "五大复合动作模式配抗旋转核心覆盖全身抗衰老",
+  "subtitle": "按人体基础力学模式选动作而非绑死器械，拮抗配对同时纠偏圆肩与臀肌失忆",
+  "badge": "动作闭环",
+  "width": 1120,
+  "body_height": 480,
+  "nodes": [
+    {"id": "knee", "label": "下肢膝主导", "tag": "高脚杯深蹲 / 分腿蹲", "angle": -90, "tone": "blue", "icon": "bolt"},
+    {"id": "hpull", "label": "水平拉", "tag": "划船 · 抗圆肩", "angle": -30, "tone": "green", "icon": "crown"},
+    {"id": "hpush", "label": "水平推", "tag": "俯卧撑 / 哑铃卧推", "angle": 30, "tone": "teal", "icon": "bolt"},
+    {"id": "hinge", "label": "下肢髋铰链", "tag": "罗马尼亚硬拉 / 臀桥", "angle": 90, "tone": "purple", "icon": "crown"},
+    {"id": "vert", "label": "垂直推拉", "tag": "哑铃推举 / 高位下拉", "angle": 150, "tone": "amber", "icon": "bolt"},
+    {"id": "core", "label": "抗旋转核心", "tag": "死虫 / 侧桥 / 农夫走", "angle": 210, "tone": "slate", "icon": "clock"}
+  ],
+  "groups": [
+    {"label": "超级组 A（下肢前链+上背）", "members": ["knee", "hpull"], "tone": "blue"},
+    {"label": "超级组 B（下肢后链+胸肩）", "members": ["hpush", "hinge"], "tone": "purple"},
+    {"label": "收尾模块 C（垂直+脊柱稳态）", "members": ["vert", "core"], "tone": "amber"}
+  ],
+  "edges": [
+    {"from": "hpull", "to": "hpush", "label": "拉>=推 纠圆肩", "tone": "green", "curve": 18},
+    {"from": "knee", "to": "hinge", "label": "股四头+臀腘平衡", "tone": "purple", "dashed": true, "curve": -16}
+  ],
+  "side_notes": [
+    {
+      "title": "居家 / 健身房双轨等价",
+      "text": "居家用可调哑铃+弹力带（俯卧撑、单臂划船、高脚杯深蹲、哑铃硬拉），健身房无缝切杠铃与器械，核心变量是动作全程与 RIR 1–3。",
+      "tone": "green"
+    },
+    {
+      "title": "久坐人群加权原则",
+      "text": "水平拉有效组数不少于水平推，髋铰链专注臀大肌伸髋而非腰椎反弓，直接对抗久坐体态失衡。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Iversen (2021) 多关节双侧复合动作原则与 ACSM (2009) 动作编排顺序绘制。"
+}
