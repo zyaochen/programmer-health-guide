@@ -1,0 +1,74 @@
+{
+  "type": "log_tape",
+  "title": "全天热量与水分槽位：均匀分散比猛吃狂饮稳态得多",
+  "subtitle": "以 30 岁男性工程师为例对比两套日内能量分配与饮水速率对生理稳态的影响",
+  "badge": "日内槽位",
+  "width": 1120,
+  "panels": [
+    {
+      "label": "(a) 日内热量槽位：提 NEAT 后温和缺口（2107 kcal） vs 极端节食（1200 kcal）",
+      "replicas": [
+        {
+          "label": "温和减脂",
+          "role": "PAL 1.45 / 2107",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "早 500 kcal", "state": "committed"},
+            {"idx": 2, "cmd": "午 750 kcal", "state": "committed"},
+            {"idx": 3, "cmd": "加 207 kcal", "state": "committed"},
+            {"idx": 4, "cmd": "晚 650 kcal", "state": "committed"}
+          ]
+        },
+        {
+          "label": "极端节食",
+          "role": "PAL 1.2 / 1200",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 2,
+          "entries": [
+            {"idx": 1, "cmd": "早 0 kcal", "state": "conflict"},
+            {"idx": 2, "cmd": "午 600 kcal", "state": "committed"},
+            {"idx": 3, "cmd": "晚 600 kcal", "state": "committed"},
+            {"idx": 4, "cmd": "夜宵失控", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "2107 kcal/d 高于 BMR 1729 且保持 400 kcal/d 缺口；1200 kcal/d 低于 BMR 529 易在夜间饥饿失控"
+    },
+    {
+      "label": "(b) 日内饮水速率槽位：3×650 ml 分散饮水（122 ml/h） vs 短时超速狂饮",
+      "replicas": [
+        {
+          "label": "三大杯法",
+          "role": "1950 ml / 16h",
+          "icon": "clock",
+          "tone": "blue",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "早 650 ml", "state": "committed"},
+            {"idx": 2, "cmd": "午 650 ml", "state": "committed"},
+            {"idx": 3, "cmd": "晚 650 ml", "state": "committed"},
+            {"idx": 4, "cmd": "食水 600 ml", "state": "committed"}
+          ]
+        },
+        {
+          "label": "狂饮风险",
+          "role": ">1000 ml/h",
+          "icon": "crash",
+          "tone": "amber",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "白天缺水", "state": "committed"},
+            {"idx": 2, "cmd": "1h 猛灌 2L", "state": "conflict"},
+            {"idx": 3, "cmd": "超肾排限", "state": "conflict"},
+            {"idx": 4, "cmd": "低钠预警", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "健康成人肾脏最大排水率约 500–1000 ml/h；日饮 1950–2500 ml 分次喝极安全，危险源于短时超速"
+    }
+  ],
+  "note": "依据膳食指南（2022）1500–1700 ml 推荐线、Popkin (2010) 与 Rosner et al. (CJASN 2024) 肾脏排水上限绘制。"
+}

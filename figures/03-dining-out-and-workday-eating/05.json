@@ -1,0 +1,27 @@
+{
+  "type": "state_machine",
+  "title": "聚餐次日重 1.9 kg 超九成是水分，3 天清淡可回落",
+  "subtitle": "重盐高碳聚餐后短期体重跳变的生理拆解与柔性回归 vs 刚性绝食两条路径状态机",
+  "badge": "回归状态机",
+  "width": 1140,
+  "row_height": 200,
+  "states": [
+    {"id": "steady", "label": "工作日稳态基线", "sub": "日均 1850–2000 kcal，7 天周均平稳", "row": 0, "col": 0, "tone": "green", "icon": "crown"},
+    {"id": "spike", "label": "聚餐次日跳秤 +1.90 kg", "sub": "仅 ~104 g 脂肪，94.5% 为水分与食糜", "row": 0, "col": 1, "tone": "amber", "icon": "clock"},
+    {"id": "flex", "label": "柔性均值回归（3–5 天）", "sub": "正常吃高蛋白蔬菜 + 多喝水少盐，水分自然排净", "row": 1, "col": 0, "tone": "blue", "icon": "bolt"},
+    {"id": "rigid", "label": "刚性绝食反弹循环", "sub": "次日只吃 1000 kcal 惩罚 → 饥饿暴食 → 彻底放弃", "row": 1, "col": 1, "tone": "red", "icon": "crash"}
+  ],
+  "transitions": [
+    {"from": "steady", "to": "spike", "label": "聚餐盈余 +800 kcal / 高钠高碳", "tone": "amber", "curve": -22},
+    {"from": "spike", "to": "flex", "label": "识破水合噪声，不惩罚绝食", "tone": "blue", "curve": -16},
+    {"from": "flex", "to": "steady", "label": "糖原与钠排出，周均值归位", "tone": "green", "curve": 24},
+    {"from": "spike", "to": "rigid", "label": "误当长胖，次日断食", "tone": "red", "curve": -70},
+    {"from": "rigid", "to": "spike", "label": "饥饿失控再暴食", "tone": "red", "style": "dashed", "curve": -70}
+  ],
+  "guards_title": "次日 +1.90 kg 生理构成护栏（+800 kcal 盈余、+250 g 糖原、+3000 mg 钠算例）",
+  "guards": [
+    "真实脂肪上限 ≈ 0.104 kg（800 / 7700 kcal/kg），绝非一夜长出 2 kg 纯脂肪",
+    "糖原与 1:3 结合水 ≈ 1.00 kg（Fernández-Elías 2015），高钠细胞外液潴留 ≈ 0.55 kg，胃肠食糜 ≈ 0.25 kg"
+  ],
+  "note": "依据 Fernández-Elías et al. (2015)、Grillo et al. (2019)、Orsama et al. (2014) 与 Péneau et al. (2022) 复算。"
+}

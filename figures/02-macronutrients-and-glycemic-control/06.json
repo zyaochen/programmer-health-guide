@@ -1,0 +1,23 @@
+{
+  "type": "decision_tree",
+  "title": "先用膳食填满蛋白纤维，再凭体检指标决定补剂",
+  "subtitle": "针对室内久坐程序员高频的纤维、维生素 D、镁与 B 族短板，先改餐盘再按指征检测补充",
+  "badge": "微营养决策",
+  "width": 1140,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "全谷物与蔬果 (菜 >=300 g / 果 >=200 g) 是否达标？"},
+    {"id": "o_food", "kind": "recommend", "label": "优先餐盘补齐纤维、镁与 B 族", "detail": "主食半数换全谷杂豆 + 深绿叶菜 + 一小把原味坚果，先逼近 25–29 g/d 纤维线", "tone": "green"},
+    {"id": "q2", "kind": "question", "label": "长期纯室内极少日照，或已有骨痛/乏力等临床指征？"},
+    {"id": "o_sun", "kind": "recommend", "label": "遵循常规 DRI + 适度户外光照", "detail": "内分泌学会 2024 不建议 <75 岁健康成人无指征盲服超 DRI 维 D 或常规普筛", "tone": "blue"},
+    {"id": "o_test", "kind": "recommend", "label": "体检或门诊查 25(OH)D 后按需日补", "detail": "室内/倒班人群缺乏率高达 78%–80% (Sowah 2017)，确诊偏低后遵医嘱温和日服", "tone": "teal"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：不吃菜不晒太阳，盲买大剂量复合补剂", "detail": "孤立药片补不回膳食纤维与植物多酚，超剂量脂溶性维 D 反而带来高钙负担", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_food", "label": "否（多数人现状）", "tone": "green"},
+    {"from": "q1", "to": "q2", "label": "是（膳食已扎实）", "tone": "blue"},
+    {"from": "q2", "to": "o_sun", "label": "有规律日照 / 无指征", "tone": "blue"},
+    {"from": "q2", "to": "o_test", "label": "极少日照 / 有指征", "tone": "teal"},
+    {"from": "o_food", "to": "warn", "label": "偷懒绕过食物", "tone": "red"}
+  ],
+  "note": "依据 Reynolds (Lancet 2019)、Sowah (BMC Public Health 2017)、Endocrine Society (JCEM 2024)、Gröber (2015) 与 Kennedy (2016)。"
+}

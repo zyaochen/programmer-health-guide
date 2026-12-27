@@ -1,0 +1,32 @@
+{
+  "type": "spacetime",
+  "title": "SAM 轴秒级应急可恢复，HPA 轴拖尾才酿成慢性过载",
+  "subtitle": "急性良性应激靠肾上腺素秒级拉起并回落；长期未闭合压力让皮质醇昼夜曲线扁平化",
+  "badge": "双轨时序",
+  "width": 1120,
+  "lane_height": 98,
+  "nodes": [
+    {"id": "brain", "label": "边缘系统与 PVN", "role": "威胁评估与总控", "tone": "purple", "icon": "bolt"},
+    {"id": "sam", "label": "SAM 交感轴", "role": "肾上腺素快通道", "tone": "amber", "icon": "bolt"},
+    {"id": "hpa", "label": "HPA 激素轴", "role": "皮质醇慢通道", "tone": "red", "icon": "clock"},
+    {"id": "body", "label": "心血管与睡眠系统", "role": "终端执行与恢复", "tone": "blue", "icon": "zzz"}
+  ],
+  "events": [
+    {"node": "brain", "t": 1.0, "kind": "dot", "label": "P0 告警触发", "tone": "amber"},
+    {"node": "sam", "t": 2.4, "kind": "commit", "label": "秒级拉升并快速回落", "pos": "above", "tone": "green"},
+    {"node": "hpa", "t": 4.8, "kind": "dot", "label": "数十分钟达峰", "pos": "above", "tone": "red"},
+    {"node": "hpa", "t": 7.5, "kind": "dot", "label": "夜间未关闭持续拖尾", "pos": "above", "tone": "red"},
+    {"node": "body", "t": 9.1, "kind": "crash", "label": "节律扁平与深睡受损", "tone": "red"}
+  ],
+  "messages": [
+    {"from": "brain", "to": "sam", "t1": 1.1, "t2": 1.7, "label": "交感神经信号 (数秒)", "tone": "amber"},
+    {"from": "sam", "to": "body", "t1": 2.4, "t2": 3.3, "label": "心率血压提升 -> 良性聚焦", "tone": "green"},
+    {"from": "brain", "to": "hpa", "t1": 3.5, "t2": 4.3, "label": "CRH -> ACTH 级联", "tone": "purple"},
+    {"from": "hpa", "to": "body", "t1": 5.5, "t2": 7.0, "label": "皮质醇慢释放 (数十分钟)", "tone": "red"},
+    {"from": "hpa", "to": "brain", "t1": 7.8, "t2": 8.9, "label": "负反馈迟钝 -> 持续拉响", "tone": "red", "dashed": true}
+  ],
+  "callouts": [
+    {"node": "body", "t": 5.0, "text": "健康应激靠快起快收；真正磨损器官的是夜间本该回落的皮质醇长期居高不下。", "side": "bottom", "tone": "blue"}
+  ],
+  "note": "依据 Ulrich-Lai & Herman (2009)、McEwen (2006) 与 Adam et al. (2017) 昼夜皮质醇斜率综述绘制。"
+}

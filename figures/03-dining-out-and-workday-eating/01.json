@@ -1,0 +1,38 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "外食隐形热量来自烹调油糖、液体饮品与蘸料三重叠加",
+  "subtitle": "程序员高频办公饮食环境中五大隐形能量入口的耦合路径与单日增量拆解",
+  "badge": "外食环境",
+  "width": 1140,
+  "body_height": 470,
+  "nodes": [
+    {"id": "cook", "label": "烹调油糖", "tag": "+88~235 kcal/菜", "angle": -90, "tone": "red", "icon": "bolt"},
+    {"id": "drink", "label": "奶茶咖啡", "tag": "250~564 kcal/杯", "angle": -18, "tone": "purple", "icon": "bolt"},
+    {"id": "alcohol", "label": "聚餐酒精", "tag": "7 kcal/g 抑燃脂", "angle": 54, "tone": "red", "icon": "crash"},
+    {"id": "sauce", "label": "厚重蘸料", "tag": "麻酱 50g=296", "angle": 126, "tone": "amber", "icon": "bolt"},
+    {"id": "carb", "label": "外卖精碳", "tag": "中位钠 2544 mg", "angle": 198, "tone": "blue", "icon": "clock"}
+  ],
+  "groups": [
+    {"label": "固体高能密组（油+糖+精碳）", "members": ["cook", "sauce", "carb"], "tone": "amber"},
+    {"label": "液体绕过饱腹组（补偿率极低）", "members": ["drink", "alcohol"], "tone": "purple"}
+  ],
+  "edges": [
+    {"from": "cook", "to": "carb", "label": "浓汁下饭", "tone": "amber", "curve": -16},
+    {"from": "alcohol", "to": "sauce", "label": "去抑制多吃", "tone": "red", "dashed": true, "curve": 18},
+    {"from": "drink", "to": "cook", "label": "下午茶叠加", "tone": "purple", "curve": 14}
+  ],
+  "side_notes": [
+    {
+      "title": "单日差值 1425 kcal",
+      "text": "同一办公日里，红烧盖饭 + 奶盖奶茶 + 外卖炒饭达 3160 kcal；换成清蒸瘦肉 + 美式 + 清汤麻辣烫仅 1735 kcal，饱腹感相近却省下 1425 kcal。",
+      "tone": "green"
+    },
+    {
+      "title": "高钠并发风险",
+      "text": "中国 192 家餐馆 8,131 道热销菜实测单份中位钠 2543.7 mg，超 WHO 每日上限 2000 mg（Du et al., Nutr J 2022）。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Du et al. (Nutr J 2022)、DiMeglio & Mattes (2000)、Hall et al. (Cell Metab 2019) 与 calc/03.py 复算绘制。"
+}

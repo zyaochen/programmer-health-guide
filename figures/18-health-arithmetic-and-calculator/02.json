@@ -1,0 +1,62 @@
+{
+  "type": "matrix_diff",
+  "title": "能量与代谢四组公式各司其职且边界清晰",
+  "subtitle": "覆盖 BMR/TDEE、GL/TEF、周预算水重拆解与四高里程碑换算（对应 HLT-01..04）",
+  "badge": "公式矩阵",
+  "width": 1160,
+  "name_col_width": 176,
+  "name_col_title": "子命令与章",
+  "columns": ["核心数学模型", "关键常数与单位", "实操安全阈值", "常见误用与边界"],
+  "col_weights": [1.25, 1.0, 1.05, 1.1],
+  "rows": [
+    {
+      "name": "bmr",
+      "subtitle": "HLT-01 代谢底座",
+      "badge": "三式校验",
+      "tone": "blue",
+      "cells": [
+        "MSJ / Roza-Shizgal / Katch-McArdle 与 Hall 指数动态减重",
+        "1 kcal=4.184 kJ；Hall 稳态 23.9 kcal/d/kg，半衰期 1 年",
+        "摄入落在 BMR 至 TDEE-300 kcal；WHtR < 0.5",
+        "拿静态 7700 kcal/kg 线性外推 1 年，忽略代谢适应"
+      ]
+    },
+    {
+      "name": "gl",
+      "subtitle": "HLT-02 控糖蛋白",
+      "badge": "剂量优先",
+      "tone": "green",
+      "cells": [
+        "GL = GI × 可利用碳水(g) / 100；蛋白 g/kg 锚定三宏量与 TEF",
+        "蛋白/碳水 4、脂肪 9 kcal/g；TEF 中值 P25% C7.5% F1.5%",
+        "低 GL <= 10；减脂蛋白 1.2-1.6 g/kg；WHO 游离糖 <10%",
+        "只看西瓜 GI=76 就禁食，忽视 150 g 单份 GL 仅 7.8"
+      ]
+    },
+    {
+      "name": "budget",
+      "subtitle": "HLT-03 预算水重",
+      "badge": "均值回归",
+      "tone": "amber",
+      "cells": [
+        "7 日总热量均值回归 + 聚餐次日脂肪/糖原水/钠水/食糜四拆解",
+        "乙醇 7 kcal/g (0.789 g/ml)；1 g 糖原结合 ~3 g 水",
+        "周差控在 +/-300 kcal 内；聚餐后用 3-5 天平稳回调",
+        "把聚餐次日 +1.9 kg 误当纯长脂（实际 94.5% 非脂肪）"
+      ]
+    },
+    {
+      "name": "metabolic",
+      "subtitle": "HLT-04 代谢四高",
+      "badge": "单位对齐",
+      "tone": "purple",
+      "cells": [
+        "MASLD 5%/7%/10% 减重里程碑、Na<->NaCl 与 SI<->mg/dL 换算",
+        "Na×2.542=盐；糖 18.02、胆 38.67、TG 88.57、尿酸 59.48",
+        "WHO 钠 <2000 mg (<5 g 盐)；痛风 SUA 达标 <360 umol/L",
+        "混用国内 mmol/L 与美标 mg/dL，或把钠含量直接当食盐"
+      ]
+    }
+  ],
+  "note": "HLT-18 能量与代谢域 4 个子命令公式速查对照。"
+}

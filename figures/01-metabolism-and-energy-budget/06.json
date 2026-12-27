@@ -1,0 +1,25 @@
+{
+  "type": "decision_tree",
+  "title": "用腰高比与周均体重判趋势，过滤单日体脂秤噪声",
+  "subtitle": "程序员体成分与减脂进度监测分流协议，区分真实脂肪变化与水分波动假警报",
+  "badge": "观测分流",
+  "width": 1140,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "连续 7 天晨起空腹周均体重与腰围是否同步下降？"},
+    {"id": "o_ok", "kind": "recommend", "label": "维持当前预算（减脂在轨）", "detail": "单日体脂秤 BIA 上下波动 1–2% 属水分噪声，忽略单点抖动", "tone": "green"},
+    {"id": "q2", "kind": "question", "label": "BMI 是否正常（<24）但腰高比 WHtR ≥ 0.5 或腰围超线？"},
+    {"id": "o_visc", "kind": "recommend", "label": "中心性脂肪优先干预", "detail": "男腰围 ≥ 90 cm / 女 ≥ 85 cm 为中心性肥胖，优先提 NEAT + 抗阻减腰围", "tone": "amber"},
+    {"id": "q3", "kind": "question", "label": "周均体重连续 3 周停滞且核实摄入无隐性热量超标？"},
+    {"id": "o_adj", "kind": "recommend", "label": "按新体重重算 TDEE 并小幅调参", "detail": "日均增走 2500 步或微调摄入 150–200 kcal，保持摄入不低于 BMR", "tone": "blue"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：单看某天体脂秤跳升就砍到 1200 kcal", "detail": "重盐聚餐或训练后糖原水合可致次日重 1–1.5 kg，盲目砍热量会触发降载", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_ok", "label": "是（趋势向下）", "tone": "green"},
+    {"from": "q1", "to": "q2", "label": "否 / 怀疑假瘦", "tone": "blue"},
+    {"from": "q2", "to": "o_visc", "label": "是（内脏脂偏高）", "tone": "amber"},
+    {"from": "q2", "to": "q3", "label": "否（看平台期）", "tone": "blue"},
+    {"from": "q3", "to": "o_adj", "label": "确属真平台", "tone": "blue"},
+    {"from": "o_ok", "to": "warn", "label": "排障警示", "tone": "red"}
+  ],
+  "note": "依据 WS/T 428-2013、Ashwell & Gibson (BMC Med 2014) WHtR < 0.5 与 ESPEN BIA 指南 (Kyle 2004) 绘制。"
+}

@@ -1,0 +1,38 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "80/20 极化训练用 Zone 2 扩线粒体、4×4 拉泵血峰值",
+  "subtitle": "外周肌肉氧化能力（线粒体与乳酸清除）与中枢心脏泵血上限（每搏输出量）互补协同",
+  "badge": "生理耦合",
+  "body_height": 490,
+  "nodes": [
+    {"id": "z2", "label": "Zone 2 基座 (80%)", "tag": "可完整说话·低应激", "angle": -90, "tone": "green", "icon": "clock"},
+    {"id": "mito", "label": "I 型肌纤维线粒体", "tag": "脂肪氧化与密度扩张", "angle": -18, "tone": "teal", "icon": "bolt"},
+    {"id": "lactate", "label": "乳酸穿梭与清除", "tag": "非废物·作燃料再氧化", "angle": 54, "tone": "blue", "icon": "bolt"},
+    {"id": "hiit", "label": "挪威 4×4 间歇 (20%)", "tag": "85%–95% HRmax", "angle": 126, "tone": "red", "icon": "bolt"},
+    {"id": "sv", "label": "心脏每搏输出量 SV", "tag": "中枢 VO2max 瓶颈", "angle": 198, "tone": "purple", "icon": "crown"}
+  ],
+  "groups": [
+    {"label": "外周代谢底座（高容量低压力）", "members": ["z2", "mito", "lactate"], "tone": "green"},
+    {"label": "中枢峰值推力（低容量高刺激）", "members": ["hiit", "sv"], "tone": "purple"}
+  ],
+  "edges": [
+    {"from": "z2", "to": "mito", "label": "线粒体生物合成", "tone": "green", "curve": 16},
+    {"from": "mito", "to": "lactate", "label": "脂肪氧化高则乳酸低", "tone": "teal", "curve": 16},
+    {"from": "hiit", "to": "sv", "label": "8 周 SV 增约 10%", "tone": "red", "curve": 16},
+    {"from": "sv", "to": "z2", "label": "高储备反哺恢复力", "tone": "purple", "curve": 16}
+  ],
+  "side_notes": [
+    {
+      "title": "极化 RCT 证据",
+      "text": "Stöggl 2014（9 周 RCT）证实极化组 VO2peak 提升 +11.7%，显著优于纯高量低强与纯阈值跑。",
+      "tone": "green"
+    },
+    {
+      "title": "挪威 4×4 泵血增幅",
+      "text": "Helgerud 2007 显示每周 3 次 4×4 间歇 8 周使 VO2max 增 7.2%、每搏输出量增约 10%。",
+      "tone": "purple"
+    }
+  ],
+  "note": "依据 Seiler (2010)、Stöggl & Sperlich (2014)、Helgerud (2007)、Brooks (2018) 与 San-Millán (2018) 绘制。"
+}

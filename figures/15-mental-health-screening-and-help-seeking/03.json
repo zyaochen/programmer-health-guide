@@ -1,0 +1,62 @@
+{
+  "type": "log_tape",
+  "title": "PHQ-9 与 GAD-7 分档：10 分预警，第 9 题零容忍",
+  "subtitle": "两套国际通用自筛量表均以 10 分为专业评估阈值，同时对照四个程序员示意算例的落点",
+  "badge": "量表分档",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) PHQ-9 抑郁自筛五档（0–27 分，每题 0–3 分）与 GAD-7 焦虑自筛四档（0–21 分）",
+      "replicas": [
+        {
+          "label": "PHQ-9",
+          "role": "抑郁初筛 0–27",
+          "icon": "clock",
+          "tone": "blue",
+          "commit_idx": 2,
+          "entries": [
+            {"idx": 1, "cmd": "正常 0–4", "state": "committed"},
+            {"idx": 2, "cmd": "轻度 5–9", "state": "committed"},
+            {"idx": 3, "cmd": "中度 10–14", "state": "pending"},
+            {"idx": 4, "cmd": "中重 15–19", "state": "conflict"},
+            {"idx": 5, "cmd": "重度 20–27", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "GAD-7",
+          "role": "焦虑初筛 0–21",
+          "icon": "bolt",
+          "tone": "purple",
+          "commit_idx": 2,
+          "entries": [
+            {"idx": 1, "cmd": "正常 0–4", "state": "committed"},
+            {"idx": 2, "cmd": "轻度 5–9", "state": "committed"},
+            {"idx": 3, "cmd": "中度 10–14", "state": "pending"},
+            {"idx": 4, "cmd": "重度 15–21", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "绿框（0–9 分）多走观察或轻度咨询；跨过 10 分预警线（敏感度 79%–89%、特异度 82%–89%）建议精神科专业评估"
+    },
+    {
+      "label": "(b) 四个典型程序员自筛算例落点与分诊级别（算例来自 tools/arith.py 复算输出）",
+      "replicas": [
+        {
+          "label": "示意算例",
+          "role": "分诊对照",
+          "icon": "crown",
+          "tone": "teal",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "A·P3 (4/5)", "state": "committed"},
+            {"idx": 2, "cmd": "B·P2 (13/7)", "state": "pending"},
+            {"idx": 3, "cmd": "C·P1 (10/16)", "state": "conflict"},
+            {"idx": 4, "cmd": "D·P0 题9=1", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "括号为 PHQ-9/GAD-7 得分；边界 D 总分仅 7 分（轻度），因第 9 题自伤/轻生意念 =1 即硬触发 P0 危机干预"
+    }
+  ],
+  "note": "切点依据 Kroenke et al. (2001)、Spitzer et al. (2006) 与 Simon et al. (2013)；所有算例由 tools/arith.py 复算。"
+}

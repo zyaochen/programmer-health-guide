@@ -1,0 +1,50 @@
+{
+  "type": "log_tape",
+  "title": "夜间 HRV 只看个人 30 天滚动基线，不跟他人比绝对值",
+  "subtitle": "同样是 39.0 ms 的夜间 RMSSD 读数，对工程师 A 是红灯过载，对工程师 B 却在健康绿区",
+  "badge": "基线观测",
+  "width": 1120,
+  "panels": [
+    {
+      "label": "(a) 工程师 A（32 岁，30 天滚动基线 50.0 ± 5.42 ms，SWC 绿区 47.3–52.7 ms）连续场景轨迹",
+      "replicas": [
+        {
+          "label": "工程师 A",
+          "role": "基线 50.0 ms",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 2,
+          "entries": [
+            {"idx": 1, "cmd": "基线 50.0ms / 58bpm", "state": "committed"},
+            {"idx": 2, "cmd": "绿区 48.0ms (z-0.37)", "state": "committed"},
+            {"idx": 3, "cmd": "黄灯 43.0ms 饮酒/发版", "state": "normal"},
+            {"idx": 4, "cmd": "红灯 39.0ms (z-2.03)", "state": "conflict"},
+            {"idx": 5, "cmd": "红灯 37.0ms 感染前驱", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "5 天 P0 救火 + 欠睡把 RMSSD 压到 39.0 ms（-22.0%）、RHR 升至 64 bpm（+6 bpm），7 日均值 42.5 ms 跌穿 SWC 下沿"
+    },
+    {
+      "label": "(b) 工程师 B（38 岁，健康 30 天滚动基线 36.0 ± 4.00 ms，RHR 62 bpm）对照同日 39.0 ms 读数",
+      "replicas": [
+        {
+          "label": "工程师 B",
+          "role": "基线 36.0 ms",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "基线 36.0ms / 62bpm", "state": "committed"},
+            {"idx": 2, "cmd": "绿区 35.5ms (z-0.13)", "state": "committed"},
+            {"idx": 3, "cmd": "绿区 37.0ms (z+0.25)", "state": "committed"},
+            {"idx": 4, "cmd": "绿区 39.0ms (z+0.75)", "state": "committed"},
+            {"idx": 5, "cmd": "恢复 38.2ms / 61bpm", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "Shaffer & Ginsberg (2017) 与 Altini & Plews (2021) 指出 HRV 随年龄和遗传波动极大，横向比绝对值毫无诊断意义"
+    }
+  ],
+  "note": "所有数值与 z 分数均经 tools/arith.py 同口径复算，SWC 口径参考 Buchheit (2014) 0.5 × SD/CV 个体化阈值。"
+}

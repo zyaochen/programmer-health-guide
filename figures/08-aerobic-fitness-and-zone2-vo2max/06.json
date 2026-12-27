@@ -1,0 +1,23 @@
+{
+  "type": "decision_tree",
+  "title": "按每周可用整块时间预算，分流程序员有氧落地方案",
+  "subtitle": "所有路线均锚定 WHO 150 分钟等效线或 VILPA 生存下限，低摩擦起步、逐月加码",
+  "badge": "方案路由",
+  "width": 1140,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "每周能否划出 ≥ 120 分钟整块有氧时间？"},
+    {"id": "o_snack", "kind": "recommend", "label": "零健身房碎片路线（VILPA + 运动零食）", "detail": "工作日 4×2 min 爬楼（40 min 剧烈）+ 日走 20 min 快步，达 180 WHO 等效分与 852 MET·min", "tone": "teal"},
+    {"id": "q2", "kind": "question", "label": "已坚持规律有氧 ≥ 8 周且无关节/心脏警报？"},
+    {"id": "o_z2", "kind": "recommend", "label": "纯 Zone 2 打底路线（每周 150 分钟）", "detail": "3 次 × 45–50 min 谈话测试可完整说句的快走/单车/慢跑，先建线粒体基座与关节耐受", "tone": "blue"},
+    {"id": "o_pol", "kind": "recommend", "label": "80/20 极化升级路线（每周 180 分钟）", "detail": "3 次 × 48 min Zone 2 + 1 次 36 min 挪威 4×4 间歇，兼得高线粒体密度与 VO2max 跃升", "tone": "green"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：久坐零基础直接冲刺 HIIT 或天天卡灰色区", "detail": "急性心血管与肌腱劳损风险高，且慢性疲劳导致第 3 周放弃", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_snack", "label": "否（高压加班期）", "tone": "teal"},
+    {"from": "q1", "to": "q2", "label": "是（可排整块）", "tone": "blue"},
+    {"from": "q2", "to": "o_z2", "label": "否（新手起步）", "tone": "blue"},
+    {"from": "q2", "to": "o_pol", "label": "是（进阶提峰）", "tone": "green"},
+    {"from": "o_pol", "to": "warn", "label": "跳级警示", "tone": "red"}
+  ],
+  "note": "依据 WHO (2020)、Stamatakis (Nat Med 2022)、Seiler (2010) 与 Helgerud (2007) 构建。"
+}

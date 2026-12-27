@@ -1,0 +1,31 @@
+{
+  "type": "spacetime",
+  "title": "双过程节律耦合：腺苷稳态压与昼夜时钟共同决定睡眠窗口",
+  "subtitle": "典型作息（07:30 醒 / 23:30 睡）下 Process S 腺苷累积与 Process C（CAR / DLMO / CBTmin）协同",
+  "badge": "24h 双过程",
+  "width": 1120,
+  "lane_height": 98,
+  "nodes": [
+    {"id": "light", "label": "光线与热信号", "role": "外源授时输入", "tone": "amber", "icon": "bolt"},
+    {"id": "scn", "label": "SCN 昼夜时钟", "role": "Process C (24.18h)", "tone": "blue", "icon": "clock"},
+    {"id": "aden", "label": "腺苷稳态压", "role": "Process S 队列", "tone": "purple", "icon": "bolt"},
+    {"id": "sleep", "label": "睡眠恢复窗口", "role": "N3 清理 + REM 整合", "tone": "green", "icon": "zzz"}
+  ],
+  "events": [
+    {"node": "scn", "t": 1.6, "kind": "dot", "label": "08:00 CAR 峰值", "tone": "amber"},
+    {"node": "scn", "t": 5.6, "kind": "dot", "label": "21:30 DLMO 启动", "tone": "purple"},
+    {"node": "sleep", "t": 6.8, "t2": 9.4, "kind": "gc_pause", "label": "23:30–07:30 夜间睡眠（05:30 CBTmin）", "pos": "above", "tone": "green"},
+    {"node": "aden", "t": 6.6, "kind": "dot", "label": "清醒 16h 腺苷达峰", "tone": "red"}
+  ],
+  "messages": [
+    {"from": "light", "to": "scn", "t1": 0.6, "t2": 1.4, "label": "07:30 晨光 ≥10k lx 锚定", "tone": "amber"},
+    {"from": "scn", "to": "aden", "t1": 2.4, "t2": 3.4, "label": "日间促醒抵消腺苷", "tone": "blue"},
+    {"from": "light", "to": "scn", "t1": 4.5, "t2": 5.4, "label": "21:30 降暗 + 温水澡散热", "tone": "teal"},
+    {"from": "aden", "to": "sleep", "t1": 6.7, "t2": 7.5, "label": "高腺苷 + 低体温入 N3", "tone": "purple"},
+    {"from": "sleep", "to": "aden", "t1": 8.3, "t2": 9.3, "label": "深睡清腺苷，后半夜进 REM", "tone": "green"}
+  ],
+  "callouts": [
+    {"node": "sleep", "t": 4.8, "text": "风险：22:00 后看亮屏抑制褪黑素约 55%，DLMO 后移超 1.5h，Process C 与 S 脱节。", "side": "bottom", "tone": "red"}
+  ],
+  "note": "依据 Borbély et al. (2016)、Czeisler et al. (1999)、Chang et al. (2015) 与 Haghayegh et al. (2019) 绘制。"
+}

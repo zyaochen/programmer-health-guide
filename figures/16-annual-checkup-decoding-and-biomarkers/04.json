@@ -1,0 +1,38 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "超声影像分清良性低危随访与高危红旗莫被术语吓倒",
+  "subtitle": "把体检报告里的常见影像和心电术语拆成「生理/低危随访」与「真红旗/进阶评估」两圈",
+  "badge": "影像排雷",
+  "width": 1120,
+  "body_height": 470,
+  "nodes": [
+    {"id": "n1", "label": "甲状腺 2–3 类", "tag": "良性定期超声", "angle": -110, "tone": "green", "icon": "clock"},
+    {"id": "n2", "label": "肺结节 <6 mm", "tag": "低危恶性 <1%", "angle": -45, "tone": "green", "icon": "clock"},
+    {"id": "n3", "label": "常运动窦缓", "tag": "HR >=30 生理", "angle": 15, "tone": "teal", "icon": "zzz"},
+    {"id": "n4", "label": "脂肪肝分层", "tag": "FIB-4 / VCTE", "angle": 85, "tone": "amber", "icon": "crown"},
+    {"id": "n5", "label": "甲状腺 4B+/大", "tag": "达尺寸查穿刺", "angle": 150, "tone": "red", "icon": "crash"},
+    {"id": "n6", "label": "肺结节 >8 mm", "tag": "或毛刺分叶", "angle": 210, "tone": "red", "icon": "crash"}
+  ],
+  "groups": [
+    {"label": "低危随访与生理正常圈", "members": ["n1", "n2", "n3"], "tone": "green"},
+    {"label": "进阶评估与真红旗圈", "members": ["n4", "n5", "n6"], "tone": "red"}
+  ],
+  "edges": [
+    {"from": "n4", "to": "n5", "label": "同步查代谢", "tone": "amber", "dashed": true, "curve": 16},
+    {"from": "n2", "to": "n6", "label": "动态增大升级", "tone": "red", "dashed": true, "curve": -14}
+  ],
+  "side_notes": [
+    {
+      "title": "低危不恐慌",
+      "text": "Fleischner 2017：低危成人 <6 mm 实性肺结节恶性概率 <1% 无需常规复查 CT；ACR TI-RADS TR3 >=2.5 cm 才考虑 FNA；常锻炼无症状窦缓 >=30 bpm 属迷走适应。",
+      "tone": "green"
+    },
+    {
+      "title": "脂肪肝看硬度",
+      "text": "普通 B 超难量化轻度脂肪变与纤维化：先算 FIB-4（<1.3 排除进展期纤维化），高危或 >=1.3 加查 FibroScan（<8 kPa 排除，>=12 kPa 高度提示）。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 ACR TI-RADS 2017、C-TIRADS 2020、Fleischner 2017、Sharma JACC 2017 与 AASLD 2023 指南整理。"
+}

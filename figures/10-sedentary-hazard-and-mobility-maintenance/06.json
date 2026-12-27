@@ -1,0 +1,25 @@
+{
+  "type": "decision_tree",
+  "title": "肌腱酸胀可工间重置，神经麻木萎缩须及时就诊",
+  "subtitle": "程序员肩颈、下腰与手腕不适的循证分诊决策树，区分可自我维护劳损与专科红旗",
+  "badge": "红旗分诊",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "有无拇食中指麻木、夜间麻醒、大鱼际萎缩或下肢放射痛？"},
+    {"id": "o_red", "kind": "recommend", "label": "立即骨科 / 手外科 / 脊柱外科就诊", "detail": "属正中神经卡压（CTS-6）或神经根受压红旗，早评估防不可逆神经损伤", "tone": "red"},
+    {"id": "q2", "kind": "question", "label": "是否仅为久坐后颈肩发紧、腰部酸胀且无麻木无力？"},
+    {"id": "o_self", "kind": "recommend", "label": "启动微中断 + 5 分钟重置 + McGill Big 3", "detail": "配合显示器/椅高/手腕中立位硬件调校，连续执行 2–4 周观察趋势", "tone": "green"},
+    {"id": "q3", "kind": "question", "label": "规范自我干预 2–4 周后疼痛仍未缓解或加重？"},
+    {"id": "o_pt", "kind": "recommend", "label": "预约康复医学科 / 物理治疗师评估", "detail": "按 AAOS 2024 与 WHO 2023 指南排查病因，制定个体化运动或支具方案", "tone": "amber"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：猛做仰卧起坐、大力掰颈响声或暴力牵拉发麻手腕", "detail": "高屈曲压缩加重椎间盘风险；盲目暴力拉扯受压神经可放大炎症水肿", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_red", "label": "任一项为是", "tone": "red"},
+    {"from": "q1", "to": "q2", "label": "均无红旗", "tone": "blue"},
+    {"from": "q2", "to": "o_self", "label": "是（机械劳损）", "tone": "green"},
+    {"from": "q2", "to": "q3", "label": "疼痛偏重/反复", "tone": "amber"},
+    {"from": "q3", "to": "o_pt", "label": "无改善或加重", "tone": "amber"},
+    {"from": "o_self", "to": "warn", "label": "避坑警示", "tone": "red"}
+  ],
+  "note": "依据 AAOS/ASSH CTS 指南 (2024)、Teunis et al. (2024)、WHO 慢性腰痛指南 (2023) 与 Ballestero-Perez (2017) 绘制。"
+}

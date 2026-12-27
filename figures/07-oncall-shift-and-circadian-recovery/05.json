@@ -1,0 +1,74 @@
+{
+  "type": "log_tape",
+  "title": "周末晚起制造 3.25 小时社会时差，安全红线 ≤ +1 小时",
+  "subtitle": "工作日与周末睡眠中点偏移（Delta MS = |MSF - MSW|）的周内生物钟错位槽位对照",
+  "badge": "社会时差",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 高社会时差作息：工作日 00:30–07:30 vs 周末 03:00–11:30（Delta MS = 3.25 h）",
+      "replicas": [
+        {
+          "label": "周一至周五",
+          "role": "MSW 04:00 (7.0h)",
+          "icon": "clock",
+          "tone": "amber",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "00:30 睡", "state": "committed"},
+            {"idx": 2, "cmd": "中点 04:00", "state": "committed"},
+            {"idx": 3, "cmd": "07:30 闹醒", "state": "committed"},
+            {"idx": 4, "cmd": "周一困倦峰", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "周六与周日",
+          "role": "MSF 07:15 (8.5h)",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "03:00 熬夜", "state": "conflict"},
+            {"idx": 2, "cmd": "中点 07:15", "state": "conflict"},
+            {"idx": 3, "cmd": "11:30 晚起", "state": "conflict"},
+            {"idx": 4, "cmd": "等效跨 3 时区", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "每增加 1 小时社会时差，超重/肥胖风险升约 33%（Roenneberg 2012），代谢综合征 OR=1.3（Parsons 2015）"
+    },
+    {
+      "label": "(b) 红线控时差作息：工作日 23:30–07:00 vs 周末 00:15–08:00（Delta MS = 0.875 h）",
+      "replicas": [
+        {
+          "label": "周一至周五",
+          "role": "MSW 03:15 (7.5h)",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "23:30 睡", "state": "committed"},
+            {"idx": 2, "cmd": "中点 03:15", "state": "committed"},
+            {"idx": 3, "cmd": "07:00 自然起", "state": "committed"},
+            {"idx": 4, "cmd": "相位稳定", "state": "committed"}
+          ]
+        },
+        {
+          "label": "周六与周日",
+          "role": "MSF 04:08 (+1h起)",
+          "icon": "zzz",
+          "tone": "blue",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "00:15 睡", "state": "committed"},
+            {"idx": 2, "cmd": "中点 04:08", "state": "committed"},
+            {"idx": 3, "cmd": "08:00 红线起", "state": "committed"},
+            {"idx": 4, "cmd": "午后 20m 小睡", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "周末起床不晚于工作日 +1 小时，Delta MS 压回 52.5 分钟以内，残余疲倦改由 15:00 前 20 分钟小睡填补"
+    }
+  ],
+  "note": "依据 Wittmann (2006)、Roenneberg (2012)、Parsons (2015) 与 Depner (2019) 由标准库脚本复算绘制。"
+}

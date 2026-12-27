@@ -1,0 +1,29 @@
+{
+  "type": "spacetime",
+  "title": "坐 38 分站 20 分加 2 分走动，兼顾脊柱减压与静脉回流",
+  "subtitle": "单小时闭环 × 8 轮 = 累计站立 160 min (2.67 h) + 走动 16 min，避开久坐与 >2h 久站两端陷阱",
+  "badge": "8h 坐站时序",
+  "width": 1140,
+  "lane_height": 96,
+  "nodes": [
+    {"id": "desk", "label": "升降桌 / 地垫", "role": "硬件触发器", "tone": "blue", "icon": "clock"},
+    {"id": "spine", "label": "腰椎 L4–L5", "role": "盘内压与营养流", "tone": "green", "icon": "crown"},
+    {"id": "vein", "label": "下肢静脉 / 足底", "role": "静水压与肌泵", "tone": "purple", "icon": "bolt"},
+    {"id": "meta", "label": "能耗 / 认知", "role": "Saeidifard 模型", "tone": "amber", "icon": "bolt"}
+  ],
+  "events": [
+    {"node": "spine", "t": 2.4, "kind": "commit", "label": "微后仰坐 38–40m (0.30 MPa)", "pos": "above", "tone": "green"},
+    {"node": "vein", "t": 6.0, "kind": "commit", "label": "踩垫站 20m 微曲膝换重心", "pos": "above", "tone": "purple"},
+    {"node": "meta", "t": 9.2, "kind": "commit", "label": "8轮合计 +58 kcal/d", "pos": "above", "tone": "amber"}
+  ],
+  "messages": [
+    {"from": "desk", "to": "spine", "t1": 0.6, "t2": 1.6, "label": "落桌 69.1 cm（175 cm 示意）", "tone": "blue"},
+    {"from": "desk", "to": "vein", "t1": 4.2, "t2": 5.2, "label": "一键升桌 109.4 cm + 抗疲劳垫", "tone": "purple"},
+    {"from": "spine", "to": "meta", "t1": 5.6, "t2": 6.8, "label": "静态站立 +0.15 kcal/min", "tone": "amber"},
+    {"from": "vein", "to": "meta", "t1": 7.6, "t2": 8.8, "label": "轻走 2m 泵血 (+34 kcal/d)", "tone": "green"}
+  ],
+  "callouts": [
+    {"node": "meta", "t": 4.2, "text": "Waters & Dick (2015)：连续静态久站 >2h 增慢性静脉淤血与足底痛，单次站立宜守 15–30 min。", "side": "bottom", "tone": "red"}
+  ],
+  "note": "坐 40/站 20 纯站立 8 轮额外耗能 24.0 kcal/d；改为坐 38/站 20/走 2（全天轻步走 16 min）额外增耗 34.0 kcal/d，合计 +58.0 kcal/d。"
+}

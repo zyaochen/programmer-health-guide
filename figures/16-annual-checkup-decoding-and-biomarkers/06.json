@@ -1,0 +1,30 @@
+{
+  "type": "spacetime",
+  "title": "体检前 72 小时防采样污染协议决定化验单信噪比",
+  "subtitle": "把体检当作一次严谨的生产系统基准压测，从 T-72h 起切断肌损、酒精与进食噪声",
+  "badge": "72h 协议",
+  "width": 1140,
+  "lane_height": 98,
+  "nodes": [
+    {"id": "muscle", "label": "肌肉与训练", "role": "ALT/AST/CK/Scr", "tone": "purple", "icon": "bolt"},
+    {"id": "diet", "label": "饮食与饮酒", "role": "TG/GGT/UA/FPG", "tone": "amber", "icon": "clock"},
+    {"id": "sleep", "label": "作息与咖啡", "role": "血压/心率/皮质醇", "tone": "teal", "icon": "zzz"},
+    {"id": "lab", "label": "采血与留样", "role": "07:00–09:00 基准", "tone": "green", "icon": "crown"}
+  ],
+  "events": [
+    {"node": "muscle", "t": 0.9, "t2": 3.5, "kind": "gc_pause", "label": "T-72h 停大重量抗阻与长跑", "pos": "above", "tone": "purple"},
+    {"node": "diet", "t": 4.2, "kind": "dot", "label": "T-24h 禁酒与高脂暴食", "tone": "amber"},
+    {"node": "sleep", "t": 6.6, "t2": 8.4, "kind": "gc_pause", "label": "T-12h 规律睡、停咖啡茶烟", "pos": "below", "tone": "teal"},
+    {"node": "lab", "t": 9.3, "kind": "dot", "label": "T-0 空腹采血 + 中段尿", "tone": "green"}
+  ],
+  "messages": [
+    {"from": "muscle", "to": "lab", "t1": 1.6, "t2": 3.0, "label": "防 AST/ALT/肌酐假升高", "tone": "purple"},
+    {"from": "diet", "to": "lab", "t1": 4.5, "t2": 5.5, "label": "防 TG 乳糜血与 GGT 抖动", "tone": "amber"},
+    {"from": "diet", "to": "sleep", "t1": 6.3, "t2": 7.3, "label": "8–12h 空腹可小口喝白水", "tone": "blue"},
+    {"from": "sleep", "to": "lab", "t1": 8.4, "t2": 9.1, "label": "静坐 5 min 测血压", "tone": "green"}
+  ],
+  "callouts": [
+    {"node": "lab", "t": 4.6, "text": "女性避开经期前后 3 天留尿与做妇科超声；慢病降压/降糖药是否停服需提前遵医嘱。", "side": "bottom", "tone": "green"}
+  ],
+  "note": "依据 EFLM WG-PA 空腹采血标准化指南（Simundic 2014）与 Pettersson 2008 运动肝酶动力学整理。"
+}

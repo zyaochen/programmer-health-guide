@@ -1,0 +1,27 @@
+{
+  "type": "decision_tree",
+  "title": "按 HRV 红灯与倦怠泛化边界决定自救还是专业评估",
+  "subtitle": "先排除泛化至假期的临床情绪障碍，再用夜间 HRV 与 RHR 区分急性感染与慢性工作过载",
+  "badge": "降载分流",
+  "width": 1140,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "情绪耗竭与快感丧失是否持续 >=2 周并泛化至假期？"},
+    {"id": "o_pro", "kind": "recommend", "label": "转入 HLT-15 自筛与专业评估", "detail": "完成 PHQ-9 / GAD-7 自筛，必要时预约公立医院精神科或心理科", "tone": "purple"},
+    {"id": "q2", "kind": "question", "label": "夜间 RMSSD < -1.5 SD，或 7 日均值 < -0.5 SD 且 RHR 升 >=4 bpm？"},
+    {"id": "o_keep", "kind": "recommend", "label": "维持日常节律与周度 SRR 监控", "detail": "保持每周 SRR <= 1.0，继续记录 30 天滚动基线与工间微协议", "tone": "green"},
+    {"id": "q3", "kind": "question", "label": "是否伴发热咽痛、饮酒或单夜 RMSSD 跌超 25%？"},
+    {"id": "o_sick", "kind": "recommend", "label": "先排查急性感染或单次生理冲击", "detail": "暂停高强度训练与酒精，补水并监测体温与次日 RHR 恢复", "tone": "amber"},
+    {"id": "o_deload", "kind": "recommend", "label": "启动 72 小时降载与微协议", "detail": "每日 5 min 循环叹息 + 午间 25 min 户外 + 晚间静音 IM + 保 7.5h 睡眠", "tone": "blue"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：红灯期靠灌咖啡硬扛并深夜刷屏补偿", "detail": "掩盖疲劳信号、叠加睡眠债，将短期代偿推入长期职业倦怠", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_pro", "label": "是（越过倦怠边界）", "tone": "purple"},
+    {"from": "q1", "to": "q2", "label": "否（限工作场景）", "tone": "blue"},
+    {"from": "q2", "to": "o_keep", "label": "否（指标在绿区）", "tone": "green"},
+    {"from": "q2", "to": "q3", "label": "是（客观红灯）", "tone": "red"},
+    {"from": "q3", "to": "o_sick", "label": "是（急性应激/感染）", "tone": "amber"},
+    {"from": "q3", "to": "o_deload", "label": "否（慢性工作过载）", "tone": "blue"},
+    {"from": "o_deload", "to": "warn", "label": "常见踩坑", "tone": "red"}
+  ],
+  "note": "分诊阈值综合 Buchheit (2014)、Altini & Plews (2021) 与 WHO ICD-11 QD85 边界；临床评估衔接 HLT-15。"
+}

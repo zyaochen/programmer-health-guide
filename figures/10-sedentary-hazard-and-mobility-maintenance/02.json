@@ -1,0 +1,32 @@
+{
+  "type": "spacetime",
+  "title": "每 30 分钟轻步走 5 分钟，显著削平餐后血糖峰值",
+  "subtitle": "8 小时工作日中无中断久坐与微中断协议对下肢肌群、餐后血糖与血管内皮的时序交互",
+  "badge": "工间时序",
+  "width": 1140,
+  "lane_height": 98,
+  "nodes": [
+    {"id": "timer", "label": "微中断节拍器", "role": "30–45 min 调度", "tone": "blue", "icon": "clock"},
+    {"id": "muscle", "label": "下肢抗重力肌", "role": "LPL 与糖转运", "tone": "green", "icon": "bolt"},
+    {"id": "glucose", "label": "餐后血糖与血压", "role": "iAUC / SBP", "tone": "purple", "icon": "crown"},
+    {"id": "vessel", "label": "股浅动脉内皮", "role": "剪切率 / FMD", "tone": "teal", "icon": "clock"}
+  ],
+  "events": [
+    {"node": "muscle", "t": 0.7, "t2": 2.9, "kind": "gc_pause", "label": "连续久坐电静默（LPL 抑制）", "pos": "above", "tone": "red"},
+    {"node": "vessel", "t": 3.1, "kind": "crash", "label": "1–3h FMD 显著滑落", "tone": "red"},
+    {"node": "timer", "t": 4.3, "kind": "dot", "label": "T=30 min 触发起身", "tone": "blue"},
+    {"node": "muscle", "t": 5.3, "kind": "commit", "label": "轻走 3–5 min / 3.2 km/h", "pos": "above", "tone": "green"},
+    {"node": "glucose", "t": 7.6, "kind": "commit", "label": "血糖峰 -58% / 血压 -4~5", "tone": "green"},
+    {"node": "vessel", "t": 9.3, "kind": "commit", "label": "FMD 与剪切率保持稳态", "tone": "teal"}
+  ],
+  "messages": [
+    {"from": "muscle", "to": "glucose", "t1": 1.5, "t2": 2.7, "label": "摄取放缓 -> 餐后尖峰", "tone": "red", "dashed": true},
+    {"from": "timer", "to": "muscle", "t1": 4.4, "t2": 5.2, "label": "起身走动 / 接水 / 半蹲", "tone": "blue"},
+    {"from": "muscle", "to": "glucose", "t1": 5.7, "t2": 6.9, "label": "非胰岛素依赖糖摄取", "tone": "green"},
+    {"from": "muscle", "to": "vessel", "t1": 7.8, "t2": 9.0, "label": "肌泵回流 -> 维持剪切率", "tone": "teal"}
+  ],
+  "callouts": [
+    {"node": "vessel", "t": 6.0, "text": "对照（Dunstan 2012 / Dempsey 2016）：每 20–30 min 走 2–3 min 或简易抗阻，同样降血糖 iAUC 24%–39%。", "side": "bottom", "tone": "green"}
+  ],
+  "note": "依据 Duran (MSSE 2023)、Dunstan (2012)、Dempsey (2016) 与 Thosar (2015) 随机交叉试验绘制。"
+}

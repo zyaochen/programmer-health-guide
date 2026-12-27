@@ -1,0 +1,28 @@
+{
+  "type": "state_machine",
+  "title": "破窗放弃毁在连漏两天，降级最小习惯可保住 66 天链条",
+  "subtitle": "Lally 实证偶漏 1 天几乎不损自动化曲线；决定成败的是第 2 天重启还是滑入破窗",
+  "badge": "习惯恢复状态机",
+  "width": 1140,
+  "row_height": 196,
+  "states": [
+    {"id": "steady", "label": "常态执行态", "sub": "标准动作（如 30 min 运动）", "row": 0, "col": 0, "tone": "green", "icon": "crown"},
+    {"id": "slip", "label": "偶发单日断档", "sub": "加班漏 1 天（仅延 1 天）", "row": 0, "col": 1, "tone": "amber", "icon": "clock"},
+    {"id": "mvh", "label": "最小降级态 MVH", "sub": "5 min 俯卧撑+深蹲保链条", "row": 1, "col": 0, "tone": "blue", "icon": "bolt"},
+    {"id": "collapse", "label": "破窗放弃态 AVE", "sub": "完美主义自责→年仅 17 天", "row": 1, "col": 1, "tone": "red", "icon": "crash"}
+  ],
+  "transitions": [
+    {"from": "steady", "to": "slip", "label": "突发故障/加班", "tone": "amber", "curve": -20},
+    {"from": "slip", "to": "steady", "label": "次日即恢复（不连漏）", "tone": "green", "curve": -44},
+    {"from": "steady", "to": "mvh", "label": "高压日降级", "tone": "blue", "curve": 54},
+    {"from": "mvh", "to": "steady", "label": "回稳切回标准", "tone": "green", "curve": 54},
+    {"from": "slip", "to": "collapse", "label": "全有或全无自责", "tone": "red", "curve": 28},
+    {"from": "collapse", "to": "mvh", "label": "去掉羞耻感，5 分钟冷启动", "tone": "teal", "style": "dashed", "curve": 22}
+  ],
+  "guards_title": "习惯防崩盘双护栏（Lally 2010 / Singh 2024 / Gollwitzer 2006）",
+  "guards": [
+    "中位数 66 天到 95% 自动化（范围 18–254 天；第 21 天仅 61.4%），不拿 21 天当验收终点",
+    "Never Miss Twice：允许偶漏 1 天，绝不连续跳过 2 天；用「如果加班到 21:00，回家就做 5 分钟 MVH」锁死接口"
+  ],
+  "note": "依据 Lally et al. (2010)、Singh et al. (2024)、Larimer & Marlatt (1999) AVE 模型与 Gollwitzer & Sheeran (2006) 绘制。"
+}

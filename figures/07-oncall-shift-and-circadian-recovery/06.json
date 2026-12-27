@@ -1,0 +1,23 @@
+{
+  "type": "decision_tree",
+  "title": "围绕核心体温谷底定向用光，东飞避晨光、西飞补暮光",
+  "subtitle": "跨 8 时区出差与跨洋协作的光相位响应曲线（PRC）及外周进食锚定分流协议",
+  "badge": "跨时区路由",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "算出出发地 CBTmin（醒前 ~2.5h）并换算到达地时间"},
+    {"id": "q2", "kind": "question", "label": "跨时区方向是向东（提前时钟）还是向西（推迟时钟）？"},
+    {"id": "o_east", "kind": "recommend", "label": "东飞 +8h：先避早光再补午后光（约 5.3–8.0 天）", "detail": "首日到达地 CBTmin=12:30：12:30 前戴墨镜避强光，12:30 后晒强光；睡前 4.5h 可选 0.5 mg 褪黑素", "tone": "blue"},
+    {"id": "o_west", "kind": "recommend", "label": "西飞 -8h：傍晚补强光、晚间避光（约 4.0–5.3 天）", "detail": "首日到达地 CBTmin=20:30：17:00–20:00 接触强光推迟节律，20:30 后调暗环境并保持黑暗睡眠", "tone": "green"},
+    {"id": "o_meal", "kind": "recommend", "label": "外周同步：东西飞落地均按当地三餐定时进食", "detail": "Wehrens (2017) 证实进食时机可直接移动血糖与脂肪组织 PER2 节律，避开深夜加餐", "tone": "teal"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：跨 ≥8 时区东飞落地一早猛晒太阳", "detail": "光线误落 CBTmin 前会触发 16h 反向重同步（antidromic shift），适应期被拉长至约 10.7 天", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "q2", "label": "确定首日临界点", "tone": "blue"},
+    {"from": "q2", "to": "o_east", "label": "东飞（提前 1.0–1.5h/d）", "tone": "blue"},
+    {"from": "q2", "to": "o_west", "label": "西飞（推迟 1.5–2.0h/d）", "tone": "green"},
+    {"from": "o_east", "to": "warn", "label": "用光反了", "tone": "red"},
+    {"from": "o_west", "to": "o_meal", "label": "外周进食锚定", "tone": "teal"}
+  ],
+  "note": "依据 Eastman & Burgess (Sleep Med Clin 2009)、Khalsa et al. (J Physiol 2003) 与 Wehrens et al. (Curr Biol 2017) 绘制。"
+}

@@ -1,0 +1,54 @@
+{
+  "type": "evolution_chain",
+  "title": "极端断碳难以长期维系，全谷物替代才稳步减脂",
+  "subtitle": "从精制碳水过载到盲目断碳反扑，再用 DIETFITS 与 Cochrane 循证回到高质量碳水路线",
+  "badge": "碳水纠偏",
+  "width": 1140,
+  "cols": 3,
+  "steps": [
+    {
+      "era": "状态 1 · 痛点起点",
+      "title": "精制碳水与游离糖过载",
+      "problem": "白米面盖饭 + 含糖奶茶，碳水占比偏高且纤维严重不足",
+      "breakthrough": "意识到控糖与减重必要，开始寻找快速见效方案",
+      "new_pain": "把所有碳水混为一谈，误以为「主食=长胖元凶」",
+      "tone": "slate"
+    },
+    {
+      "era": "状态 2 · 极端误区",
+      "title": "「男生撑得住就断碳水」",
+      "problem": "照搬生酮/零主食方案（碳水 <50 g/d），靠意志力硬扛",
+      "breakthrough": "前 1–2 周糖原排空带走结合水，体重秤快速下跌 1.5–2.5 kg",
+      "new_pain": "酮流感脑雾、便秘、血浆 T3 下调（4.1 pmol/L），社交聚餐崩盘复胖",
+      "tone": "red"
+    },
+    {
+      "era": "状态 3 · 循证破局",
+      "title": "高质量碳水 + 总量配额",
+      "problem": "DIETFITS (n=609) 与 Cochrane (61 RCT) 证伪低碳神奇优势",
+      "breakthrough": "12 个月健康低碳 (-6.0 kg) 与健康低脂 (-5.3 kg) 无显著差异",
+      "new_pain": "真正瓶颈从「能不能戒米饭」转为外食环境如何稳定替换精制谷物",
+      "tone": "green"
+    }
+  ],
+  "branches": [
+    {
+      "title": "主流推荐：均衡全谷物路线（45%–55% 碳水）",
+      "detail": "落在 ARIC 队列最低死亡风险带 (50%–55%)；用糙米/燕麦/杂豆/薯类替换一半白米面，达标 25–29 g/d 膳食纤维",
+      "tone": "green"
+    },
+    {
+      "title": "备选路线：温和植物型低碳（30%–40% 碳水）",
+      "detail": "若偏好少主食，用蔬菜、坚果、豆类与全谷替代而非高饱和红肉加工肉（植物替代 HR 0.82 vs 动物替代 HR 1.18）",
+      "tone": "teal"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "核心结论",
+      "text": "该砍的是游离糖（<10%，理想 <5%）与精制白米面，不是大脑与高强度编码依赖的全部碳水化合物。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Gardner DIETFITS (JAMA 2018)、Naude (Cochrane 2022)、Seidelmann (Lancet Public Health 2018) 与 Iacovides (PLoS ONE 2022)。"
+}

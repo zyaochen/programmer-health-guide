@@ -1,0 +1,53 @@
+{
+  "type": "evolution_chain",
+  "title": "心肺适能每高一档生存收益递增，无过高有害拐点",
+  "subtitle": "依据 Mandsager (2018, n=122,007)、Kodama (2009) 与 Kokkinos (2022, n=750,302) 队列分层",
+  "badge": "长寿梯度",
+  "cols": 3,
+  "steps": [
+    {
+      "era": "低适能档 (<25%)",
+      "title": "久坐心肺透支区",
+      "problem": "最大有氧能力常低于 7.9 METs，上三层楼即明显气短",
+      "breakthrough": "风险可逆：从最差一档跨向次低档，单单位 MET 的边际降险最大",
+      "new_pain": "相对于精英档全因死亡 HR 达 5.04，高于吸烟 (1.41) 与糖尿病 (1.40)",
+      "tone": "red"
+    },
+    {
+      "era": "中上达标 (50%–74%)",
+      "title": "WHO 150 分钟稳态基座",
+      "problem": "停留在低于平均档 (25%–49%) 仍比中上档高出 41% 死亡风险",
+      "breakthrough": "稳定每周 150–300 分钟中等有氧，每增 1 MET 降全因死亡 13%",
+      "new_pain": "若长期只做单一低速散步，心室每搏输出量与峰值摄氧量提升放缓",
+      "tone": "blue"
+    },
+    {
+      "era": "高适能 / 精英 (≥75%)",
+      "title": "高储备心肺引擎",
+      "problem": "常见担忧：高强度耐力训练是否存在过度有害的 U 型拐点",
+      "breakthrough": "精英档较低档 HR 降至 0.20，较次高档仍再降 23% (HR 0.77)",
+      "new_pain": "需靠 80/20 极化配比与充足睡眠恢复维持，避免突击过量致伤",
+      "tone": "green"
+    }
+  ],
+  "branches": [
+    {
+      "title": "每 +1 MET 量化收益",
+      "detail": "Kodama 2009 荟萃 102,980 人：每多 1 MET（3.5 mL/kg/min）全因死亡 RR 0.87、心血管事件 RR 0.85",
+      "tone": "teal"
+    },
+    {
+      "title": "高龄与慢病同样成立",
+      "detail": "Mandsager 2018 显示 70 岁以上（HR 0.71）及高血压人群（HR 0.70）精英档仍优于高适能档",
+      "tone": "purple"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "工程便签",
+      "text": "AHA 科学声明将心肺适能（CRF）列为临床生命体征：先脱离最低 25% 危险带，再逐年把 VO2max 往同龄前 25% 推进。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Mandsager et al. (JAMA Netw Open 2018)、Kodama et al. (JAMA 2009)、Kokkinos et al. (JACC 2022) 与 AHA (2016) 绘制。"
+}

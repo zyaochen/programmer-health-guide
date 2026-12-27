@@ -1,0 +1,88 @@
+{
+  "type": "log_tape",
+  "title": "8 小时工间插 10–15 次微走，日增 3500–6200 步",
+  "subtitle": "四档 8 小时工作日微中断排程步数核算，以及零器械 5 分钟工间重置协议槽位拆解",
+  "badge": "工间槽位",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 8 小时（480 min）工作日微中断排程对比（按轻步走 90 步/min、75 kg 核算）",
+      "replicas": [
+        {
+          "label": "纯久坐基线",
+          "role": "3×2m / 540 步",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "非久坐 6 min", "state": "conflict"},
+            {"idx": 2, "cmd": "久坐 7.90 h", "state": "conflict"},
+            {"idx": 3, "cmd": "最长连坐 120m", "state": "conflict"},
+            {"idx": 4, "cmd": "净增 0 步", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "30m 走 3m",
+          "role": "15 次 / 4050 步",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "非久坐 45 min", "state": "committed"},
+            {"idx": 2, "cmd": "久坐 7.25 h", "state": "committed"},
+            {"idx": 3, "cmd": "连坐 <=30 m", "state": "committed"},
+            {"idx": 4, "cmd": "净增 3510 步", "state": "committed"}
+          ]
+        },
+        {
+          "label": "45m 走 5m",
+          "role": "10 次 / 4500 步",
+          "icon": "clock",
+          "tone": "teal",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "非久坐 50 min", "state": "committed"},
+            {"idx": 2, "cmd": "久坐 7.17 h", "state": "committed"},
+            {"idx": 3, "cmd": "连坐 <=45 m", "state": "committed"},
+            {"idx": 4, "cmd": "净增 3960 步", "state": "committed"}
+          ]
+        },
+        {
+          "label": "30m 走 5m",
+          "role": "15 次 / 6750 步",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "非久坐 75 min", "state": "committed"},
+            {"idx": 2, "cmd": "久坐 6.75 h", "state": "committed"},
+            {"idx": 3, "cmd": "连坐 <=30 m", "state": "committed"},
+            {"idx": 4, "cmd": "净增 6210 步", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "每 30m 走 3m 与每 45m 走 5m 分别年累计 101 万与 112.5 万步；30m 走 5m 对齐 Duran (2023) 最优控糖剂量"
+    },
+    {
+      "label": "(b) 零器械 5 分钟工间重置协议（每次午后或 2–3 轮专注块后串联执行）",
+      "replicas": [
+        {
+          "label": "5 分钟重置",
+          "role": "肩颈->胸->髋->腕",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "下巴后缩 60s", "state": "committed"},
+            {"idx": 2, "cmd": "门框扩胸 60s", "state": "committed"},
+            {"idx": 3, "cmd": "胸椎旋转 60s", "state": "committed"},
+            {"idx": 4, "cmd": "站姿伸髋 60s", "state": "committed"},
+            {"idx": 5, "cmd": "神经滑动 60s", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "全程无需垫子或器械，无痛范围内轻柔活动，若诱发手指刺麻或锐痛立即停止"
+    }
+  ],
+  "note": "依据标准库算例核算、Duran (2023)、Dempsey (2016) 与临床运动康复原则绘制。"
+}

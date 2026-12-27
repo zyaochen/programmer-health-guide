@@ -1,0 +1,27 @@
+{
+  "type": "decision_tree",
+  "title": "团队过载与 On-Call 治理：先清告警噪声，再补排班与调休",
+  "subtitle": "按日内打断、轮值告警信噪比与值班人数逐层诊断，用客观数据谈边界而非靠个人硬扛",
+  "badge": "边界治理决策",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "日内 IM/邮件频繁弹窗打断，还是夜间 On-Call 过载？"},
+    {"id": "o_im", "kind": "recommend", "label": "异步优先 + 每日 4 窗口批处理 IM", "detail": "检查从 32 次降至 4 次（-87.5%），腾出 3 段 90–120 min 深度块；下班关通知保心理脱离", "tone": "teal"},
+    {"id": "q2", "kind": "question", "label": "近 4 周单班次（12h）告警 >2 起或噪声 ≥20%？"},
+    {"id": "o_snr", "kind": "recommend", "label": "先治告警信噪比（删/合/转工单）", "detail": "例：8 次呼叫仅 2 次可操作（SNR 25%）；先清 75% 噪声，不把工程师当人工过滤器", "tone": "amber"},
+    {"id": "q3", "kind": "question", "label": "主值班占比 >25%（单站 <4 人或双站 <6 人）？"},
+    {"id": "o_cap", "kind": "recommend", "label": "启动排班扩容 + 显式补偿调休协议", "detail": "对齐 SRE 50% 运维/25% 值班上限；夜间处理累计 ≥1 小时或被叫醒 ≥2 次触发延迟到岗/换休", "tone": "green"},
+    {"id": "o_ok", "kind": "recommend", "label": "维持可持续巡检（周工时 ≤45–48 h）", "detail": "每季度复盘告警趋势与心理脱离评分，防止运维杂务悄悄吞噬工程改进时间", "tone": "blue"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：拿全员 60h 加班和值班硬扛掩盖架构债", "detail": "待命不可预测性本身即引发疲劳与睡眠受损，跨 55h/周将付出卒中 +35% 健康代价", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_im", "label": "日内打断为主", "tone": "teal"},
+    {"from": "q1", "to": "q2", "label": "On-Call / 长期超载", "tone": "blue"},
+    {"from": "q2", "to": "o_snr", "label": "是（噪声过高）", "tone": "amber"},
+    {"from": "q2", "to": "q3", "label": "否（均为真故障）", "tone": "blue"},
+    {"from": "q3", "to": "o_cap", "label": "是（人力不足）", "tone": "green"},
+    {"from": "q3", "to": "o_ok", "label": "否（配额健康）", "tone": "blue"},
+    {"from": "o_snr", "to": "warn", "label": "治理缺位后果", "tone": "red"}
+  ],
+  "note": "依据 Google SRE Book Ch.11 (2016)、Ziebertz (2015)、Hall (2017)、Kushlev & Dunn (2015) 与 Wendsche (2017) 绘制。"
+}

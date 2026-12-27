@@ -1,0 +1,61 @@
+{
+  "type": "log_tape",
+  "title": "避开灰色区过劳：80/20 与运动零食的周有氧槽位对比",
+  "subtitle": "对照「天天跑进喘气灰色区」「180 分钟 80/20 极化」与「零健身房碎片达标」三种一周排程",
+  "badge": "周度排程",
+  "panels": [
+    {
+      "label": "(a) 有整块时间预算：避免全周卡在 Zone 3 灰色区，改用 80/20 极化配比（180 min/周）",
+      "replicas": [
+        {
+          "label": "灰色区误区",
+          "role": "高疲劳·易中断",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 2,
+          "entries": [
+            {"idx": 1, "cmd": "周一 Z3 40m", "state": "conflict"},
+            {"idx": 2, "cmd": "周三 Z3 40m", "state": "conflict"},
+            {"idx": 3, "cmd": "周五 膝痛停", "state": "uncommitted"},
+            {"idx": 4, "cmd": "周日 Z3 50m", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "80/20 极化",
+          "role": "196 WHO 等效分",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "周二 Z2 48m", "state": "committed"},
+            {"idx": 2, "cmd": "周四 Z2 48m", "state": "committed"},
+            {"idx": 3, "cmd": "周六 4×4 36m", "state": "committed"},
+            {"idx": 4, "cmd": "周日 Z2 48m", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "80/20 排程含 144 min Zone 2 + 16 min 真高强间歇，累计 1052 MET·min/周，兼顾线粒体与 VO2max"
+    },
+    {
+      "label": "(b) 无整块时间预算：工作日 4×2 min 爬楼零食 + 20 min 通勤快走，零健身房跨过 WHO 150 分线",
+      "replicas": [
+        {
+          "label": "碎片组合",
+          "role": "180 WHO 等效分",
+          "icon": "bolt",
+          "tone": "blue",
+          "commit_idx": 5,
+          "entries": [
+            {"idx": 1, "cmd": "周一 8m+20m", "state": "committed"},
+            {"idx": 2, "cmd": "周二 8m+20m", "state": "committed"},
+            {"idx": 3, "cmd": "周三 8m+20m", "state": "committed"},
+            {"idx": 4, "cmd": "周四 8m+20m", "state": "committed"},
+            {"idx": 5, "cmd": "周五 8m+20m", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "5 个工作日累计 40 min 剧烈爬楼（=80 等效分）+ 100 min 快走 = 180 等效分、852 MET·min/周"
+    }
+  ],
+  "note": "依据 WHO (2020)、ACSM (2011)、Seiler (2010) 与 2024 Adult Compendium 复算，1 min 剧烈计作 2 min 中等。"
+}

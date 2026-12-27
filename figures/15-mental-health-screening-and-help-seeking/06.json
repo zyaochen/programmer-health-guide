@@ -1,0 +1,31 @@
+{
+  "type": "spacetime",
+  "title": "规范抗抑郁药 2 至 4 周起效，缓慢减停防撤药反应",
+  "subtitle": "把处方药放进工程时间轴观察：初期微调耐受、2–4 周起效、6–8 周评估、医嘱阶梯减停",
+  "badge": "康复时序",
+  "width": 1140,
+  "lane_height": 98,
+  "nodes": [
+    {"id": "doc", "label": "精神科医生", "role": "诊断与处方调参", "tone": "blue", "icon": "crown"},
+    {"id": "drug", "label": "SSRI / SNRI", "role": "突触适应与药效", "tone": "purple", "icon": "clock"},
+    {"id": "life", "label": "CBT + 运动晨光", "role": "长期防复发支柱", "tone": "green", "icon": "bolt"},
+    {"id": "self", "label": "自我观测", "role": "PHQ-9/GAD-7 复测", "tone": "teal", "icon": "zzz"}
+  ],
+  "events": [
+    {"node": "drug", "t": 1.0, "t2": 2.7, "kind": "gc_pause", "label": "W1–W2 适应期（轻微副反应）", "pos": "above", "tone": "amber"},
+    {"node": "drug", "t": 3.8, "kind": "dot", "label": "W2–W4 起效显现", "tone": "green"},
+    {"node": "drug", "t": 6.2, "kind": "dot", "label": "W6–W8 稳态评估", "tone": "blue"},
+    {"node": "drug", "t": 9.4, "kind": "crash", "label": "反例：自行骤停（撤药 ~15%）", "tone": "red"}
+  ],
+  "messages": [
+    {"from": "doc", "to": "drug", "t1": 0.4, "t2": 1.0, "label": "T0 排雷后低剂量启动", "tone": "blue"},
+    {"from": "self", "to": "doc", "t1": 2.5, "t2": 3.4, "label": "W2 复诊汇报耐受与睡眠", "tone": "teal"},
+    {"from": "life", "to": "self", "t1": 4.1, "t2": 5.5, "label": "CBT 认知工具 + 规律有氧", "tone": "green"},
+    {"from": "self", "to": "doc", "t1": 6.4, "t2": 7.3, "label": "W8 量表复测决定维持/调药", "tone": "blue"},
+    {"from": "doc", "to": "drug", "t1": 7.6, "t2": 8.4, "label": "巩固达标后医嘱阶梯减停", "tone": "green", "dashed": true}
+  ],
+  "callouts": [
+    {"node": "self", "t": 7.8, "text": "切忌症状刚缓就自行骤停：79 项研究显示停药撤药症状净发生率约 15%（重度 2.8%），须在医生指导下逐步减量。", "side": "bottom", "tone": "amber"}
+  ],
+  "note": "依据 Cipriani et al. (Lancet 2018)、Henssler et al. (Lancet Psychiatry 2024) 与 Cuijpers et al. (2023) 整理。"
+}

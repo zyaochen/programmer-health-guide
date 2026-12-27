@@ -1,0 +1,52 @@
+{
+  "type": "log_tape",
+  "title": "后半夜少睡 2 小时损失 25% 总时长，却切掉 54% REM",
+  "subtitle": "8 小时（480 min）vs 6 小时（360 min）睡眠阶段槽位对照：N3 深睡集中在前半夜，REM 集中在后半夜",
+  "badge": "周期对比",
+  "width": 1160,
+  "panels": [
+    {
+      "label": "(a) 完整 8 小时睡眠（480 min）：N3 累计 115 min（24.0%），REM 累计 120 min（25.0%）",
+      "replicas": [
+        {
+          "label": "8h 完整周期",
+          "role": "23:30–07:30",
+          "icon": "zzz",
+          "tone": "green",
+          "commit_idx": 6,
+          "entries": [
+            {"idx": 1, "term": 1, "cmd": "N3 45m / R 5m", "state": "committed"},
+            {"idx": 2, "term": 2, "cmd": "N3 35m / R 10m", "state": "committed"},
+            {"idx": 3, "term": 3, "cmd": "N3 20m / R 18m", "state": "committed"},
+            {"idx": 4, "term": 4, "cmd": "N3 10m / R 22m", "state": "committed"},
+            {"idx": 5, "term": 5, "cmd": "N3 5m / R 50m", "state": "committed"},
+            {"idx": 6, "term": 6, "cmd": "尾段 R 15m", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "前半夜（C1–C2）集中 70% N3 深睡（80/115 min），后 2 小时（C5+尾段）集中 54.2% REM（65/120 min）"
+    },
+    {
+      "label": "(b) 截断为 6 小时睡眠（360 min）：N3 仅失 4.3%（5 min），REM 却失 54.2%（65 min）",
+      "replicas": [
+        {
+          "label": "6h 截断作息",
+          "role": "01:30–07:30",
+          "icon": "clock",
+          "tone": "amber",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "term": 1, "cmd": "N3 45m / R 5m", "state": "committed"},
+            {"idx": 2, "term": 2, "cmd": "N3 35m / R 10m", "state": "committed"},
+            {"idx": 3, "term": 3, "cmd": "N3 20m / R 18m", "state": "committed"},
+            {"idx": 4, "term": 4, "cmd": "N3 10m / R 22m", "state": "committed"},
+            {"idx": 5, "term": 5, "cmd": "失 REM 50m", "state": "conflict"},
+            {"idx": 6, "term": 6, "cmd": "失 REM 15m", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "总睡眠仅少 25%（120 min），但记忆整合与情绪去敏核心窗口 REM 损失超一半（仅余 55 min）"
+    }
+  ],
+  "note": "示意周期参数校准自 Patel et al. (StatPearls 2024) 成人常模（N1 ~5%、N2 ~45%、N3 ~25%、REM ~25%）与 calc/05.py 输出。"
+}

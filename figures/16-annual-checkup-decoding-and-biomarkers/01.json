@@ -1,0 +1,60 @@
+{
+  "type": "log_tape",
+  "title": "三年纵向曲线比单次未见箭头更早暴露代谢漂移",
+  "subtitle": "30 至 32 岁久坐程序员 3 年体检轨迹：按 6.1 上限未标红，却已跨入胰岛素抵抗预警带",
+  "badge": "趋势纸带",
+  "width": 1120,
+  "panels": [
+    {
+      "label": "(a) 三年纵向指标漂移：空腹血糖年增 +0.50、HbA1c 年增 +0.35 pp、TG 年增 +0.45 mmol/L",
+      "replicas": [
+        {
+          "label": "糖代谢",
+          "role": "FPG & HbA1c",
+          "icon": "clock",
+          "tone": "amber",
+          "commit_idx": 2,
+          "entries": [
+            {"idx": 1, "term": 2024, "cmd": "FPG 4.8 / A1c 5.2%", "state": "committed"},
+            {"idx": 2, "term": 2025, "cmd": "FPG 5.3 / A1c 5.5%", "state": "committed"},
+            {"idx": 3, "term": 2026, "cmd": "FPG 5.8 / A1c 5.9%", "state": "conflict"},
+            {"idx": 4, "term": 2027, "cmd": "外推 6.3 / 6.25%", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "脂与体型",
+          "role": "TG & WHtR",
+          "icon": "bolt",
+          "tone": "red",
+          "commit_idx": 2,
+          "entries": [
+            {"idx": 1, "term": 2024, "cmd": "TG 1.15 / 腰 82 cm", "state": "committed"},
+            {"idx": 2, "term": 2025, "cmd": "TG 1.58 / 腰 86 cm", "state": "committed"},
+            {"idx": 3, "term": 2026, "cmd": "TG 2.05 / 腰 91 cm", "state": "conflict"},
+            {"idx": 4, "term": 2027, "cmd": "WHtR > 0.52 高危", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "2026 年 FPG 5.8 未破 WHO 6.1 上限，但已越 ADA 5.6 线且 HbA1c 5.9% 进入前期，WHtR 达 0.520"
+    },
+    {
+      "label": "(b) 在第 3 年触发生活方式干预：把年度化验单建成时序监控面板而非一次性快照",
+      "replicas": [
+        {
+          "label": "观测基线",
+          "role": "连续 3–5 年留档",
+          "icon": "crown",
+          "tone": "green",
+          "commit_idx": 3,
+          "entries": [
+            {"idx": 1, "term": 1, "cmd": "同机构同季节采样", "state": "committed"},
+            {"idx": 2, "term": 2, "cmd": "盯斜率与正常内爬坡", "state": "committed"},
+            {"idx": 3, "term": 3, "cmd": "腰围+A1c+TG 联合判读", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "Tirosh NEJM 2005 证实：FPG 5.05–5.50 叠加 TG >= 1.69 mmol/L，糖尿病风险比即升至 8.23"
+    }
+  ],
+  "note": "示意算例：175 cm 男性 30->32 岁体重 71->75->79 kg，2027 栏为无干预线性外推；数据经本章标准库脚本复算。"
+}

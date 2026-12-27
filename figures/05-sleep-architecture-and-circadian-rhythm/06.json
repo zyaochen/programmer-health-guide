@@ -1,0 +1,27 @@
+{
+  "type": "decision_tree",
+  "title": "程序员作息漂移排查：先锚定晨光室温，再管晚间屏光",
+  "subtitle": "按节律物理杠杆自上而下排障，先修外源授时与热环境，再处理失眠行为或就医评估",
+  "badge": "作息排障决策",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "起床时间在工作日与周末波动是否超过 1 小时？"},
+    {"id": "r_anchor", "kind": "recommend", "label": "第 1 步：固定起床锚点 + 醒后 1h 户外光", "detail": "周末晚起控制在 1h 内，晨起户外 10,000+ lx 暴露 20–30 min 校准 24.18h 时钟", "tone": "blue"},
+    {"id": "q2", "kind": "question", "label": "睡前 2 小时是否持续暴露于高亮顶灯或近距电子屏？"},
+    {"id": "r_dark", "kind": "recommend", "label": "第 2 步：部署 21:30 降暗坡道", "detail": "关顶灯改低位暖光（<30 lx），手机设自动暖色低亮，保住 DLMO 不后移", "tone": "purple"},
+    {"id": "q3", "kind": "question", "label": "卧室闷热（>22°C）或上床后手脚冰凉难入睡？"},
+    {"id": "r_temp", "kind": "recommend", "label": "第 3 步：室温调至 18–20°C + 睡前 1–2h 温水澡", "detail": "40–42.5°C 淋浴或泡澡 ≥10 min 促外周散热降核心体温，缩短入睡潜伏期", "tone": "green"},
+    {"id": "r_next", "kind": "recommend", "label": "进入咖啡因/CBT-I 或医学评估分支", "detail": "排查下午咖啡因（HLT-06）、打鼾呼吸暂停或慢性失眠症状，必要时睡眠医学科就诊", "tone": "teal"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：工作日睡 6h + 周末猛睡到中午补觉", "detail": "实测周末仅净补 ~1.1h 且延迟生物钟相位，周一返工胰岛素敏感性反降 9%–27%", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "r_anchor", "label": "是（相位漂移）", "tone": "blue"},
+    {"from": "q1", "to": "q2", "label": "否（已固定）", "tone": "green"},
+    {"from": "q2", "to": "r_dark", "label": "是（DLMO 受抑）", "tone": "purple"},
+    {"from": "q2", "to": "q3", "label": "否（已暗化）", "tone": "green"},
+    {"from": "q3", "to": "r_temp", "label": "是（散热受阻）", "tone": "green"},
+    {"from": "q3", "to": "r_next", "label": "否（环境达标）", "tone": "teal"},
+    {"from": "r_anchor", "to": "warn", "label": "常见误区", "tone": "red"}
+  ],
+  "note": "依据 Czeisler (1999)、Chang (2015)、Depner (2019)、Haghayegh (2019) 与 Harding (2019) 排障链路绘制。"
+}

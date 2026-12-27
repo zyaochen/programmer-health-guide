@@ -1,0 +1,27 @@
+{
+  "type": "state_machine",
+  "title": "连续 14 天睡 6 小时进入主观麻木但客观失能的睡眠债态",
+  "subtitle": "工作日持续欠眠形成非线性认知退化，周末自由补觉仅补约 1.1h 且拖慢生物钟",
+  "badge": "睡眠债状态机",
+  "width": 1140,
+  "row_height": 190,
+  "states": [
+    {"id": "ok", "label": "充足基线", "sub": "7–9 h 规律睡眠，PVT 失误稳态", "row": 0, "col": 0, "tone": "green", "icon": "zzz"},
+    {"id": "acute", "label": "工作日轻度欠眠", "sub": "6 h × 5 天：累计睡眠债 10.0 h", "row": 0, "col": 1, "tone": "amber", "icon": "clock"},
+    {"id": "weekend", "label": "周末报复补觉", "sub": "自由补觉仅净增 ~1.1 h，相位后移", "row": 1, "col": 1, "tone": "purple", "icon": "bolt"},
+    {"id": "chronic", "label": "慢性适应错觉态", "sub": "6 h × 14 天：客观退化近 48h 不睡", "row": 1, "col": 0, "tone": "red", "icon": "crash"}
+  ],
+  "transitions": [
+    {"from": "ok", "to": "acute", "label": "工作日每晚 6h", "tone": "amber", "curve": -16},
+    {"from": "acute", "to": "weekend", "label": "周六日睡到中午", "tone": "purple", "curve": 58},
+    {"from": "weekend", "to": "acute", "label": "周一返工胰岛素降 9%–27%", "tone": "red", "style": "dashed", "curve": 58},
+    {"from": "weekend", "to": "chronic", "label": "连周欠眠（超额清醒 30.2h）", "tone": "red", "curve": 18},
+    {"from": "chronic", "to": "ok", "label": "连续多周 ≥7.5h + 固定起床", "tone": "green", "curve": -42}
+  ],
+  "guards_title": "睡眠债系统护栏（Sleep Debt Guards）",
+  "guards": [
+    "主观困倦评分在第 3–4 天趋平，切勿以「我觉得习惯了」判断注意力与代码评审质量",
+    "连续 3 天每晚 8h 补觉仍不足以令 5h/7h 限制组 PVT 反应速度完全回基线（Belenky 2003）"
+  ],
+  "note": "依据 Van Dongen et al. (Sleep 2003)、Belenky et al. (J Sleep Res 2003) 与 Depner et al. (Curr Biol 2019) 绘制。"
+}

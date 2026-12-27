@@ -1,0 +1,38 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "咖啡因残余、酒精反跳与认知唤醒共同拖垮入睡",
+  "subtitle": "三大入睡故障源与 CBT-I 双核心锚点（刺激控制 + 睡眠限制）的耦合关系",
+  "badge": "入睡排障",
+  "body_height": 490,
+  "nodes": [
+    {"id": "caffeine", "label": "咖啡因残余", "tag": "拮抗 A1/A2A 受体", "angle": -90, "tone": "amber", "icon": "bolt"},
+    {"id": "alcohol", "label": "酒精假助眠", "tag": "后半夜反跳 + 压 REM", "angle": -18, "tone": "red", "icon": "crash"},
+    {"id": "arousal", "label": "深夜编码高唤醒", "tag": "未竟任务反刍", "angle": 54, "tone": "purple", "icon": "clock"},
+    {"id": "stimulus", "label": "关机坡道与刺激控制", "tag": "待办快 9 min / 20 min 离床", "angle": 126, "tone": "teal", "icon": "zzz"},
+    {"id": "cbti", "label": "CBT-I 睡眠限制", "tag": "一线推荐 / SE ≥ 85%", "angle": 198, "tone": "green", "icon": "crown"}
+  ],
+  "groups": [
+    {"label": "三大入睡与睡眠维持故障源", "members": ["caffeine", "alcohol", "arousal"], "tone": "red"},
+    {"label": "循证一线干预锚点", "members": ["stimulus", "cbti"], "tone": "green"}
+  ],
+  "edges": [
+    {"from": "caffeine", "to": "arousal", "label": "屏蔽腺苷拖延困意", "tone": "amber", "curve": 18},
+    {"from": "arousal", "to": "alcohol", "label": "借酒镇静适得其反", "tone": "red", "dashed": true, "curve": 16},
+    {"from": "stimulus", "to": "arousal", "label": "30-60 min 卸载认知", "tone": "teal", "curve": -16},
+    {"from": "cbti", "to": "stimulus", "label": "推高 Process S 重建床-睡联结", "tone": "green", "curve": 18}
+  ],
+  "side_notes": [
+    {
+      "title": "三重叠加放大效应",
+      "text": "下午 15:00 后补咖啡/奶茶、深夜写代码到 23:00 再喝两杯酒助眠，会同时触发腺苷屏蔽、反刍唤醒与凌晨反跳。",
+      "tone": "red"
+    },
+    {
+      "title": "一线排障顺序",
+      "text": "先截断化学干扰（咖啡因截止线 + 戒睡前酒），再建关机坡道，慢性失眠首选多组件 CBT-I（ACP 2016 / AASM 2021）。",
+      "tone": "green"
+    }
+  ],
+  "note": "综合 Reichert (2022)、Gardiner (2023, 2025)、Riemann (2010)、Scullin (2018) 与 ACP/AASM 指南绘制。"
+}

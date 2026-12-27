@@ -1,0 +1,39 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "收起脚撑配窄配列与倾角鼠，把腕管压力锁在安全线下",
+  "subtitle": "键盘几何减压与鼠标姿势降载在 0° 中立腕交汇，远离 30 mmHg (4 kPa) 正中神经压迫线",
+  "badge": "腕部力学闭环",
+  "width": 1140,
+  "body_height": 480,
+  "nodes": [
+    {"id": "flat", "label": "收起后脚撑", "tag": "0°至-4°微负倾", "angle": -90, "tone": "blue", "icon": "crown"},
+    {"id": "tkl", "label": "TKL / 75% 窄配列", "tag": "去小键盘降外展", "angle": -18, "tone": "blue", "icon": "bolt"},
+    {"id": "neutral", "label": "0° 中立腕", "tag": "远离 30 mmHg", "angle": 54, "tone": "green", "icon": "crown"},
+    {"id": "tent", "label": "分体 + 帐篷角", "tag": "12°展开 14°帐篷", "angle": 126, "tone": "purple", "icon": "clock"},
+    {"id": "vmouse", "label": "倾角 / 垂直鼠", "tag": "旋前 42°→28°", "angle": 198, "tone": "teal", "icon": "bolt"}
+  ],
+  "groups": [
+    {"label": "键盘三维减压组", "members": ["flat", "tkl", "neutral"], "tone": "blue"},
+    {"label": "前臂解旋与腕管护栏组", "members": ["neutral", "tent", "vmouse"], "tone": "teal"}
+  ],
+  "edges": [
+    {"from": "flat", "to": "neutral", "label": ">80% 落中立区", "tone": "blue", "curve": -28},
+    {"from": "tkl", "to": "neutral", "label": "降三角肌 EMG", "tone": "blue", "curve": 36},
+    {"from": "tent", "to": "neutral", "label": "消尺偏与旋前", "tone": "purple", "curve": 24},
+    {"from": "vmouse", "to": "tent", "label": "降伸肌电 3 pp", "tone": "teal", "curve": -28}
+  ],
+  "side_notes": [
+    {
+      "title": "腕管压力实测",
+      "text": "Rempel (2008) 证实仅打字动作就会令腕管压力独立升高 0.53 kPa (~4.0 mmHg)；Keir (1999) 测得鼠标拖拽峰值达 28.8–33.1 mmHg，已触及 30 mmHg 神经损伤阈值。",
+      "tone": "amber"
+    },
+    {
+      "title": "腕托误区",
+      "text": "腕托只用于停手休息，输入时避免手腕死压托垫边缘——压迫掌根会直接叠加腕管流体静压。",
+      "tone": "red"
+    }
+  ],
+  "note": "综合 Rempel (2007/2008)、Keir (1999/2007)、Hedge (1999)、Cook & Kothiyal (1998) 与 Quemelo & Vieira (2013)。"
+}

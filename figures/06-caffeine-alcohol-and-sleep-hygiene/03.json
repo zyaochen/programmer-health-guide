@@ -1,0 +1,74 @@
+{
+  "type": "log_tape",
+  "title": "酒精前半夜镇静假助眠，后半夜反跳觉醒并压制 REM",
+  "subtitle": "对照无酒精基线夜与晚间饮酒夜（21:00 摄入 0.40–0.86 g/kg）的 8 小时睡眠架构槽位",
+  "badge": "双相破坏",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "(a) 无酒精正常睡眠 vs 睡前饮酒双相干扰（23:00–07:00，每槽约 1.5–2 h）",
+      "replicas": [
+        {
+          "label": "无酒基线",
+          "role": "结构完整",
+          "icon": "zzz",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 1, "cmd": "自然入睡+N3", "state": "committed"},
+            {"idx": 2, "cmd": "N3+首段REM", "state": "committed"},
+            {"idx": 3, "cmd": "N2+中段REM", "state": "committed"},
+            {"idx": 4, "cmd": "大段REM稳醒", "state": "committed"}
+          ]
+        },
+        {
+          "label": "睡前饮酒",
+          "role": "GABA→反跳",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "镇静快睡/N3", "state": "committed"},
+            {"idx": 2, "cmd": "REM显著延迟", "state": "conflict"},
+            {"idx": 3, "cmd": "乙醇清零反跳", "state": "conflict"},
+            {"idx": 4, "cmd": "微觉醒+N1碎裂", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "前半夜靠 GABA_A 激动缩短入睡潜伏期，但 3.5–7.5 h 乙醇清零后交感反跳，REM 被压缩且气道塌陷加重"
+    },
+    {
+      "label": "(b) 剂量-效应分层（Gardiner et al., 2025 荟萃 27 项研究 + Simou 2018 呼吸暂停荟萃）",
+      "replicas": [
+        {
+          "label": "低剂量饮酒",
+          "role": "≤0.50 g/kg",
+          "icon": "clock",
+          "tone": "amber",
+          "commit_idx": 2,
+          "entries": [
+            {"idx": 1, "cmd": "约2标准杯", "state": "committed"},
+            {"idx": 2, "cmd": "SOL无明显缩", "state": "committed"},
+            {"idx": 3, "cmd": "REM已延迟减", "state": "conflict"},
+            {"idx": 4, "cmd": "记忆情绪受损", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "高剂量饮酒",
+          "role": "≥0.85 g/kg",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 1,
+          "entries": [
+            {"idx": 1, "cmd": "约5标准杯", "state": "committed"},
+            {"idx": 2, "cmd": "强制镇静入睡", "state": "conflict"},
+            {"idx": 3, "cmd": "REM重度剥夺", "state": "conflict"},
+            {"idx": 4, "cmd": "鼾症风险+25%", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "低剂量（~28 g 乙醇）已延迟并削减 REM，高剂量（~60 g）才缩 SOL 但加重 REM 剥夺与呼吸暂停（RR=1.25）"
+    }
+  ],
+  "note": "依据 Ebrahim (2013)、Colrain (2014, PMC5821259)、Simou (2018, PMC5840512) 与 Gardiner (2025) 绘制。"
+}

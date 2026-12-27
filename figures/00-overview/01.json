@@ -1,0 +1,95 @@
+{
+  "type": "quorum_ring",
+  "title": "六大健康维度首尾耦合，靠量化监控与低摩擦默认项闭环",
+  "subtitle": "《程序员的健康指南》18 篇全景阅读地图：从代谢能量输入到年度体检可观测性",
+  "badge": "全书地图",
+  "width": 1140,
+  "body_height": 470,
+  "mode": "quorum",
+  "nodes": [
+    {
+      "id": "diet",
+      "label": "1. 代谢与饮食",
+      "tag": "HLT-01~04",
+      "angle": -90,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "sleep",
+      "label": "2. 作息与睡眠",
+      "tag": "HLT-05~07",
+      "angle": -30,
+      "tone": "purple",
+      "icon": "zzz"
+    },
+    {
+      "id": "fit",
+      "label": "3. 锻炼与体能",
+      "tag": "HLT-08~10",
+      "angle": 30,
+      "tone": "blue",
+      "icon": "crown"
+    },
+    {
+      "id": "ergo",
+      "label": "4. 工作与工学",
+      "tag": "HLT-11~13",
+      "angle": 90,
+      "tone": "teal",
+      "icon": "clock"
+    },
+    {
+      "id": "mind",
+      "label": "5. 心理与压力",
+      "tag": "HLT-14~15",
+      "angle": 150,
+      "tone": "amber"
+    },
+    {
+      "id": "check",
+      "label": "6. 体检与工具",
+      "tag": "HLT-16~18",
+      "angle": 210,
+      "tone": "red"
+    }
+  ],
+  "groups": [
+    {
+      "label": "输入与恢复底座",
+      "members": ["diet", "sleep"],
+      "tone": "green"
+    },
+    {
+      "label": "载荷与办公环境",
+      "members": ["fit", "ergo"],
+      "tone": "blue"
+    },
+    {
+      "label": "控制面与可观测性",
+      "members": ["mind", "check"],
+      "tone": "amber"
+    }
+  ],
+  "edges": [
+    { "from": "diet", "to": "sleep", "label": "控糖与咖啡因截止", "tone": "green" },
+    { "from": "sleep", "to": "fit", "label": "恢复支撑训练适应", "tone": "purple" },
+    { "from": "fit", "to": "ergo", "label": "微中断抵消久坐", "tone": "blue" },
+    { "from": "ergo", "to": "mind", "label": "边界阻断慢性过载", "tone": "teal" },
+    { "from": "mind", "to": "check", "label": "PHQ-9 与 HRV 预警", "tone": "amber" },
+    { "from": "check", "to": "diet", "label": "年度生化反馈调参", "tone": "red", "dashed": true }
+  ],
+  "side_notes": [
+    {
+      "title": "循证与手绘规格",
+      "text": "18 篇正文、109 张纯原生手绘 SVG、216 条 Runbook 与 12 组 Python 健康计算子命令。",
+      "tone": "blue"
+    },
+    {
+      "title": "三条速读入口",
+      "text": "减脂控尿酸走 01→04；救失眠与熬夜走 05→07；体检看单或外食点菜直奔 16→18。",
+      "tone": "green"
+    }
+  ],
+  "note": "全书内容属循证健康科普与个人习惯工程参考，不替代执业医师的临床诊断与个体治疗。"
+}

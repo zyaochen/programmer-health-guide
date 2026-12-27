@@ -1,0 +1,62 @@
+{
+  "type": "matrix_diff",
+  "title": "读懂核心生化面板要穿透参考上限看进阶派生项",
+  "subtitle": "四大高频检验模块：单看基础参考区间易漏隐性风险，叠加派生指标与复查策略才完整",
+  "badge": "生化面板",
+  "width": 1160,
+  "name_col_width": 168,
+  "name_col_title": "检验模块",
+  "columns": ["常规套餐盲区", "进阶核心观测项", "关键循证切点", "行动与鉴别要点"],
+  "col_weights": [1.0, 1.05, 1.15, 1.1],
+  "rows": [
+    {
+      "name": "血糖代谢",
+      "subtitle": "FPG + HbA1c",
+      "badge": "漏检高发",
+      "tone": "amber",
+      "cells": [
+        "仅查空腹血糖易漏餐后高血糖与早期漂移",
+        "加查糖化血红蛋白 HbA1c（近 2–3 个月均值）",
+        "WHO IFG 6.1–6.9 vs ADA 5.6–6.9；A1c 5.7–6.4% 前期，>=6.5% 糖尿病",
+        "连年爬坡或 A1c >=5.7% 即启动控糖减腰围，必要时查 OGTT"
+      ]
+    },
+    {
+      "name": "血脂进阶",
+      "subtitle": "含免费派生项",
+      "badge": "精准降危",
+      "tone": "blue",
+      "cells": [
+        "LDL-C 3.1 未超 3.4 合适线，仍可能隐匿高残粒负荷",
+        "non-HDL-C、残粒胆固醇（TC − LDL − HDL）、ApoB 与 Lp(a)",
+        "non-HDL <4.1；残粒 >=0.78（30 mg/dL）高危；Lp(a) >=50 mg/dL / 125 nmol/L 高危",
+        "Lp(a) 成人一生至少测一次；残粒高优先戒糖酒与控体重"
+      ]
+    },
+    {
+      "name": "肝功能与胆红素",
+      "subtitle": "ALT/AST/GGT",
+      "badge": "易受污染",
+      "tone": "purple",
+      "cells": [
+        "大重量举重、熬夜与饮酒可致转氨酶一过性假升高",
+        "同步核对 GGT、ALP、直接与间接胆红素及 CK",
+        "举重后 AST/ALT 可持续升高 >=7 天，GGT/胆红素常保持正常",
+        "孤立间胆轻升多为良性 Gilbert 综合征；停训戒酒 1–2 周复查"
+      ]
+    },
+    {
+      "name": "肾功能与尿检",
+      "subtitle": "eGFR + UACR",
+      "badge": "双标联判",
+      "tone": "green",
+      "cells": [
+        "健身肌量大或补肌酸会抬高肌酐，拉低纯肌酐 eGFR",
+        "CKD-EPI 2021 无种族公式 + 胱抑素 C + 尿微量白蛋白/肌酐比",
+        "eGFR >=90 正常（G1）；UACR <30 mg/g 正常（A1）；Scr 115 查 CysC 鉴别",
+        "仅看血肌酐易误判，结合 eGFRcr-cys 与 UACR 区分真假肾损"
+      ]
+    }
+  ],
+  "note": "依据 ADA 2025、WHO 口径、中国血脂管理指南 2023、EAS 2022 Lp(a) 共识、Inker NEJM 2021 与 KDIGO 2024 整理。"
+}

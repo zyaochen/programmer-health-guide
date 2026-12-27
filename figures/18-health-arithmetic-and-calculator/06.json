@@ -1,0 +1,27 @@
+{
+  "type": "decision_tree",
+  "title": "体检异常与健康计算器的四步工程分诊路由",
+  "subtitle": "用 tools/arith.py checkup 区分肌酐假升高、隐藏致动脉硬化血脂与脂肪肝纤维化风险（HLT-16）",
+  "badge": "体检路由",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "eGFRcr < 90 且近期力量训练或服肌酸？"},
+    {"id": "o_cys", "kind": "recommend", "label": "加查胱抑素 C 复算 eGFRcr-cys", "detail": "Scr 115 + Scys 0.78 -> 97.2 属假升高；若 64.1 则真肾损转肾内科", "tone": "blue"},
+    {"id": "q2", "kind": "question", "label": "non-HDL-C >= 4.1 或 Remnant-C >= 0.78 mmol/L？"},
+    {"id": "o_lip", "kind": "recommend", "label": "按 ApoB 致动脉硬化负荷启动代谢干预", "detail": "即使 LDL-C 3.1 未见红箭头，non-HDL 4.3 与残粒 1.2 仍属高危", "tone": "amber"},
+    {"id": "q3", "kind": "question", "label": "脂肪肝伴 FIB-4 >= 1.3（65 岁以下）？"},
+    {"id": "o_low", "kind": "recommend", "label": "低风险：执行 5%-10% 减重与年复查", "detail": "FIB-4 < 1.3 可高阴性预测值排除进展期肝纤维化", "tone": "green"},
+    {"id": "o_vcte", "kind": "recommend", "label": "不确定/高危：预约 FibroScan VCTE", "detail": "FIB-4 1.3-2.67 须用弹性成像评估硬度，>2.67 转消化肝病专科", "tone": "purple"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：单凭化验单单个箭头自行停药或恐慌", "detail": "体检计算器只做趋势量化与就医前准备，须同步排查采血前 72h 干扰并遵医嘱", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_cys", "label": "是（先排假警报）", "tone": "blue"},
+    {"from": "q1", "to": "q2", "label": "否 / 已复核", "tone": "slate"},
+    {"from": "q2", "to": "o_lip", "label": "是（隐藏风险）", "tone": "amber"},
+    {"from": "q2", "to": "q3", "label": "否 / 同步看肝", "tone": "slate"},
+    {"from": "q3", "to": "o_low", "label": "否 (<1.3)", "tone": "green"},
+    {"from": "q3", "to": "o_vcte", "label": "是 (>=1.3)", "tone": "purple"},
+    {"from": "o_lip", "to": "warn", "label": "边界提醒", "tone": "red"}
+  ],
+  "note": "HLT-18 tools/arith.py checkup 临床指标交叉判读与就医前分诊路径。"
+}
