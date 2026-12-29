@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="642" viewBox="0 0 1140 642" role="img" aria-label="六大健康维度首尾耦合，靠量化监控与低摩擦默认项闭环" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="642" viewBox="0 0 1140 642" role="img" aria-label="六大健康维度互相牵动，靠量化指标与日常习惯稳住节奏" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 </defs>
 <rect x="0" y="0" width="1140" height="642" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1120" height="622" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
 <path d="M 31.0 34.4 Q 346.6 32.2, 662.2 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
-<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">六大健康维度首尾耦合，靠量化监控与低摩擦默认项闭环</text>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">六大健康维度互相牵动，靠量化指标与日常习惯稳住节奏</text>
 <rect x="1024.2" y="18.0" width="81.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1030.9 17.8 Q 1063.8 17.6, 1099.5 17.9 Q 1105.8 17.9, 1106.4 25.2 Q 1106.9 30.1, 1106.1 37.1 Q 1105.3 43.7, 1100.1 43.6 Q 1066.4 45.1, 1030.0 44.6 Q 1024.4 44.4, 1024.5 37.2 Q 1024.6 31.3, 1023.7 24.6 Q 1023.7 17.9, 1031.2 17.9" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1031.3 17.8 Q 1064.1 16.8, 1099.6 17.6 Q 1106.9 18.5, 1106.9 24.7 Q 1107.6 30.7, 1105.2 38.4 Q 1106.2 43.9, 1099.5 44.4 Q 1064.0 45.5, 1031.5 43.9 Q 1023.8 43.6, 1025.0 37.5 Q 1024.7 31.7, 1023.4 23.7 Q 1024.7 17.7, 1031.0 18.6" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="1065.1" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">全书地图</text>
 <text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">《程序员的健康指南》18 篇全景阅读地图：从代谢能量输入到年度体检可观测性</text>

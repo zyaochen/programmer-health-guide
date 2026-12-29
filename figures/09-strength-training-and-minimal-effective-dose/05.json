@@ -1,24 +1,101 @@
 {
   "type": "state_machine",
-  "title": "双渐进与 RIR 1–3 让负重沿安全闭环稳步爬坡",
+  "title": "双渐进与 RIR 1–3 让训练负重安全稳步递增",
   "subtitle": "把动作次数、保留余力（RIR）与小幅加重串成可审计的状态转换，杜绝盲目冲重",
   "badge": "超负荷状态机",
   "width": 1140,
   "row_height": 182,
   "states": [
-    {"id": "base", "label": "区间起步", "sub": "3 组 × 8 次 · RIR 2–3（RPE 7–8）", "row": 0, "col": 0, "tone": "blue", "icon": "clock"},
-    {"id": "rep_up", "label": "次数渐进", "sub": "同负重推至 9–11 次 · RIR 1–2", "row": 0, "col": 1, "tone": "teal", "icon": "bolt"},
-    {"id": "cap", "label": "顶格达标", "sub": "全部工作组稳定 12 次且动作标准", "row": 0, "col": 2, "tone": "green", "icon": "crown"},
-    {"id": "load_up", "label": "升重重置", "sub": "加 2.5–5%（或 2–5 kg），回数回落至 8 次", "row": 1, "col": 1, "tone": "purple", "icon": "bolt"},
-    {"id": "deload", "label": "减载缓冲", "sub": "加班/缺觉/动作变形：降重 10% 或减 1 组", "row": 1, "col": 0, "tone": "amber", "icon": "zzz"}
+    {
+      "id": "base",
+      "label": "区间起步",
+      "sub": "3 组 × 8 次 · RIR 2–3（RPE 7–8）",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "clock"
+    },
+    {
+      "id": "rep_up",
+      "label": "次数渐进",
+      "sub": "同负重推至 9–11 次 · RIR 1–2",
+      "row": 0,
+      "col": 1,
+      "tone": "teal",
+      "icon": "bolt"
+    },
+    {
+      "id": "cap",
+      "label": "顶格达标",
+      "sub": "全部工作组稳定 12 次且动作标准",
+      "row": 0,
+      "col": 2,
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "load_up",
+      "label": "升重重置",
+      "sub": "加 2.5–5%（或 2–5 kg），回数回落至 8 次",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "bolt"
+    },
+    {
+      "id": "deload",
+      "label": "减载缓冲",
+      "sub": "加班/缺觉/动作变形：降重 10% 或减 1 组",
+      "row": 1,
+      "col": 0,
+      "tone": "amber",
+      "icon": "zzz"
+    }
   ],
   "transitions": [
-    {"from": "base", "to": "rep_up", "label": "动作稳且 RIR>=2", "tone": "teal", "curve": -18},
-    {"from": "rep_up", "to": "cap", "label": "连续 1–2 练全组 12 次", "tone": "green", "curve": -18},
-    {"from": "cap", "to": "load_up", "label": "满足 ACSM 2–10% 加重", "tone": "purple", "curve": 20},
-    {"from": "load_up", "to": "base", "label": "开启下一周期", "tone": "blue", "curve": 20},
-    {"from": "base", "to": "deload", "label": "加班缺觉/疲劳", "tone": "amber", "style": "dashed", "curve": 62},
-    {"from": "deload", "to": "base", "label": "恢复 1 周回轨", "tone": "green", "curve": 62}
+    {
+      "from": "base",
+      "to": "rep_up",
+      "label": "动作稳且 RIR>=2",
+      "tone": "teal",
+      "curve": -18
+    },
+    {
+      "from": "rep_up",
+      "to": "cap",
+      "label": "连续 1–2 练全组 12 次",
+      "tone": "green",
+      "curve": -18
+    },
+    {
+      "from": "cap",
+      "to": "load_up",
+      "label": "满足 ACSM 2–10% 加重",
+      "tone": "purple",
+      "curve": 20
+    },
+    {
+      "from": "load_up",
+      "to": "base",
+      "label": "开启下一周期",
+      "tone": "blue",
+      "curve": 20
+    },
+    {
+      "from": "base",
+      "to": "deload",
+      "label": "加班缺觉/疲劳",
+      "tone": "amber",
+      "style": "dashed",
+      "curve": 62
+    },
+    {
+      "from": "deload",
+      "to": "base",
+      "label": "恢复 1 周回轨",
+      "tone": "green",
+      "curve": 62
+    }
   ],
   "guards_title": "渐进超负荷安全护栏（Progression Guards）",
   "guards": [

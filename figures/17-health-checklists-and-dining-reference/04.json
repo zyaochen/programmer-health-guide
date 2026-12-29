@@ -1,23 +1,80 @@
 {
   "type": "decision_tree",
-  "title": "体检异常三维分诊：先排红旗，再分复查与生活干预",
+  "title": "体检异常三维分诊：先排急症信号，再分复查与生活干预",
   "subtitle": "覆盖代谢、肝肾、超声影像与心理四大面板 16 类高频指标，零漂移对齐 HLT-04/15/16",
   "badge": "分诊路由",
   "width": 1160,
   "nodes": [
-    {"id": "q1", "kind": "question", "label": "是否触发 P0/P1 立即就医红旗？（PHQ-9题9>=1 / TG>=5.6 / FPG>=7.0 / 心率<30伴晕厥 / 无痛血尿）"},
-    {"id": "p0", "kind": "recommend", "label": "P0/P1 立即就医或专科急诊", "detail": "危机直拨12356/120；两周内携原始单与影像光盘挂三甲心内/内分泌/肾内/肝病/精神科", "tone": "red"},
-    {"id": "q2", "kind": "question", "label": "是否需 P2 规范复查或假阳性鉴别？（训练后ALT/Scr升 / TI-RADS 4A+ / 肺>=6mm / 量表>=10）"},
-    {"id": "p2", "kind": "recommend", "label": "P2 规范复查与专科随访", "detail": "停训戒酒1-2周复测肝酶；加查CysC+UACR判真假肾损；同院薄层CT/超声复扫；精神科排躯体模仿", "tone": "amber"},
-    {"id": "p3", "kind": "recommend", "label": "P3 生活方式干预与纵向观察", "detail": "FPG 5.6-6.0/脂肪肝FIB-4<1.3/无症状SUA 420-480/低危肺<6mm/运动窦缓：减重5-10%+3-6月复查", "tone": "green"},
-    {"id": "anti", "kind": "antipattern", "label": "反模式：网购保肝排酸神药或年刷广谱肿瘤标志物", "detail": "无症状CA 19-9普筛PPV仅0.9%且USPSTF D级反对；不明草药反增药物性肝损伤", "tone": "red"}
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "是否触发 P0/P1 立即就医红旗？（PHQ-9题9>=1 / TG>=5.6 / FPG>=7.0 / 心率<30伴晕厥 / 无痛血尿）"
+    },
+    {
+      "id": "p0",
+      "kind": "recommend",
+      "label": "P0/P1 立即就医或专科急诊",
+      "detail": "危机直拨12356/120；两周内携原始单与影像光盘挂三甲心内/内分泌/肾内/肝病/精神科",
+      "tone": "red"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "是否需 P2 规范复查或假阳性鉴别？（训练后ALT/Scr升 / TI-RADS 4A+ / 肺>=6mm / 量表>=10）"
+    },
+    {
+      "id": "p2",
+      "kind": "recommend",
+      "label": "P2 规范复查与专科随访",
+      "detail": "停训戒酒1-2周复测肝酶；加查CysC+UACR判真假肾损；同院薄层CT/超声复扫；精神科排躯体模仿",
+      "tone": "amber"
+    },
+    {
+      "id": "p3",
+      "kind": "recommend",
+      "label": "P3 生活方式干预与纵向观察",
+      "detail": "FPG 5.6-6.0/脂肪肝FIB-4<1.3/无症状SUA 420-480/低危肺<6mm/运动窦缓：减重5-10%+3-6月复查",
+      "tone": "green"
+    },
+    {
+      "id": "anti",
+      "kind": "antipattern",
+      "label": "反模式：网购保肝排酸神药或年刷广谱肿瘤标志物",
+      "detail": "无症状CA 19-9普筛PPV仅0.9%且USPSTF D级反对；不明草药反增药物性肝损伤",
+      "tone": "red"
+    }
   ],
   "edges": [
-    {"from": "q1", "to": "p0", "label": "是（触发红旗）", "tone": "red"},
-    {"from": "q1", "to": "q2", "label": "否（无急危）", "tone": "blue"},
-    {"from": "q2", "to": "p2", "label": "是（需核验/分级）", "tone": "amber"},
-    {"from": "q2", "to": "p3", "label": "否（低危/早期漂移）", "tone": "green"},
-    {"from": "p3", "to": "anti", "label": "严防误区", "tone": "red"}
+    {
+      "from": "q1",
+      "to": "p0",
+      "label": "是（触发红旗）",
+      "tone": "red"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "否（无急危）",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "p2",
+      "label": "是（需核验/分级）",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "p3",
+      "label": "否（低危/早期漂移）",
+      "tone": "green"
+    },
+    {
+      "from": "p3",
+      "to": "anti",
+      "label": "严防误区",
+      "tone": "red"
+    }
   ],
   "note": "PHQ-9 第 9 题 >= 1 分无视总分硬触发 P0 危机响应；所有临界指标坚持 3-5 年纵向斜率追踪。"
 }

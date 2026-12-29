@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="652" viewBox="0 0 1120 652" role="img" aria-label="十二组健康公式构成六维可复算观测闭环" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="652" viewBox="0 0 1120 652" role="img" aria-label="十二组健康公式覆盖六大维度，全部可用命令行一键复算" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 </defs>
 <rect x="0" y="0" width="1120" height="652" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1100" height="632" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
-<path d="M 31.0 34.4 Q 259.3 32.2, 487.7 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
-<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">十二组健康公式构成六维可复算观测闭环</text>
+<path d="M 31.0 34.4 Q 346.6 32.2, 662.2 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">十二组健康公式覆盖六大维度，全部可用命令行一键复算</text>
 <rect x="1004.2" y="18.0" width="81.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1010.9 17.8 Q 1043.8 17.6, 1079.5 17.9 Q 1085.8 17.9, 1086.4 25.2 Q 1086.9 30.1, 1086.1 37.1 Q 1085.3 43.7, 1080.1 43.6 Q 1046.4 45.1, 1010.0 44.6 Q 1004.4 44.4, 1004.5 37.2 Q 1004.6 31.3, 1003.7 24.6 Q 1003.7 17.9, 1011.2 17.9" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1011.3 17.8 Q 1044.1 16.8, 1079.6 17.6 Q 1086.9 18.5, 1086.9 24.7 Q 1087.6 30.7, 1085.2 38.4 Q 1086.2 43.9, 1079.5 44.4 Q 1044.0 45.5, 1011.5 43.9 Q 1003.8 43.6, 1005.0 37.5 Q 1004.7 31.7, 1003.4 23.7 Q 1004.7 17.7, 1011.0 18.6" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="1045.1" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">算术拓扑</text>
 <text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">tools/arith.py 以纯标准库串联饮食代谢、睡眠节律、运动工学与心理体检四类计算域</text>

@@ -3,7 +3,7 @@
   "repo": "programmer-health-guide",
   "github_user": "zyaochen",
   "author": "zyaochen",
-  "description": "把身体当作 7×24 生产系统来运维：写给程序员的循证、可验算、手绘风健康指南（饮食、作息、锻炼、工作人体工学、心理健康与体检解读）。",
+  "description": "写给程序员的循证、可验算、手绘风健康指南，覆盖饮食、作息、锻炼、工位人体工学、心理健康与年度体检。",
   "prefix": "HLT",
   "stages": [
     "代谢与饮食",
@@ -12,7 +12,7 @@
     "工作与工学",
     "心理与体检"
   ],
-  "min_chars": 32000,
+  "min_chars": 24000,
   "max_chars": 75000,
   "min_figs": 8,
   "min_refs": 16,

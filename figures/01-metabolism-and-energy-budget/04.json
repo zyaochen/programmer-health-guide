@@ -1,22 +1,85 @@
 {
   "type": "state_machine",
-  "title": "摄入落在 BMR 与 TDEE 之间可保肌，跌破触发降载",
+  "title": "摄入落在 BMR 与 TDEE 之间可保肌，跌破 BMR 会压低代谢",
   "subtitle": "用系统容量控制视角看能量稳态、温和减脂窗口与极端节食引发的代谢适应回路",
   "badge": "能量状态机",
   "width": 1120,
   "row_height": 184,
   "states": [
-    {"id": "surplus", "label": "长期能量盈余", "sub": "摄入 > TDEE，脂肪持续扩容", "row": 0, "col": 0, "tone": "amber", "icon": "bolt"},
-    {"id": "window", "label": "可持续减脂窗口", "sub": "BMR ≤ 摄入 ≤ TDEE - 300~500", "row": 0, "col": 1, "tone": "green", "icon": "crown"},
-    {"id": "crash", "label": "极端节食降载", "sub": "摄入 < BMR（如 1200 kcal/d）", "row": 1, "col": 0, "tone": "red", "icon": "crash"},
-    {"id": "steady", "label": "动态能量稳态", "sub": "摄入 ≈ TDEE，体重进入新平衡", "row": 1, "col": 1, "tone": "blue", "icon": "clock"}
+    {
+      "id": "surplus",
+      "label": "长期能量盈余",
+      "sub": "摄入 > TDEE，脂肪持续扩容",
+      "row": 0,
+      "col": 0,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "window",
+      "label": "可持续减脂窗口",
+      "sub": "BMR ≤ 摄入 ≤ TDEE - 300~500",
+      "row": 0,
+      "col": 1,
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "crash",
+      "label": "极端节食降载",
+      "sub": "摄入 < BMR（如 1200 kcal/d）",
+      "row": 1,
+      "col": 0,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "steady",
+      "label": "动态能量稳态",
+      "sub": "摄入 ≈ TDEE，体重进入新平衡",
+      "row": 1,
+      "col": 1,
+      "tone": "blue",
+      "icon": "clock"
+    }
   ],
   "transitions": [
-    {"from": "surplus", "to": "window", "label": "提 NEAT + 设 300–500 缺口", "tone": "green", "curve": -22},
-    {"from": "window", "to": "steady", "label": "随体重下降趋近新平衡", "tone": "blue", "curve": 28},
-    {"from": "surplus", "to": "crash", "label": "盲目断食压低热量", "tone": "red", "curve": -54},
-    {"from": "crash", "to": "surplus", "label": "RMR/NEAT 下调后反弹", "tone": "red", "style": "dashed", "curve": -54},
-    {"from": "crash", "to": "window", "label": "回补蛋白与热量脱离降载", "tone": "teal", "curve": 18}
+    {
+      "from": "surplus",
+      "to": "window",
+      "label": "提 NEAT + 设 300–500 缺口",
+      "tone": "green",
+      "curve": -22
+    },
+    {
+      "from": "window",
+      "to": "steady",
+      "label": "随体重下降趋近新平衡",
+      "tone": "blue",
+      "curve": 28
+    },
+    {
+      "from": "surplus",
+      "to": "crash",
+      "label": "盲目断食压低热量",
+      "tone": "red",
+      "curve": -54
+    },
+    {
+      "from": "crash",
+      "to": "surplus",
+      "label": "RMR/NEAT 下调后反弹",
+      "tone": "red",
+      "style": "dashed",
+      "curve": -54
+    },
+    {
+      "from": "crash",
+      "to": "window",
+      "label": "回补蛋白与热量脱离降载",
+      "tone": "teal",
+      "curve": 18
+    }
   ],
   "guards_title": "能量窗口护栏（Energy Budget Guards）",
   "guards": [

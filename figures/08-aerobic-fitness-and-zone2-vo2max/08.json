@@ -1,6 +1,6 @@
 {
   "type": "decision_tree",
-  "title": "运动前先过 ACSM 风险筛查，胸闷晕厥立刻熔断就医",
+  "title": "运动前先过 ACSM 风险筛查，胸闷晕厥立刻停练就医",
   "subtitle": "依据 Riebe 等 (ACSM 2015) 预筛三维度：当前活动水平、已知心代谢肾病及红旗症状，决定能否直接启动",
   "badge": "安全门禁",
   "width": 1140,
@@ -46,12 +46,42 @@
     }
   ],
   "edges": [
-    {"from": "symp", "to": "stop", "label": "是（任意症状）", "tone": "red"},
-    {"from": "symp", "to": "active", "label": "否（无症状）", "tone": "green"},
-    {"from": "active", "to": "start_mod", "label": "是（规律运动）", "tone": "green"},
-    {"from": "active", "to": "dis_inact", "label": "否（长期久坐）", "tone": "amber"},
-    {"from": "dis_inact", "to": "med_clear", "label": "是（已知慢病）", "tone": "purple"},
-    {"from": "dis_inact", "to": "start_mod", "label": "否（无已知病）", "tone": "green"}
+    {
+      "from": "symp",
+      "to": "stop",
+      "label": "是（任意症状）",
+      "tone": "red"
+    },
+    {
+      "from": "symp",
+      "to": "active",
+      "label": "否（无症状）",
+      "tone": "green"
+    },
+    {
+      "from": "active",
+      "to": "start_mod",
+      "label": "是（规律运动）",
+      "tone": "green"
+    },
+    {
+      "from": "active",
+      "to": "dis_inact",
+      "label": "否（长期久坐）",
+      "tone": "amber"
+    },
+    {
+      "from": "dis_inact",
+      "to": "med_clear",
+      "label": "是（已知慢病）",
+      "tone": "purple"
+    },
+    {
+      "from": "dis_inact",
+      "to": "start_mod",
+      "label": "否（无已知病）",
+      "tone": "green"
+    }
   ],
   "note": "依据 Riebe 等 (ACSM Preparticipation Health Screening, MSSE 2015)：筛查旨在消除健康人运动门槛并精准拦截高危人群。"
 }

@@ -1,27 +1,104 @@
 {
   "type": "quorum_ring",
   "mode": "quorum",
-  "title": "六大健康维度耦合运转，四级自检打通全年运维闭环",
+  "title": "六大健康维度互相配合，按日周季年四级节奏定期自检",
   "subtitle": "把 01–16 章 192 条 Runbook 收敛为日/周/季/年四级节奏，避免单点死磕失效",
   "badge": "六维总图",
   "width": 1120,
   "body_height": 480,
   "nodes": [
-    {"id": "diet", "label": "代谢饮食", "tag": "HLT 01-04", "angle": -90, "tone": "green", "icon": "bolt"},
-    {"id": "sleep", "label": "昼夜睡眠", "tag": "HLT 05-07", "angle": -30, "tone": "blue", "icon": "zzz"},
-    {"id": "fit", "label": "心肺抗阻", "tag": "HLT 08-10", "angle": 30, "tone": "teal", "icon": "bolt"},
-    {"id": "ergo", "label": "工学感官", "tag": "HLT 11-13", "angle": 90, "tone": "amber", "icon": "clock"},
-    {"id": "mind", "label": "压力心理", "tag": "HLT 14-15", "angle": 150, "tone": "purple", "icon": "crown"},
-    {"id": "check", "label": "年度体检", "tag": "HLT 16", "angle": 210, "tone": "red", "icon": "crown"}
+    {
+      "id": "diet",
+      "label": "代谢饮食",
+      "tag": "HLT 01-04",
+      "angle": -90,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "sleep",
+      "label": "昼夜睡眠",
+      "tag": "HLT 05-07",
+      "angle": -30,
+      "tone": "blue",
+      "icon": "zzz"
+    },
+    {
+      "id": "fit",
+      "label": "心肺抗阻",
+      "tag": "HLT 08-10",
+      "angle": 30,
+      "tone": "teal",
+      "icon": "bolt"
+    },
+    {
+      "id": "ergo",
+      "label": "工学感官",
+      "tag": "HLT 11-13",
+      "angle": 90,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "mind",
+      "label": "压力心理",
+      "tag": "HLT 14-15",
+      "angle": 150,
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "check",
+      "label": "年度体检",
+      "tag": "HLT 16",
+      "angle": 210,
+      "tone": "red",
+      "icon": "crown"
+    }
   ],
   "groups": [
-    {"label": "日/周高频底座", "members": ["diet", "sleep", "fit"], "tone": "green"},
-    {"label": "季/年观测防护", "members": ["ergo", "mind", "check"], "tone": "blue"}
+    {
+      "label": "日/周高频底座",
+      "members": [
+        "diet",
+        "sleep",
+        "fit"
+      ],
+      "tone": "green"
+    },
+    {
+      "label": "季/年观测防护",
+      "members": [
+        "ergo",
+        "mind",
+        "check"
+      ],
+      "tone": "blue"
+    }
   ],
   "edges": [
-    {"from": "sleep", "to": "diet", "label": "欠睡推高食欲", "tone": "blue", "curve": 16},
-    {"from": "fit", "to": "check", "label": "降压控糖改善面板", "tone": "teal", "curve": 18},
-    {"from": "check", "to": "diet", "label": "纵向斜率反向调参", "tone": "red", "dashed": true, "curve": -16}
+    {
+      "from": "sleep",
+      "to": "diet",
+      "label": "欠睡推高食欲",
+      "tone": "blue",
+      "curve": 16
+    },
+    {
+      "from": "fit",
+      "to": "check",
+      "label": "降压控糖改善面板",
+      "tone": "teal",
+      "curve": 18
+    },
+    {
+      "from": "check",
+      "to": "diet",
+      "label": "纵向斜率反向调参",
+      "tone": "red",
+      "dashed": true,
+      "curve": -16
+    }
   ],
   "side_notes": [
     {

@@ -1,6 +1,6 @@
 {
   "type": "decision_tree",
-  "title": "急性落枕闪腰前 48 小时：先排马尾神经红旗，再温和活动",
+  "title": "急性落枕闪腰前 48 小时：先排马尾神经危险信号，再温和活动",
   "subtitle": "突发僵痛切忌暴力正骨推拿或卧床一周不动，先排急诊神经压迫，再走温和局部热敷与早下床路径",
   "badge": "48h 分诊",
   "width": 1140,
@@ -47,11 +47,36 @@
     }
   ],
   "edges": [
-    {"from": "cauda", "to": "er", "label": "是（急症红旗）", "tone": "red"},
-    {"from": "cauda", "to": "radic", "label": "否", "tone": "green"},
-    {"from": "radic", "to": "ortho", "label": "是（神经/外伤）", "tone": "purple"},
-    {"from": "radic", "to": "home", "label": "否（单纯机械痛）", "tone": "green"},
-    {"from": "home", "to": "rehab", "label": "48–72h 演进", "tone": "teal"}
+    {
+      "from": "cauda",
+      "to": "er",
+      "label": "是（急症红旗）",
+      "tone": "red"
+    },
+    {
+      "from": "cauda",
+      "to": "radic",
+      "label": "否",
+      "tone": "green"
+    },
+    {
+      "from": "radic",
+      "to": "ortho",
+      "label": "是（神经/外伤）",
+      "tone": "purple"
+    },
+    {
+      "from": "radic",
+      "to": "home",
+      "label": "否（单纯机械痛）",
+      "tone": "green"
+    },
+    {
+      "from": "home",
+      "to": "rehab",
+      "label": "48–72h 演进",
+      "tone": "teal"
+    }
   ],
   "note": "依据 ACP 2017 下腰痛临床指南 (Qaseem et al., Ann Intern Med 2017) 与 WHO 2023 慢性腰痛非手术管理指南整理。"
 }
