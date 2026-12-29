@@ -1,6 +1,6 @@
 {
   "type": "decision_tree",
-  "title": "突发耳鸣或单侧听力骤降抢 72 小时窗口，勿当作上火硬扛",
+  "title": "突发耳鸣或单侧听力骤降抢 72 小时窗口，尽早就诊",
   "subtitle": "依据 AAO-HNS 突发性聋指南 (Chandrasekhar 2019)：单侧突发耳闷耳鸣或听不清属于耳科急症，越早诊治预后越好",
   "badge": "听力红旗",
   "width": 1140,
@@ -47,11 +47,36 @@
     }
   ],
   "edges": [
-    {"from": "sudden", "to": "er_ent", "label": "是（突聋红旗）", "tone": "red"},
-    {"from": "sudden", "to": "infect", "label": "否", "tone": "green"},
-    {"from": "infect", "to": "otitis", "label": "是（感染红旗）", "tone": "purple"},
-    {"from": "infect", "to": "chronic", "label": "否（慢性过载）", "tone": "green"},
-    {"from": "chronic", "to": "check", "label": "仍持续 >2 周", "tone": "teal"}
+    {
+      "from": "sudden",
+      "to": "er_ent",
+      "label": "是（突聋红旗）",
+      "tone": "red"
+    },
+    {
+      "from": "sudden",
+      "to": "infect",
+      "label": "否",
+      "tone": "green"
+    },
+    {
+      "from": "infect",
+      "to": "otitis",
+      "label": "是（感染红旗）",
+      "tone": "purple"
+    },
+    {
+      "from": "infect",
+      "to": "chronic",
+      "label": "否（慢性过载）",
+      "tone": "green"
+    },
+    {
+      "from": "chronic",
+      "to": "check",
+      "label": "仍持续 >2 周",
+      "tone": "teal"
+    }
   ],
   "note": "依据 AAO-HNS Clinical Practice Guideline: Sudden Hearing Loss (Chandrasekhar et al., 2019) 与 WHO-ITU H.870 整理。"
 }

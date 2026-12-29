@@ -18,7 +18,7 @@
 | 你眼下最紧迫的痛点 | 推荐阅读顺序 | 对应计算命令 |
 |---|---|---|
 | 体检报脂肪肝、高尿酸、腰围变粗，外卖和聚餐总超标 | HLT-01 → HLT-02 → HLT-03 → HLT-04 → HLT-17 | `python3 tools/arith.py bmr` / `budget` / `metabolic` |
-| 入睡慢、下午靠咖啡硬扛、凌晨值班后连崩两夜 | HLT-05 → HLT-06 → HLT-07 | `python3 tools/arith.py caffeine` / `sleep` |
+| 入睡慢、下午靠咖啡顶着、凌晨值班后连崩两夜 | HLT-05 → HLT-06 → HLT-07 | `python3 tools/arith.py caffeine` / `sleep` |
 | 没整块时间去健身房、肩颈腰椎僵硬酸痛 | HLT-08 → HLT-09 → HLT-10 → HLT-11 | `python3 tools/arith.py hr` / `ergo` |
 | 眼干怕光、常戴降噪耳机、加班停不下来、习惯总在第三周断档 | HLT-11 → HLT-12 → HLT-13 | `python3 tools/arith.py noise` |
 | 长期紧绷、提不起劲、分不清普通倦怠还是焦虑抑郁 | HLT-14 → HLT-15 | `python3 tools/arith.py hrv` / `screen` |

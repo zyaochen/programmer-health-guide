@@ -1,25 +1,109 @@
 {
   "type": "state_machine",
   "title": "没有永恒完美坐姿，低摩擦周期切换才是脊柱营养泵",
-  "subtitle": "在支撑坐、动态站与短步走三态间流转，用硬件记忆键阻断前倾驼背与久站锁死",
+  "subtitle": "在支撑坐、动态站与短步走之间自然切换，借助记忆键减少前倾驼背和久站僵硬",
   "badge": "姿势状态机",
   "width": 1120,
   "row_height": 176,
   "states": [
-    {"id": "sit", "label": "支撑微后仰坐", "sub": "100°–110° 靠背 · 0.30 MPa", "row": 0, "col": 0, "tone": "green", "icon": "crown"},
-    {"id": "stand", "label": "踩垫动态站立", "sub": "微曲膝换重心 · 0.50 MPa", "row": 0, "col": 1, "tone": "blue", "icon": "bolt"},
-    {"id": "walk", "label": "工间轻步走 2m", "sub": "倒水眺望 · 小腿肌泵回流", "row": 0, "col": 2, "tone": "teal", "icon": "clock"},
-    {"id": "slouch", "label": "故障：前倾弯腰锁死", "sub": "盯低屏探身 · 0.83 MPa", "row": 1, "col": 0, "tone": "red", "icon": "crash"},
-    {"id": "lockstand", "label": "故障：久站 >2h 淤血", "sub": "硬地锁膝 · 足底痛/静脉压升", "row": 1, "col": 1, "tone": "amber", "icon": "crash"}
+    {
+      "id": "sit",
+      "label": "支撑微后仰坐",
+      "sub": "100°–110° 靠背 · 0.30 MPa",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "stand",
+      "label": "踩垫动态站立",
+      "sub": "微曲膝换重心 · 0.50 MPa",
+      "row": 0,
+      "col": 1,
+      "tone": "blue",
+      "icon": "bolt"
+    },
+    {
+      "id": "walk",
+      "label": "工间轻步走 2m",
+      "sub": "倒水眺望 · 小腿肌泵回流",
+      "row": 0,
+      "col": 2,
+      "tone": "teal",
+      "icon": "clock"
+    },
+    {
+      "id": "slouch",
+      "label": "故障：前倾弯腰锁死",
+      "sub": "盯低屏探身 · 0.83 MPa",
+      "row": 1,
+      "col": 0,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "lockstand",
+      "label": "故障：久站 >2h 淤血",
+      "sub": "硬地锁膝 · 足底痛/静脉压升",
+      "row": 1,
+      "col": 1,
+      "tone": "amber",
+      "icon": "crash"
+    }
   ],
   "transitions": [
-    {"from": "sit", "to": "stand", "label": "坐满 30–45m 升桌", "tone": "blue", "curve": -26},
-    {"from": "stand", "to": "walk", "label": "站满 15–30m 离位", "tone": "teal", "curve": -26},
-    {"from": "walk", "to": "sit", "label": "2m 后落桌复位", "tone": "green", "curve": 110},
-    {"from": "sit", "to": "slouch", "label": "桌面过高/忘换姿", "tone": "red", "style": "dashed", "curve": -20},
-    {"from": "slouch", "to": "stand", "label": "颈腰发紧即刻升桌", "tone": "green", "curve": 28},
-    {"from": "stand", "to": "lockstand", "label": "硬扛 >1–2h 不动", "tone": "amber", "style": "dashed", "curve": -20},
-    {"from": "lockstand", "to": "walk", "label": "走动 2m 后回坐", "tone": "teal", "curve": 28}
+    {
+      "from": "sit",
+      "to": "stand",
+      "label": "坐满 30–45m 升桌",
+      "tone": "blue",
+      "curve": -26
+    },
+    {
+      "from": "stand",
+      "to": "walk",
+      "label": "站满 15–30m 离位",
+      "tone": "teal",
+      "curve": -26
+    },
+    {
+      "from": "walk",
+      "to": "sit",
+      "label": "2m 后落桌复位",
+      "tone": "green",
+      "curve": 110
+    },
+    {
+      "from": "sit",
+      "to": "slouch",
+      "label": "桌面过高/忘换姿",
+      "tone": "red",
+      "style": "dashed",
+      "curve": -20
+    },
+    {
+      "from": "slouch",
+      "to": "stand",
+      "label": "颈腰发紧即刻升桌",
+      "tone": "green",
+      "curve": 28
+    },
+    {
+      "from": "stand",
+      "to": "lockstand",
+      "label": "硬扛 >1–2h 不动",
+      "tone": "amber",
+      "style": "dashed",
+      "curve": -20
+    },
+    {
+      "from": "lockstand",
+      "to": "walk",
+      "label": "走动 2m 后回坐",
+      "tone": "teal",
+      "curve": 28
+    }
   ],
   "guards_title": "工位低摩擦护栏（Posture Switching Guards）",
   "guards": [

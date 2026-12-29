@@ -1,7 +1,7 @@
 {
   "type": "log_tape",
   "title": "22项核心动作按日周季年分层，收敛全书256条清单",
-  "subtitle": "高频靠环境默认项自动触发，低频靠日历事件定点审计，不靠意志力硬扛",
+  "subtitle": "高频靠顺手的环境安排自然触发，低频靠日历提醒定期核对，少耗意志力",
   "badge": "四级节奏",
   "width": 1140,
   "panels": [
@@ -15,11 +15,31 @@
           "tone": "green",
           "commit_idx": 5,
           "entries": [
-            {"idx": 1, "cmd": "3大杯水+先菜肉", "state": "committed"},
-            {"idx": 2, "cmd": "14点停咖啡因", "state": "committed"},
-            {"idx": 3, "cmd": "30-45m微中断", "state": "committed"},
-            {"idx": 4, "cmd": "20-20-20与60/60", "state": "committed"},
-            {"idx": 5, "cmd": "30s叹息+固定晨光", "state": "committed"}
+            {
+              "idx": 1,
+              "cmd": "3大杯水+先菜肉",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "14点停咖啡因",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "30-45m微中断",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "20-20-20与60/60",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "30s叹息+固定晨光",
+              "state": "committed"
+            }
           ]
         },
         {
@@ -29,11 +49,31 @@
           "tone": "blue",
           "commit_idx": 5,
           "entries": [
-            {"idx": 1, "cmd": "7日均重+腰围", "state": "committed"},
-            {"idx": 2, "cmd": "周预算均值回归", "state": "committed"},
-            {"idx": 3, "cmd": "150m Z2/零食动", "state": "committed"},
-            {"idx": 4, "cmd": "2x35m全身抗阻", "state": "committed"},
-            {"idx": 5, "cmd": "周末<=+1h+SRR", "state": "committed"}
+            {
+              "idx": 1,
+              "cmd": "7日均重+腰围",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "周预算均值回归",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "150m Z2/零食动",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "2x35m全身抗阻",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "周末<=+1h+SRR",
+              "state": "committed"
+            }
           ]
         }
       ],
@@ -49,10 +89,26 @@
           "tone": "purple",
           "commit_idx": 4,
           "entries": [
-            {"idx": 1, "cmd": "工位几何复核", "state": "committed"},
-            {"idx": 2, "cmd": "PHQ-9/GAD-7", "state": "committed"},
-            {"idx": 3, "cmd": "RHR/HRV基线", "state": "committed"},
-            {"idx": 4, "cmd": "66天链条调优", "state": "committed"}
+            {
+              "idx": 1,
+              "cmd": "工位几何复核",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "PHQ-9/GAD-7",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "RHR/HRV基线",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "66天链条调优",
+              "state": "committed"
+            }
           ]
         },
         {
@@ -62,10 +118,26 @@
           "tone": "amber",
           "commit_idx": 4,
           "entries": [
-            {"idx": 1, "cmd": "分龄体检清单", "state": "committed"},
-            {"idx": 2, "cmd": "3-5年纵向曲线", "state": "committed"},
-            {"idx": 3, "cmd": "检前72h防污染", "state": "committed"},
-            {"idx": 4, "cmd": "牙科/眼底/疫苗", "state": "committed"}
+            {
+              "idx": 1,
+              "cmd": "分龄体检清单",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "3-5年纵向曲线",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "检前72h防污染",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "牙科/眼底/疫苗",
+              "state": "committed"
+            }
           ]
         }
       ],
