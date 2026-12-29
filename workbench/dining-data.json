@@ -1,0 +1,1198 @@
+{
+  "source": "book/17-health-checklists-and-dining-reference.md",
+  "totalCategories": 13,
+  "totalItems": 122,
+  "categories": [
+    {
+      "id": 1,
+      "name": "奶茶与咖啡",
+      "meta": "9 项｜红灯 540 vs 绿灯 15，省 525 kcal",
+      "tip": "提神锁冰美式/无糖纯茶；无糖奶茶基底仍 250–300 kcal，拼单选鲜奶底、去奶盖小料、中小杯；代糖饮仅作戒糖过渡（≤ 2–3 罐/周）[[10]](https://www.who.int/news/item/15-05-2023-who-advises-not-to-use-non-sugar-sweeteners-for-weight-control-in-newly-released-guideline)。",
+      "count": 9
+    },
+    {
+      "id": 2,
+      "name": "火锅",
+      "meta": "16 项｜红灯 1480 vs 绿灯 620，省 860 kcal",
+      "tip": "清汤番茄菌汤打好基础，蒜泥小米辣海鲜酱油（49 kcal）替麻酱（296 kcal），先涮菜和低脂蛋白，油条酥肉糍粑酸梅汤全跳过。",
+      "count": 16
+    },
+    {
+      "id": 3,
+      "name": "烤肉",
+      "meta": "8 项｜红灯 1420 vs 绿灯 610，省 810 kcal",
+      "tip": "选瘦牛里脊、牛舌、去皮鸡胸海鲜，生菜蒜片包肉配干料，避五花、鸡皮与厚刷甜酱。",
+      "count": 8
+    },
+    {
+      "id": 4,
+      "name": "日料",
+      "meta": "11 项｜红灯 1360 vs 绿灯 540，省 820 kcal",
+      "tip": "刺身、章鱼、茶碗蒸、烤鱼首选，养殖三文鱼按 208 记、肥鹅肝按 462 记，握寿司减半、避拉面配炸猪排。",
+      "count": 11
+    },
+    {
+      "id": 5,
+      "name": "自助餐",
+      "meta": "8 项｜红灯 1850 vs 绿灯 780，省 1070 kcal",
+      "tip": "先清蒸海鲜瘦肉 + 油醋绿叶沙拉 → 少量热菜 → 甜品尝两口 + 全程无糖茶。",
+      "count": 8
+    },
+    {
+      "id": 6,
+      "name": "烧烤",
+      "meta": "11 项｜红灯 1380 vs 绿灯 630，省 750 kcal",
+      "tip": "选瘦牛串、烤虾、小黄鱼与少油烤菌蔬，备注少刷油少盐，绕开烤面筋、重油烤茄子、烤馒头片与连喝啤酒。",
+      "count": 11
+    },
+    {
+      "id": 7,
+      "name": "泰餐",
+      "meta": "7 项｜红灯 1220 vs 绿灯 590，省 630 kcal",
+      "tip": "冬阴功清汤、柠檬蒸/烤鱼、青木瓜沙拉为黄金三项基础配置；椰浆咖喱、炸虾饼、芒果糯米饭少碰。",
+      "count": 7
+    },
+    {
+      "id": 8,
+      "name": "韩餐",
+      "meta": "7 项｜红灯 1340 vs 绿灯 640，省 700 kcal",
+      "tip": "豆腐海鲜汤、泡菜、参鸡汤优先；部队锅去面饼年糕加倍豆腐瘦肉；避火鸡面与甜辣炸鸡。",
+      "count": 7
+    },
+    {
+      "id": 9,
+      "name": "西餐",
+      "meta": "7 项｜红灯 1390 vs 绿灯 670，省 720 kcal",
+      "tip": "菲力牛排或扒鸡胸 + 油醋沙拉 + 小份番茄意面；避奶油白酱、厚底芝士披萨与脆皮猪手。",
+      "count": 7
+    },
+    {
+      "id": 10,
+      "name": "中餐与地方菜",
+      "meta": "14 项｜红灯 1180 vs 绿灯 610，省 570 kcal",
+      "tip": "蛋白、蔬菜、150 g 熟米饭物理分离（清蒸/白灼/少油炒），远离油饭合一盖饭、单碗 800–1000 kcal 重油粉面与浓糖油菜。",
+      "count": 14
+    },
+    {
+      "id": 11,
+      "name": "西式快餐",
+      "meta": "7 项｜红灯 1210 vs 绿灯 510，省 700 kcal",
+      "tip": "去蛋黄酱烤鸡腿堡/基础单层堡 + 玉米杯或油醋沙拉 + 美式/零卡饮（压在 500 kcal 档），跳双层厚堡与薯条。",
+      "count": 7
+    },
+    {
+      "id": 12,
+      "name": "街边早餐与小吃",
+      "meta": "10 项｜红灯 920 vs 绿灯 420，省 500 kcal",
+      "tip": "早餐 2 蛋 + 无糖豆浆/纯奶 + 小份全麦杂粮；清汤麻辣烫用蒜泥酱油是宝藏晚餐；避烤冷面、锅盔、煎饼薄脆与油炸盒子。",
+      "count": 10
+    },
+    {
+      "id": 13,
+      "name": "水果与加餐",
+      "meta": "7 项｜红灯 460 vs 绿灯 65，省 395 kcal",
+      "tip": "每日 200–350 g 完整新鲜水果，首选小番茄、柚子、草莓、苹果；西瓜香蕉按 150–200 g 控 GL；弃果汁与果干。",
+      "count": 7
+    }
+  ],
+  "items": [
+    {
+      "categoryId": 1,
+      "category": "奶茶与咖啡",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "美式黑咖啡 / 无糖冷泡纯茶（500 ml）",
+      "energy": "5–20 kcal",
+      "note": "零糖基底，守住 14:00 咖啡因截止线"
+    },
+    {
+      "categoryId": 1,
+      "category": "奶茶与咖啡",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "原味气泡水 / 白开水（500 ml）",
+      "energy": "0 kcal",
+      "note": "全天候无负担基底，可加柠檬片"
+    },
+    {
+      "categoryId": 1,
+      "category": "奶茶与咖啡",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "不加糖鲜奶卡布奇诺（350–500 ml）",
+      "energy": "120–160 kcal",
+      "note": "优先低脂/脱脂奶并计入全日预算"
+    },
+    {
+      "categoryId": 1,
+      "category": "奶茶与咖啡",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "不加糖鲜奶拿铁（500 ml）",
+      "energy": "160–200 kcal",
+      "note": "含 ~10 g 乳蛋白，点小中杯、拒风味糖浆"
+    },
+    {
+      "categoryId": 1,
+      "category": "奶茶与咖啡",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "无糖代糖气泡饮 / 零卡可乐（330–500 ml）",
+      "energy": "0–5 kcal",
+      "note": "遵 WHO 2023 指南仅作戒全糖过渡"
+    },
+    {
+      "categoryId": 1,
+      "category": "奶茶与咖啡",
+      "light": "red",
+      "lightZh": "红",
+      "name": "常规无糖奶茶（600 ml，奶精/厚乳底）",
+      "energy": "250–300 kcal",
+      "note": "去糖仅省 ~100 kcal，植脂末与厚乳仍高脂"
+    },
+    {
+      "categoryId": 1,
+      "category": "奶茶与咖啡",
+      "light": "red",
+      "lightZh": "红",
+      "name": "正常糖珍珠奶茶（600 ml）",
+      "energy": "380–450 kcal",
+      "note": "单杯游离糖常超 38–50 g，击穿 WHO 建议线"
+    },
+    {
+      "categoryId": 1,
+      "category": "奶茶与咖啡",
+      "light": "red",
+      "lightZh": "红",
+      "name": "摩卡 / 焦糖玛奇朵（500 ml）",
+      "energy": "350–420 kcal",
+      "note": "巧克力酱、糖浆与奶油叠加，等效两碗饭"
+    },
+    {
+      "categoryId": 1,
+      "category": "奶茶与咖啡",
+      "light": "red",
+      "lightZh": "红",
+      "name": "芝士奶盖奶茶 / 芝士水果茶（600 ml）",
+      "energy": "480–564 kcal",
+      "note": "厚芝士奶盖叠加果糖浆，顶一整顿工作餐"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "清汤 / 番茄 / 菌汤 / 铜炉清锅",
+      "energy": "附着极低",
+      "note": "零外源牛油增量，涮叶菜豆腐最稳"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "蒜泥小米辣海鲜酱油（含 3 g 香油）",
+      "energy": "~49 kcal/碗",
+      "note": "较 50 g 麻酱省 ~247 kcal，轻蘸控钠"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "毛肚 / 鸭血 / 纯虾滑",
+      "energy": "50–100 kcal/100 g",
+      "note": "极低脂高蛋白，吃饱不超预算主力"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "鱼片 / 鲜虾 / 蟹肉 / 贝类",
+      "energy": "80–110 kcal/100 g",
+      "note": "优质白肉，痛风发作期控贝类"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "北豆腐 / 嫩豆腐 / 冻豆腐（清汤）",
+      "energy": "80–144 kcal/100 g",
+      "note": "植物蛋白不致痛风；冻豆腐勿入红锅"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "牛油红锅 + 香油碟",
+      "energy": "吸油 +15%–30% + 碟 ~130 kcal",
+      "note": "不喝红汤、轻沥油，油碟勿掺麻酱"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "港式花胶鸡 / 浓骨汤锅底",
+      "energy": "热量中、极高嘌呤",
+      "note": "吃鸡肉蔬菜即可，少喝或不喝久煮老汤"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "瘦牛羊肉 / 瘦肥牛（吊龙/匙仁/嫩牛）",
+      "energy": "120–220 kcal/100 g",
+      "note": "肥瘦差大，优先选红肉占比高的部位"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "鹌鹑蛋 / 鸭肠 / 脑花（多人分食）",
+      "energy": "150–185 kcal/100 g",
+      "note": "脑花内脏嘌呤胆固醇高，浅尝 20–30 g"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "泡发腐竹 / 土豆 / 年糕 / 苕粉",
+      "energy": "86–190 kcal/100 g（湿）",
+      "note": "腐竹进清汤；土豆粉条年糕计入主食"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "手打牛肉丸 / 去骨鸡鸭爪",
+      "energy": "180–250 kcal/100 g",
+      "note": "单颗牛肉丸 ~60 kcal，限量 2–3 颗"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "red",
+      "lightZh": "红",
+      "name": "芝麻酱 / 沙茶酱 / 牛肉辣酱",
+      "energy": "480–592 kcal/100 g",
+      "note": "50 g 麻酱 ≈ 296 kcal（近两碗熟米饭）"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "red",
+      "lightZh": "红",
+      "name": "油豆腐 / 炸响铃卷",
+      "energy": "270–480 kcal/100 g",
+      "note": "油炸多孔结构入锅再吸汤油双倍放大"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "red",
+      "lightZh": "红",
+      "name": "现炸酥肉 / 火锅油条",
+      "energy": "280–400 kcal/100 g",
+      "note": "裹粉油炸加吸牛油，一盘易超 500 kcal"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "red",
+      "lightZh": "红",
+      "name": "红糖糍粑 / 加料红糖冰粉",
+      "energy": "220–280 kcal/100 g",
+      "note": "致密糯米叠加红糖浆花生碎，高糖高能密"
+    },
+    {
+      "categoryId": 2,
+      "category": "火锅",
+      "light": "red",
+      "lightZh": "红",
+      "name": "酸梅汤 / 甜饮料佐餐",
+      "energy": "35–45 kcal/100 ml",
+      "note": "喝 5 杯（750 ml）即灌进 ~260–320 kcal 糖"
+    },
+    {
+      "categoryId": 3,
+      "category": "烤肉",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "牛里脊 / 瘦牛肉 / 鸡胸 / 烤大虾",
+      "energy": "100–160 kcal/100 g",
+      "note": "高蛋白低脂基底，先吃七分饱"
+    },
+    {
+      "categoryId": 3,
+      "category": "烤肉",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "生菜 / 紫苏叶 / 烤口蘑 / 西葫芦",
+      "energy": "15–30 kcal/100 g",
+      "note": "包肉增大体积、摊薄单口能量密度"
+    },
+    {
+      "categoryId": 3,
+      "category": "烤肉",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "薄切牛舌 / 瘦肥牛",
+      "energy": "150–210 kcal/100 g",
+      "note": "脂肪适中，多人分食控在 60–80 g"
+    },
+    {
+      "categoryId": 3,
+      "category": "烤肉",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "烤鸡翅（去皮）",
+      "energy": "175–210 kcal/100 g",
+      "note": "鸡皮占近半脂肪，去皮显著减脂"
+    },
+    {
+      "categoryId": 3,
+      "category": "烤肉",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "甜烧烤酱 / 收尾冷面",
+      "energy": "酱 150–220 / 面 ~450 kcal/份",
+      "note": "改少盐干碟；冷面多人分一小碗"
+    },
+    {
+      "categoryId": 3,
+      "category": "烤肉",
+      "light": "red",
+      "lightZh": "红",
+      "name": "牛大肠 / 肥牛肠",
+      "energy": "200–300+ kcal/100 g",
+      "note": "黏膜下脂肪厚且难消化，尝 1–2 块"
+    },
+    {
+      "categoryId": 3,
+      "category": "烤肉",
+      "light": "red",
+      "lightZh": "红",
+      "name": "带脂鸡皮",
+      "energy": "420–450 kcal/100 g",
+      "note": "几乎纯饱和脂，少量即打爆脂类配额"
+    },
+    {
+      "categoryId": 3,
+      "category": "烤肉",
+      "light": "red",
+      "lightZh": "红",
+      "name": "猪五花肉（USDA 生重 518）",
+      "energy": "480–518 kcal/100 g",
+      "note": "脂肪超 50%，解馋浅尝 1–2 片"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "芥末章鱼 / 海藻沙拉 / 毛豆",
+      "energy": "60–110 kcal/100 g",
+      "note": "低能密前菜，海藻沙拉勿淋厚麻酱"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "带子 / 甜虾 / 北极贝刺身",
+      "energy": "85–110 kcal/100 g",
+      "note": "高蛋白极低脂，日料最优绿灯"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "茶碗蒸 / 味增清汤",
+      "energy": "60–90 kcal/份",
+      "note": "水分足蛋白稳，味增汤偏咸少喝"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "盐烤青花鱼 / 多春鱼 / 去皮照烧鸡",
+      "energy": "160–210 kcal/100 g",
+      "note": "含 EPA/DHA，盐烤优于厚甜酱"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "养殖三文鱼刺身（USDA 208）",
+      "energy": "200–215 kcal/100 g",
+      "note": "优质蛋白+ω-3，5–6 片（~110 g）≈ 225 kcal"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "海胆刺身",
+      "energy": "120–130 kcal/100 g",
+      "note": "热量适中但嘌呤胆固醇偏高，痛风者浅尝"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "常规握寿司（单贯 ~35–40 g）",
+      "energy": "65–85 kcal/贯",
+      "note": "醋饭 140–150 kcal/100 g，限 4–6 贯配刺身"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "red",
+      "lightZh": "红",
+      "name": "美乃滋炙烤 / 沙拉酱军舰卷",
+      "energy": "110–150 kcal/贯",
+      "note": "厚挤蛋黄酱（680 kcal/100 g）火炙翻倍"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "red",
+      "lightZh": "红",
+      "name": "日式唐扬炸鸡（带皮裹粉）",
+      "energy": "230–280 kcal/100 g",
+      "note": "裹粉吸油明显，分食 1–2 块即可"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "red",
+      "lightZh": "红",
+      "name": "豚骨浓汤拉面（含叉烧）",
+      "energy": "550–750 kcal/碗",
+      "note": "乳化油汤叠加精面与高钠，吃面不喝汤"
+    },
+    {
+      "categoryId": 4,
+      "category": "日料",
+      "light": "red",
+      "lightZh": "红",
+      "name": "面包糠炸猪排 / 香煎肥鹅肝（462）",
+      "energy": "380–462 kcal/100 g",
+      "note": "炸猪排强吸油；肥鹅肝脂 43.8%，浅尝 1 小块"
+    },
+    {
+      "categoryId": 5,
+      "category": "自助餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "清蒸龙虾 / 白灼虾 / 生蚝贝类",
+      "energy": "80–100 kcal/100 g（净肉）",
+      "note": "一只龙虾净肉 ~200 g 仅 ~180 kcal"
+    },
+    {
+      "categoryId": 5,
+      "category": "自助餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "纯刺身档（带子/甜虾/金枪鱼/三文鱼）",
+      "energy": "90–208 kcal/100 g",
+      "note": "跳过厚蛋黄酱加州卷"
+    },
+    {
+      "categoryId": 5,
+      "category": "自助餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "现煎瘦牛排 / 去皮烤鸡腿 / 清蒸鱼",
+      "energy": "140–190 kcal/100 g",
+      "note": "备注少黄油，黑胡椒海盐替奶油酱"
+    },
+    {
+      "categoryId": 5,
+      "category": "自助餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "绿叶沙拉（油醋汁）/ 菌菇清汤 / 整果",
+      "energy": "20–60 kcal/100 g",
+      "note": "开场先吃一盘垫体积，拒千岛凯撒酱"
+    },
+    {
+      "categoryId": 5,
+      "category": "自助餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "卤味拼盘 / 快炒热菜 / 去肥边烤羊排",
+      "energy": "180–260 kcal/100 g",
+      "note": "避勾芡浓汁与炸物，每样尝 1–2 口"
+    },
+    {
+      "categoryId": 5,
+      "category": "自助餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "奶油培根意面 / 焗饭 / 芝士披萨",
+      "energy": "240–300 kcal/100 g",
+      "note": "高碳高脂占位区，极快拉满热量"
+    },
+    {
+      "categoryId": 5,
+      "category": "自助餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "天妇罗 / 炸虾 / 炸薯条 / 酥皮点心",
+      "energy": "300–450 kcal/100 g",
+      "note": "多孔炸壳高吸油，能密极高"
+    },
+    {
+      "categoryId": 5,
+      "category": "自助餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "慕斯蛋糕 / 高脂冰淇淋 / 果汁汽水",
+      "energy": "蛋糕 320–420 / 冰 240 kcal/100 g",
+      "note": "甜品限 1 小块，配气泡水或乌龙茶"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "烤瘦牛肉串 / 瘦羊肉串（去肥油粒）",
+      "energy": "140–190 kcal/100 g",
+      "note": "避每串夹肥羊尾油，少刷油"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "烤小黄鱼 / 烤大虾 / 烤鱿鱼须",
+      "energy": "95–140 kcal/100 g",
+      "note": "低脂海产蛋白，少刷甜辣油酱"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "烤口蘑 / 青椒 / 少油韭菜 / 锡纸金针菇",
+      "energy": "35–90 kcal/100 g",
+      "note": "锡纸金针菇备注少放油，防泡油池"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "烤鸡脆骨 / 去皮鸡翅 / 烤蚕蛹",
+      "energy": "160–220 kcal/100 g",
+      "note": "蚕蛹蛋白高但脂不低且易致敏，适量"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "肥瘦猪肉串 / 烤羊腰",
+      "energy": "220–280 kcal/100 g",
+      "note": "羊腰属内脏，高尿酸血脂者尽量避开"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "少油烤土豆片 / 烤藕片",
+      "energy": "120–170 kcal/100 g",
+      "note": "淀粉吸油快，计入当顿主食配额"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "red",
+      "lightZh": "红",
+      "name": "重油蒜蓉烤茄子",
+      "energy": "180–240 kcal/100 g（单条 350–450）",
+      "note": "茄子吸 25–35 g 植物油，假素菜真油弹"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "red",
+      "lightZh": "红",
+      "name": "烤面筋（刷油甜辣酱）",
+      "energy": "250–380 kcal/100 g",
+      "note": "螺旋切花极易挂油挂酱"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "red",
+      "lightZh": "红",
+      "name": "烤五花肉 / 烤鸡皮 / 烤油边",
+      "energy": "420–500 kcal/100 g",
+      "note": "极高饱和脂，解馋限 1 串"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "red",
+      "lightZh": "红",
+      "name": "刷油烤馒头片 / 炼乳烤面包片",
+      "energy": "300–380 kcal/100 g",
+      "note": "多孔干碳水狂吸刷油与炼乳"
+    },
+    {
+      "categoryId": 6,
+      "category": "烧烤",
+      "light": "red",
+      "lightZh": "红",
+      "name": "佐餐多罐啤酒（500 ml × 3）",
+      "energy": "~215 kcal/罐（3 罐 645）",
+      "note": "7 kcal/g 乙醇+暂停燃脂+升尿酸，限 1 罐或换茶"
+    },
+    {
+      "categoryId": 7,
+      "category": "泰餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "清汤冬阴功（非重椰浆版）",
+      "energy": "35–55 kcal/100 g",
+      "note": "酸辣低能密开胃，先喝一碗控咸"
+    },
+    {
+      "categoryId": 7,
+      "category": "泰餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "泰式青柠檬蒸鱼 / 柠檬烤鱼",
+      "energy": "90–120 kcal/100 g",
+      "note": "高蛋白极低油，吃半条负担仍轻"
+    },
+    {
+      "categoryId": 7,
+      "category": "泰餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "青木瓜沙拉 / 凉拌酸辣海鲜粉丝（少粉）",
+      "energy": "45–90 kcal/100 g",
+      "note": "清爽高纤，去过量花生碎与甜鱼露"
+    },
+    {
+      "categoryId": 7,
+      "category": "泰餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "炭烤猪颈肉（去肥边）/ 打抛瘦肉",
+      "energy": "200–280 kcal/100 g",
+      "note": "猪颈肉雪花脂多，配生菜限 3–5 片"
+    },
+    {
+      "categoryId": 7,
+      "category": "泰餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "菠萝炒饭（单盘 400 g）",
+      "energy": "130–160 kcal/100 g（520–640/盘）",
+      "note": "油炒精米叠加果干腰果，分一小碗"
+    },
+    {
+      "categoryId": 7,
+      "category": "泰餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "黄/绿椰浆咖喱鸡或牛腩",
+      "energy": "180–240 kcal/100 g",
+      "note": "浓椰浆饱和脂 ~20%，极下饭易超标"
+    },
+    {
+      "categoryId": 7,
+      "category": "泰餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "金钱炸虾饼 / 椰浆芒果糯米饭",
+      "energy": "虾饼 280–330 / 糯米 210–260 kcal/100 g",
+      "note": "糯米高 GI + 芒果糖 + 椰浆三重叠加"
+    },
+    {
+      "categoryId": 8,
+      "category": "韩餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "海鲜嫩豆腐汤 / 大酱汤（多菜豆腐）",
+      "energy": "55–85 kcal/100 g",
+      "note": "高水分高蛋白，汤咸少喝"
+    },
+    {
+      "categoryId": 8,
+      "category": "韩餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "辣白菜泡菜 / 凉拌豆芽菠菜",
+      "energy": "20–40 kcal/100 g",
+      "note": "低卡高纤，控量防腌菜高钠"
+    },
+    {
+      "categoryId": 8,
+      "category": "韩餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "参鸡汤（去鸡皮、控糯米）",
+      "energy": "100–130 kcal/100 g",
+      "note": "瘦嫩低油，糯米作唯一主食"
+    },
+    {
+      "categoryId": 8,
+      "category": "韩餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "石锅拌饭（少甜辣酱、多菜瘦牛）",
+      "energy": "550–680 kcal/份",
+      "note": "底刷香油且饭多，主食留 2/3"
+    },
+    {
+      "categoryId": 8,
+      "category": "韩餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "改良部队锅（加豆腐菜、减面饼）",
+      "energy": "90–130 kcal/100 g（单人 500–800）",
+      "note": "原版隐患在大分量+方便面芝士午餐肉"
+    },
+    {
+      "categoryId": 8,
+      "category": "韩餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "芝士炒年糕 / 芝士排骨",
+      "energy": "220–300 kcal/100 g",
+      "note": "精糯米甜辣酱加厚芝士，糖脂双满"
+    },
+    {
+      "categoryId": 8,
+      "category": "韩餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "韩式甜辣炸鸡 / 袋装火鸡面",
+      "energy": "炸鸡 290–350 / 面干重 410–440 kcal/100 g",
+      "note": "单包火鸡面 ~550 kcal，双份逼近 1000"
+    },
+    {
+      "categoryId": 9,
+      "category": "西餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "香煎菲力牛排 / 扒鸡胸 / 煎鳕鱼三文鱼",
+      "energy": "135–210 kcal/100 g",
+      "note": "菲力最瘦（145–170），配黑胡椒海盐"
+    },
+    {
+      "categoryId": 9,
+      "category": "西餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "绿叶沙拉（油醋汁分装）/ 番茄蔬菜清汤",
+      "energy": "30–70 kcal/100 g",
+      "note": "拒凯撒酱、蛋黄酱与油炸面包丁"
+    },
+    {
+      "categoryId": 9,
+      "category": "西餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "番茄肉酱意面（熟重 ~200 g）",
+      "energy": "150–165 kcal/100 g（300–350/份）",
+      "note": "选红酱弃白酱，配瘦肉与沙拉"
+    },
+    {
+      "categoryId": 9,
+      "category": "西餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "眼肉（Ribeye）牛排 / 烤羊排",
+      "energy": "250–300 kcal/100 g",
+      "note": "脂肪高于菲力，控在 150–180 g"
+    },
+    {
+      "categoryId": 9,
+      "category": "西餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "奶油蘑菇浓汤 / 培根奶油白酱意面",
+      "energy": "220–260 kcal/100 g（650–850/盘）",
+      "note": "淡奶油黄油芝士叠加，饱和脂惊人"
+    },
+    {
+      "categoryId": 9,
+      "category": "西餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "常规/芝士卷边厚底披萨（USDA 266）",
+      "energy": "265–310 kcal/100 g",
+      "note": "300 g 即 800–930 kcal，流心边再 +150"
+    },
+    {
+      "categoryId": 9,
+      "category": "西餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "德式脆皮烤猪手 / 餐前黄油蒜香包",
+      "energy": "猪手 290–340 kcal/100 g（~900+/份）",
+      "note": "猪皮厚脂酥烤，分食并切去肥皮"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "清蒸鲈鱼 / 白灼虾 / 撇油老鸭汤",
+      "energy": "90–130 kcal/100 g",
+      "note": "第 1 阶基准，零外源糖油"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "宋嫂鱼羹 / 千岛湖清炖鱼头 / 白灼时蔬",
+      "energy": "60–110 kcal/100 g",
+      "note": "清淡低脂，鱼羹薄芡限 1 碗"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "瘦肉/鲅鱼/虾仁水饺（10–12 个 ~300 g）",
+      "energy": "170–220 kcal/100 g（500–620/顿）",
+      "note": "选瘦馅海鲜馅，蘸醋蒜不配红油"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "清水/十三香小龙虾（净肉）/ 酱爆螺蛳",
+      "energy": "85–110 kcal/100 g（净肉）",
+      "note": "净肉极低脂，隐患在油焖汁挂油与重盐"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "酸菜鱼 / 麻婆豆腐 / 少油油焖笋",
+      "energy": "100–150 kcal/100 g",
+      "note": "夹菜不喝浮油汤、不拿红汤拌饭，控钠"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "北京烤鸭（去鸭皮，卷 3–4 饼）",
+      "energy": "带皮 ~330 / 瘦肉 ~190 kcal/100 g",
+      "note": "鸭皮厚脂+甜面酱，吃瘦肉配黄瓜葱丝"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "杭州酱鸭 / 西湖醋鱼 / 少粉鸭血粉丝汤",
+      "energy": "鱼 150 / 鸭 240 / 汤 400–600",
+      "note": "醋鱼酱鸭含糖芡；粉丝汤避油豆腐与咸汤"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "肉包子（单只 ~100 g）",
+      "energy": "210–250 kcal/只",
+      "note": "精碳水占比高，限 1 只配蛋与无糖豆浆"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "red",
+      "lightZh": "红",
+      "name": "毛血旺 / 水煮肉片 / 鱼香肉丝",
+      "energy": "140–220 kcal/100 g（强下饭）",
+      "note": "重油重盐或高糖醋汁，易连扒两碗饭"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "red",
+      "lightZh": "红",
+      "name": "东坡肉 / 桂花糯米藕 / 蛋黄鸡翅 / 三头一掌",
+      "energy": "260–420 kcal/100 g",
+      "note": "五花糖色、糯米灌糖与蛋黄炸壳高能密"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "red",
+      "lightZh": "红",
+      "name": "卤肉饭 / 蛋炒饭 / 腊肠煲仔饭（500–600 g）",
+      "energy": "820–950 kcal/份",
+      "note": "典型油饭合一，非点不可时米饭只吃一半"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "red",
+      "lightZh": "红",
+      "name": "肉夹馍（200 g）/ 牛肉酥饼（200–250 g）",
+      "energy": "550–680 kcal/个",
+      "note": "肥瘦卤肉加酥皮油馍，两个破 1100 kcal"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "red",
+      "lightZh": "红",
+      "name": "重油麻酱凉皮 / 油拌面",
+      "energy": "650–950 kcal/份",
+      "note": "纯精制淀粉叠红油麻酱，缺蛋白"
+    },
+    {
+      "categoryId": 10,
+      "category": "中餐与地方菜",
+      "light": "red",
+      "lightZh": "红",
+      "name": "螺蛳粉 / 桂林米粉（加炸腐竹花生）",
+      "energy": "800–1050 kcal/碗",
+      "note": "大份米粉+红油+炸腐竹+极高钠，去炸料不喝汤"
+    },
+    {
+      "categoryId": 11,
+      "category": "西式快餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "去蛋黄酱炭烤/板烧鸡腿堡",
+      "energy": "350–410 kcal/只",
+      "note": "非油炸去皮鸡腿蛋白足，去酱立省 ~100 kcal"
+    },
+    {
+      "categoryId": 11,
+      "category": "西式快餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "玉米杯 / 油醋鸡胸沙拉 / 冰美式",
+      "energy": "15–120 kcal/份",
+      "note": "替换薯条与含糖可乐的最佳绿灯搭子"
+    },
+    {
+      "categoryId": 11,
+      "category": "西式快餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "500 kcal 标准化搭配套餐",
+      "energy": "460–540 kcal/套",
+      "note": "快餐最稳控卡方案，可另配小番茄补纤"
+    },
+    {
+      "categoryId": 11,
+      "category": "西式快餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "原味烤鸡翅 / 去皮烤鸡块（1–2 块）",
+      "energy": "180–230 kcal/块",
+      "note": "选烤制弃裹粉油炸，剥皮减大半脂肪"
+    },
+    {
+      "categoryId": 11,
+      "category": "西式快餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "裹粉炸鸡块（6 块 ~100 g，USDA 307）",
+      "energy": "280–310 kcal/100 g",
+      "note": "蘸两盒甜酸/蛋黄酱另加 80–150 kcal"
+    },
+    {
+      "categoryId": 11,
+      "category": "西式快餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "中/大份油炸薯条（USDA 312）",
+      "energy": "340–480 kcal/份",
+      "note": "较水煮土豆翻 3.63 倍，高能密低饱腹"
+    },
+    {
+      "categoryId": 11,
+      "category": "西式快餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "双层安格斯芝士厚堡 / 炸鸡堡套餐",
+      "energy": "单堡 600–750 / 套 1150–1300",
+      "note": "双层高脂肉饼+芝士+厚酱+薯条可乐"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "水煮蛋/茶叶蛋（2 个）+ 无糖豆浆（300 ml）",
+      "energy": "230–260 kcal",
+      "note": "蛋白 ~21 g、低升糖，稳住上午专注力"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "清汤麻辣烫（瘦肉虾滑豆腐叶菜 + 蒜泥酱油）",
+      "energy": "450–650 kcal/碗",
+      "note": "避麻酱、油条、泡面与鱼豆腐，优质均衡餐"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "少酱鸡蛋肠粉（150–200 g）+ 另加 1 蛋",
+      "energy": "220–300 kcal/份",
+      "note": "补蛋白并少淋甜豉油，控精制米粉占比"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "无油蒸玉米 / 小蒸红薯（150 g）",
+      "energy": "130–170 kcal/份",
+      "note": "优质粗粮碳水，配奶蛋成完整早餐"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "章鱼小丸子（6 颗 ~180 g，去厚沙拉酱）",
+      "energy": "240–320 kcal/份",
+      "note": "面糊为主，去美乃滋多人分食浅尝"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "red",
+      "lightZh": "红",
+      "name": "常规煎饼果子（300 g 含油炸薄脆）",
+      "energy": "480–580 kcal/个",
+      "note": "非吃不可喊「去薄脆、少酱、加蛋」，省 ~180"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "red",
+      "lightZh": "红",
+      "name": "热干面（250–300 g 拌浓麻酱）",
+      "energy": "500–650 kcal/碗",
+      "note": "精碳水叠厚麻酱，升糖热量双高缺蛋白"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "red",
+      "lightZh": "红",
+      "name": "油煎炸韭菜盒子 / 街头淀粉烤肠",
+      "energy": "盒子 320–420 / 肠 130–180",
+      "note": "烤肠多淀粉肥肉高钠；盒子外皮极吸油"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "red",
+      "lightZh": "红",
+      "name": "炸无骨鸡柳（200 g）/ 酥皮锅盔（170 g）",
+      "energy": "鸡柳 420–520 / 锅盔 480–550",
+      "note": "反复高温油炸或酥油烤制，氧化脂风险高"
+    },
+    {
+      "categoryId": 12,
+      "category": "街边早餐与小吃",
+      "light": "red",
+      "lightZh": "红",
+      "name": "烤冷面（刷油甜辣酱加肠加蛋，~250 g）",
+      "energy": "550–700 kcal/份",
+      "note": "高油高糖高钠精碳水，加餐一份全天缺口归零"
+    },
+    {
+      "categoryId": 13,
+      "category": "水果与加餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "小番茄 / 圣女果（100 g）",
+      "energy": "18–22 kcal，GI ~15",
+      "note": "办公桌首选加餐，200 g 仅 ~40 kcal"
+    },
+    {
+      "categoryId": 13,
+      "category": "水果与加餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "柚子 / 草莓 / 蓝莓（100 g）",
+      "energy": "32–57 kcal，低 GI（25–40）",
+      "note": "200 g 整果约 65–100 kcal"
+    },
+    {
+      "categoryId": 13,
+      "category": "水果与加餐",
+      "light": "green",
+      "lightZh": "绿",
+      "name": "苹果 / 梨 / 猕猴桃（100 g）",
+      "energy": "45–61 kcal，低 GI（36–52）",
+      "note": "带皮咀嚼补果胶，单份 1 个（~200 g）"
+    },
+    {
+      "categoryId": 13,
+      "category": "水果与加餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "西瓜（100 g，USDA 30）",
+      "energy": "30 kcal，GI 76 但碳水仅 7.55 g",
+      "note": "吃 150–200 g（GL 7–10）安全，忌抱半个吃 1 kg"
+    },
+    {
+      "categoryId": 13,
+      "category": "水果与加餐",
+      "light": "yellow",
+      "lightZh": "黄",
+      "name": "香蕉（100 g，USDA 89）",
+      "energy": "89 kcal，GI 51，碳水 22.8 g",
+      "note": "1 根（~110 g ≈ 100 kcal），适作训前补能"
+    },
+    {
+      "categoryId": 13,
+      "category": "水果与加餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "榴莲 / 椰肉 / 鲜枣 / 芒果干果脯",
+      "energy": "榴莲 147 / 椰 354 / 果干 300–350",
+      "note": "高能密高糖或高饱和脂，偶尝 1–2 口"
+    },
+    {
+      "categoryId": 13,
+      "category": "水果与加餐",
+      "light": "red",
+      "lightZh": "红",
+      "name": "鲜榨果汁 / NFC 果汁（500 ml）",
+      "energy": "200–250 kcal，无膳食纤维",
+      "note": "游离糖高速冲肝，促脂肪肝与尿酸升高"
+    }
+  ]
+}

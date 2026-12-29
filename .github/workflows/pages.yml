@@ -27,7 +27,7 @@ jobs:
           cache-dependency-path: docs-site/requirements.txt
       - run: pip install -r docs-site/requirements.txt
       - run: python -m unittest discover -s docs-site
-      - run: mkdocs build --strict
+      - run: python tools/build_site.py
         env:
           NO_MKDOCS_2_WARNING: "1"
       - if: github.event_name != 'pull_request'

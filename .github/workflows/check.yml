@@ -22,3 +22,4 @@ jobs:
       - run: ruff check tools docs-site && ruff format --check tools docs-site
       - run: python -m unittest discover -s tools
       - run: python tools/check_book.py --all
+      - run: python tools/build_site.py --check
