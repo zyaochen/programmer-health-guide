@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>程序员的健康指南 · 交互工作台</title>
+  <meta name="description" content="面向久坐、盯屏、作息不规律的软件工程师：先在本地把体检、咖啡与睡眠、外食热量、工位尺寸、运动心率和压力情绪算清楚，再对照公开循证笔记。">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="./">程序员的健康指南</a>
+        <nav class="mode-nav" aria-label="站点模式切换">
+          <a class="mode-link is-active" href="./">交互工作台</a>
+          <a class="mode-link" href="./notes/">公开笔记（电子书）</a>
+        </nav>
+      </div>
+      <div class="topbar-actions">
+        <a class="action-btn" href="https://github.com/zyaochen/programmer-health-guide" target="_blank" rel="noopener">GitHub</a>
+        <button class="action-btn" id="theme-toggle" type="button">暗色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="kicker">纯本地浏览器计算 · 不上传数据 · 对应 18 篇公开循证笔记</p>
+      <h1>先算清自己的数字，再翻背后的医学笔记</h1>
+      <p class="intro-lead">
+        写给久坐、盯屏、作息容易打乱的软件工程师。不用通读整本电子书——直接挑眼下最困扰你的场景输入数字，立刻看结果与风险分流；每条判断下面都有直达链接，随时进<a href="./notes/">公开笔记</a>查论文出处和完整拆解。
+      </p>
+    </section>
+
+    <div class="tabs-bar" role="tablist" aria-label="健康工具切换">
+      <button class="tab-btn is-active" role="tab" data-tab="checkup"><span class="tab-idx">01</span>体检初筛</button>
+      <button class="tab-btn" role="tab" data-tab="sleep"><span class="tab-idx">02</span>咖啡与睡眠</button>
+      <button class="tab-btn" role="tab" data-tab="diet"><span class="tab-idx">03</span>热量与外食红绿灯</button>
+      <button class="tab-btn" role="tab" data-tab="ergo"><span class="tab-idx">04</span>工位与耳机声压</button>
+      <button class="tab-btn" role="tab" data-tab="cardio"><span class="tab-idx">05</span>运动心率与消耗</button>
+      <button class="tab-btn" role="tab" data-tab="mental"><span class="tab-idx">06</span>HRV 与情绪自筛</button>
+    </div>
+
+    <!-- 01 CHECKUP -->
+    <section class="panel is-active" id="panel-checkup">
+      <div class="split">
+        <div class="card">
+          <h2 class="card-title">输入体检单核心项</h2>
+          <p class="card-sub">按 CKD-EPI 2021、non-HDL-C 与 FIB-4 同步计算，留空则跳过该项。</p>
+
+          <div class="section-label">基础信息</div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="ck-sex">性别</label>
+              <select id="ck-sex">
+                <option value="male" selected>男</option>
+                <option value="female">女</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ck-age">年龄 <span class="unit">岁</span></label>
+              <input id="ck-age" type="number" value="35" min="18" max="90">
+            </div>
+          </div>
+
+          <div class="section-label">肾功能</div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="ck-scr">血肌酐 <span class="unit">μmol/L</span></label>
+              <input id="ck-scr" type="number" value="88" step="1" min="20" max="600">
+            </div>
+            <div class="field">
+              <label for="ck-scys">胱抑素 C (可选) <span class="unit">mg/L</span></label>
+              <input id="ck-scys" type="number" value="" placeholder="例 0.82" step="0.01" min="0.3" max="5">
+            </div>
+          </div>
+
+          <div class="section-label">血脂四项 (mmol/L)</div>
+          <div class="field-grid">
+            <div class="field"><label for="ck-tc">总胆固醇 TC</label><input id="ck-tc" type="number" value="5.4" step="0.1"></div>
+            <div class="field"><label for="ck-ldl">LDL-C</label><input id="ck-ldl" type="number" value="3.1" step="0.1"></div>
+            <div class="field"><label for="ck-hdl">HDL-C</label><input id="ck-hdl" type="number" value="1.1" step="0.1"></div>
+            <div class="field"><label for="ck-tg">甘油三酯 TG</label><input id="ck-tg" type="number" value="2.4" step="0.1"></div>
+          </div>
+
+          <div class="section-label">肝功、血糖、尿酸与血压</div>
+          <div class="field-grid cols-3">
+            <div class="field"><label for="ck-ast">AST <span class="unit">U/L</span></label><input id="ck-ast" type="number" value="32"></div>
+            <div class="field"><label for="ck-alt">ALT <span class="unit">U/L</span></label><input id="ck-alt" type="number" value="54"></div>
+            <div class="field"><label for="ck-plt">血小板 <span class="unit">10⁹/L</span></label><input id="ck-plt" type="number" value="220"></div>
+          </div>
+          <div class="field-grid" style="margin-top:10px;">
+            <div class="field"><label for="ck-fpg">空腹血糖 <span class="unit">mmol/L</span></label><input id="ck-fpg" type="number" value="5.7" step="0.1"></div>
+            <div class="field"><label for="ck-ua">血尿酸 <span class="unit">μmol/L</span></label><input id="ck-ua" type="number" value="445" step="1"></div>
+            <div class="field"><label for="ck-sbp">收缩压 <span class="unit">mmHg</span></label><input id="ck-sbp" type="number" value="128"></div>
+            <div class="field"><label for="ck-dbp">舒张压 <span class="unit">mmHg</span></label><input id="ck-dbp" type="number" value="82"></div>
+          </div>
+
+          <div class="preset-row">
+            <button class="chip-btn" type="button" data-ck-preset="typical">示例：35 岁代谢轻偏高</button>
+            <button class="chip-btn" type="button" data-ck-preset="gym">示例：力量训练高肌酐鉴别</button>
+            <button class="chip-btn" type="button" data-ck-preset="female">示例：32 岁女性肌酐 95</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="ck-output"></div>
+          <div class="notes-bridge">
+            <span>背后的指南切点、假警报排查与分龄加项：</span>
+            <div class="bridge-links">
+              <a class="bridge-link" href="./notes/16-annual-checkup-decoding-and-biomarkers/">笔记 16 · 年度体检解读 →</a>
+              <a class="bridge-link" href="./notes/04-metabolic-risks-fatty-liver-and-uric-acid/">笔记 04 · 代谢四高干预 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 SLEEP & CAFFEINE -->
+    <section class="panel" id="panel-sleep">
+      <div class="split">
+        <div>
+          <div class="card">
+            <h2 class="card-title">今日咖啡因摄入</h2>
+            <p class="card-sub">一级消除模型 C(t) = C₀ · 2^(-Δt / t½)，实时画出到睡前的体内残留曲线。</p>
+            <div id="caf-doses"></div>
+            <div class="preset-row">
+              <button class="chip-btn" type="button" data-add-dose="09:30,150,美式 150mg">+ 美式 (150mg)</button>
+              <button class="chip-btn" type="button" data-add-dose="14:30,75,拿铁 75mg">+ 拿铁 (75mg)</button>
+              <button class="chip-btn" type="button" data-add-dose="15:30,170,港式奶茶 170mg">+ 港式奶茶 (170mg)</button>
+              <button class="chip-btn" type="button" data-add-dose="16:00,50,绿茶/乌龙 50mg">+ 茶饮 (50mg)</button>
+            </div>
+            <div class="section-label">代谢与入睡参数</div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="caf-bed">计划入睡时间</label>
+                <input id="caf-bed" type="time" value="23:00">
+              </div>
+              <div class="field">
+                <label for="caf-hl">半衰期 t½ <span class="unit">小时</span></label>
+                <select id="caf-hl">
+                  <option value="3.5">3.5 h（偏快代谢）</option>
+                  <option value="5" selected>5.0 h（成人均值）</option>
+                  <option value="7">7.0 h（偏慢代谢）</option>
+                  <option value="9">9.0 h（口服避孕药/极慢）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">周末社会时差 (Social Jetlag)</h2>
+            <p class="card-sub">对比工作日与休息日的睡眠中点偏移量 ΔMS。</p>
+            <div class="field-grid">
+              <div class="field"><label for="sj-ws">工作日入睡</label><input id="sj-ws" type="time" value="23:30"></div>
+              <div class="field"><label for="sj-ww">工作日醒来</label><input id="sj-ww" type="time" value="07:00"></div>
+              <div class="field"><label for="sj-fs">周末入睡</label><input id="sj-fs" type="time" value="01:30"></div>
+              <div class="field"><label for="sj-fw">周末醒来</label><input id="sj-fw" type="time" value="10:30"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="sleep-output"></div>
+          <div class="notes-bridge">
+            <span>咖啡因衰减、失眠一线 CBT-I 与值班补救：</span>
+            <div class="bridge-links">
+              <a class="bridge-link" href="./notes/06-caffeine-alcohol-and-sleep-hygiene/">笔记 06 · 咖啡因与失眠 →</a>
+              <a class="bridge-link" href="./notes/05-sleep-architecture-and-circadian-rhythm/">笔记 05 · 睡眠架构与晨光 →</a>
+              <a class="bridge-link" href="./notes/07-oncall-shift-and-circadian-recovery/">笔记 07 · 值班与社会时差 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 DIET & DINING -->
+    <section class="panel" id="panel-diet">
+      <div class="split">
+        <div class="card">
+          <h2 class="card-title">代谢与每日热量预算</h2>
+          <p class="card-sub">Mifflin-St Jeor + Hall 动态体重预测 + 聚餐次日储水拆解。</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="dt-sex">性别</label>
+              <select id="dt-sex"><option value="male" selected>男</option><option value="female">女</option></select>
+            </div>
+            <div class="field"><label for="dt-age">年龄 <span class="unit">岁</span></label><input id="dt-age" type="number" value="30" min="18" max="85"></div>
+            <div class="field"><label for="dt-h">身高 <span class="unit">cm</span></label><input id="dt-h" type="number" value="175" min="140" max="210"></div>
+            <div class="field"><label for="dt-w">体重 <span class="unit">kg</span></label><input id="dt-w" type="number" value="78" step="0.5" min="35" max="180"></div>
+          </div>
+          <div class="field-grid" style="margin-top:10px;">
+            <div class="field">
+              <label for="dt-pal">日常活动系数 PAL</label>
+              <select id="dt-pal">
+                <option value="1.2">1.20 · 纯久坐（<4000 步）</option>
+                <option value="1.35">1.35 · 轻度通勤（6000 步）</option>
+                <option value="1.45" selected>1.45 · 步行+每周 2 练</option>
+                <option value="1.6">1.60 · 规律高活跃</option>
+              </select>
+            </div>
+            <div class="field"><label for="dt-bf">体脂率 (可选) <span class="unit">%</span></label><input id="dt-bf" type="number" value="" placeholder="例 26" step="0.5"></div>
+            <div class="field"><label for="dt-def">日均热量缺口 <span class="unit">kcal</span></label><input id="dt-def" type="number" value="400" step="50" min="100" max="800"></div>
+            <div class="field"><label for="dt-prot">蛋白目标 <span class="unit">g/kg</span></label><input id="dt-prot" type="number" value="1.4" step="0.1" min="0.8" max="2.0"></div>
+          </div>
+
+          <div class="section-label">大餐次日涨秤拆解</div>
+          <div class="field-grid cols-3">
+            <div class="field"><label for="dt-sur">超标热量 <span class="unit">kcal</span></label><input id="dt-sur" type="number" value="800" step="100"></div>
+            <div class="field"><label for="dt-gly">多吃碳水 <span class="unit">g</span></label><input id="dt-gly" type="number" value="250" step="20"></div>
+            <div class="field"><label for="dt-na">多摄入钠 <span class="unit">mg</span></label><input id="dt-na" type="number" value="3000" step="200"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div id="diet-output"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">13 类外食红绿灯速查</h2>
+            <p class="card-sub">与公开笔记第 17 篇同源解析，按菜系、红绿灯或关键词即时筛选。</p>
+            <div class="dining-toolbar">
+              <input class="dining-search" id="dining-q" type="text" placeholder="搜菜品、饮品或关键词，例如：拿铁、毛肚、关东煮、猪五花…">
+              <button class="chip-btn is-active" type="button" data-light="all">全部</button>
+              <button class="chip-btn" type="button" data-light="green">绿灯</button>
+              <button class="chip-btn" type="button" data-light="yellow">黄灯</button>
+              <button class="chip-btn" type="button" data-light="red">红灯</button>
+            </div>
+            <div class="preset-row" id="dining-cats" style="margin-bottom:12px;"></div>
+            <div id="dining-tip"></div>
+            <div class="tbl-wrap dining-scroll">
+              <table class="data-tbl dining-tbl">
+                <thead>
+                  <tr><th>灯</th><th>分类</th><th>菜品 / 饮品</th><th>热量参考</th><th>要点</th></tr>
+                </thead>
+                <tbody id="dining-tbody"></tbody>
+              </table>
+            </div>
+            <div class="notes-bridge">
+              <span>完整机制、7 天食谱与外食场景推导：</span>
+              <div class="bridge-links">
+                <a class="bridge-link" href="./notes/01-metabolism-and-energy-budget/">笔记 01 · 能量代谢 →</a>
+                <a class="bridge-link" href="./notes/02-macronutrients-and-glycemic-control/">笔记 02 · 控糖与蛋白 →</a>
+                <a class="bridge-link" href="./notes/03-dining-out-and-workday-eating/">笔记 03 · 外食实战 →</a>
+                <a class="bridge-link" href="./notes/17-health-checklists-and-dining-reference/">笔记 17 · 外食总表 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 ERGO & NOISE -->
+    <section class="panel" id="panel-ergo">
+      <div class="split">
+        <div>
+          <div class="card">
+            <h2 class="card-title">工位几何与颈椎负荷</h2>
+            <p class="card-sub">按身高给出座高、坐/站桌高、屏幕顶边与视距，并核算低头角度对应的颈椎压力。</p>
+            <div class="field-grid">
+              <div class="field"><label for="eg-h">身高 <span class="unit">cm</span></label><input id="eg-h" type="number" value="175" min="145" max="205"></div>
+              <div class="field"><label for="eg-desk">现有固定桌高 <span class="unit">cm</span></label><input id="eg-desk" type="number" value="75" step="0.5"></div>
+            </div>
+            <div class="field" style="margin-top:12px;">
+              <label for="eg-ang">低头看屏角度 <span class="unit" id="eg-ang-val">30°</span></label>
+              <input id="eg-ang" type="range" min="0" max="60" step="5" value="30">
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">耳机音量声压剂量 (NIOSH / WHO)</h2>
+            <p class="card-sub">每高 3 dBA 安全时长减半，对照单日 NIOSH 与每周 WHO-ITU 限额。</p>
+            <div class="field">
+              <label for="ns-dba">聆听声压估算 <span class="unit" id="ns-dba-val">82 dBA</span></label>
+              <input id="ns-dba" type="range" min="65" max="100" step="1" value="82">
+            </div>
+            <div class="field-grid" style="margin-top:12px;">
+              <div class="field"><label for="ns-hrs">每日佩戴 <span class="unit">小时</span></label><input id="ns-hrs" type="number" value="3" step="0.5" min="0" max="16"></div>
+              <div class="field"><label for="ns-days">每周天数 <span class="unit">天</span></label><input id="ns-days" type="number" value="5" min="1" max="7"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="ergo-output"></div>
+          <div class="notes-bridge">
+            <span>座椅四步调节、防干眼与突聋 72 小时就诊窗：</span>
+            <div class="bridge-links">
+              <a class="bridge-link" href="./notes/11-ergonomics-and-workstation-engineering/">笔记 11 · 工位人体工学 →</a>
+              <a class="bridge-link" href="./notes/10-sedentary-hazard-and-mobility-maintenance/">笔记 10 · 久坐与肩颈腰腕 →</a>
+              <a class="bridge-link" href="./notes/12-vision-hearing-and-cognitive-energy/">笔记 12 · 视觉与听力保护 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 CARDIO -->
+    <section class="panel" id="panel-cardio">
+      <div class="split">
+        <div class="card">
+          <h2 class="card-title">心率分区与消耗换算</h2>
+          <p class="card-sub">Tanaka 最大心率 + Karvonen 储备心率（%HRR）区间 + 2024 Compendium METs。</p>
+          <div class="field-grid">
+            <div class="field"><label for="cd-age">年龄 <span class="unit">岁</span></label><input id="cd-age" type="number" value="30" min="18" max="80"></div>
+            <div class="field"><label for="cd-rhr">晨起静息心率 <span class="unit">bpm</span></label><input id="cd-rhr" type="number" value="62" min="38" max="110"></div>
+            <div class="field"><label for="cd-w">体重 <span class="unit">kg</span></label><input id="cd-w" type="number" value="75" step="0.5" min="38" max="160"></div>
+            <div class="field"><label for="cd-kcal">目标消耗 <span class="unit">kcal</span></label><input id="cd-kcal" type="number" value="300" step="50" min="100" max="1000"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="cardio-output"></div>
+          <div class="notes-bridge">
+            <span>Zone 2 与 80/20 配比、每周 2×35 分钟抗阻方案：</span>
+            <div class="bridge-links">
+              <a class="bridge-link" href="./notes/08-aerobic-fitness-and-zone2-vo2max/">笔记 08 · 有氧与 VO2max →</a>
+              <a class="bridge-link" href="./notes/09-strength-training-and-minimal-effective-dose/">笔记 09 · 极简抗阻训练 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 MENTAL & HRV -->
+    <section class="panel" id="panel-mental">
+      <div class="split">
+        <div>
+          <div class="card">
+            <h2 class="card-title">个人 HRV (RMSSD) 基线对照</h2>
+            <p class="card-sub">只和自己的 30 天均值与标准差比，不和别人比绝对值。</p>
+            <div class="field-grid">
+              <div class="field"><label for="hrv-mu">30 天均值 μ <span class="unit">ms</span></label><input id="hrv-mu" type="number" value="55" min="10" max="160"></div>
+              <div class="field"><label for="hrv-sd">30 天标准差 σ <span class="unit">ms</span></label><input id="hrv-sd" type="number" value="8" min="1" max="40"></div>
+              <div class="field"><label for="hrv-td">今日读数 <span class="unit">ms</span></label><input id="hrv-td" type="number" value="44" min="5" max="180"></div>
+              <div class="field"><label for="hrv-rhr">静息心率差 (可选) <span class="unit">bpm</span></label><input id="hrv-rhr" type="number" value="2" step="1" min="-15" max="25"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div id="hrv-output"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">PHQ-9 / GAD-7 匿名本地自筛</h2>
+          <p class="card-sub">过去 2 周内出现频率：0 = 完全没有 · 1 = 几天 · 2 = 一半以上时间 · 3 = 几乎每天。仅作初筛，不构成临床诊断。</p>
+          <div id="screen-summary"></div>
+          <div class="section-label">PHQ-9（情绪与精力，9 题）</div>
+          <div class="q-list" id="phq9-list"></div>
+          <div class="section-label">GAD-7（焦虑与紧绷，7 题）</div>
+          <div class="q-list" id="gad7-list"></div>
+          <div class="preset-row" style="margin-top:12px;">
+            <button class="chip-btn" type="button" id="screen-reset">清空重填</button>
+          </div>
+          <div class="notes-bridge">
+            <span>HPA 轴减压、职业倦怠与专业就诊路径：</span>
+            <div class="bridge-links">
+              <a class="bridge-link" href="./notes/14-stress-physiology-and-burnout-prevention/">笔记 14 · 压力与职业倦怠 →</a>
+              <a class="bridge-link" href="./notes/15-mental-health-screening-and-help-seeking/">笔记 15 · 心理自筛与求助 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLIC NOTES DIRECTORY -->
+    <section class="notes-dir" id="notes-index">
+      <div class="notes-dir-head">
+        <h2>公开笔记目录（电子书）</h2>
+        <p>个人整理并公开维护的 18 篇循证参考资料，建议按需检索，不要求通读。<a href="./notes/">进入完整阅读版 →</a></p>
+      </div>
+      <div class="dir-grid">
+        <div class="dir-group">
+          <h3>01 · 代谢与饮食</h3>
+          <ul>
+            <li><a href="./notes/01-metabolism-and-energy-budget/"><span class="dir-num">01</span>能量代谢基础：BMR、TDEE 与热量预算</a></li>
+            <li><a href="./notes/02-macronutrients-and-glycemic-control/"><span class="dir-num">02</span>宏量营养与控糖：GI/GL 与蛋白质</a></li>
+            <li><a href="./notes/03-dining-out-and-workday-eating/"><span class="dir-num">03</span>外食、食堂与聚餐实战</a></li>
+            <li><a href="./notes/04-metabolic-risks-fatty-liver-and-uric-acid/"><span class="dir-num">04</span>代谢四高：脂肪肝、高尿酸与血脂血压</a></li>
+          </ul>
+        </div>
+        <div class="dir-group">
+          <h3>02 · 作息与睡眠</h3>
+          <ul>
+            <li><a href="./notes/05-sleep-architecture-and-circadian-rhythm/"><span class="dir-num">05</span>睡眠架构与昼夜节律</a></li>
+            <li><a href="./notes/06-caffeine-alcohol-and-sleep-hygiene/"><span class="dir-num">06</span>咖啡因、酒精与入睡困难</a></li>
+            <li><a href="./notes/07-oncall-shift-and-circadian-recovery/"><span class="dir-num">07</span>熬夜、值班与跨时区恢复</a></li>
+          </ul>
+        </div>
+        <div class="dir-group">
+          <h3>03 · 锻炼与体能</h3>
+          <ul>
+            <li><a href="./notes/08-aerobic-fitness-and-zone2-vo2max/"><span class="dir-num">08</span>有氧基础与心肺长寿（Zone 2 / VO2max）</a></li>
+            <li><a href="./notes/09-strength-training-and-minimal-effective-dose/"><span class="dir-num">09</span>抗阻训练与每周 2×35 分钟方案</a></li>
+            <li><a href="./notes/10-sedentary-hazard-and-mobility-maintenance/"><span class="dir-num">10</span>久坐危害与肩颈腰腕保养</a></li>
+          </ul>
+        </div>
+        <div class="dir-group">
+          <h3>04 · 工作与工学</h3>
+          <ul>
+            <li><a href="./notes/11-ergonomics-and-workstation-engineering/"><span class="dir-num">11</span>工位人体工学：桌椅、屏幕与键鼠</a></li>
+            <li><a href="./notes/12-vision-hearing-and-cognitive-energy/"><span class="dir-num">12</span>视觉保护、听力安全与认知精力</a></li>
+            <li><a href="./notes/13-sustainable-pace-and-boundary-engineering/"><span class="dir-num">13</span>可持续研发节奏与习惯设计</a></li>
+          </ul>
+        </div>
+        <div class="dir-group">
+          <h3>05 · 心理与体检</h3>
+          <ul>
+            <li><a href="./notes/14-stress-physiology-and-burnout-prevention/"><span class="dir-num">14</span>压力生理与职业倦怠</a></li>
+            <li><a href="./notes/15-mental-health-screening-and-help-seeking/"><span class="dir-num">15</span>心理健康自筛与专业求助</a></li>
+            <li><a href="./notes/16-annual-checkup-decoding-and-biomarkers/"><span class="dir-num">16</span>年度体检解读与分龄加项</a></li>
+          </ul>
+        </div>
+        <div class="dir-group">
+          <h3>06 · 速查与工具</h3>
+          <ul>
+            <li><a href="./notes/17-health-checklists-and-dining-reference/"><span class="dir-num">17</span>自查总表、外食红绿灯与体检分诊</a></li>
+            <li><a href="./notes/18-health-arithmetic-and-calculator/"><span class="dir-num">18</span>健康公式速查与 tools/arith.py</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>仅供循证健康科普与生活方式参考，不替代执业医师诊疗。心理援助热线：12356 · 急救：120。</span>
+      <span><a href="./notes/">公开笔记</a> · <a href="https://github.com/zyaochen/programmer-health-guide/blob/main/tools/arith.py" target="_blank" rel="noopener">CLI tools/arith.py</a> · MIT</span>
+    </footer>
+  </main>
+
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

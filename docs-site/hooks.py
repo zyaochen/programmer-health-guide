@@ -196,3 +196,76 @@ def on_post_build(config):
         raise ValueError("search worker not found")
     for path in workers:
         path.write_text(_patch_lunr(path.read_text(encoding="utf-8")), encoding="utf-8")
+
+
+# Map each chapter prefix (01..18) to its paired Workbench tab and label.
+CHAPTER_WORKBENCH_TOOL = {
+    "01": ("diet", "热量预算与代谢计算"),
+    "02": ("diet", "热量与蛋白预算"),
+    "03": ("diet", "13 类外食红绿灯与大餐拆解"),
+    "04": ("checkup", "体检单与代谢四高初筛"),
+    "05": ("sleep", "咖啡与睡眠窗口"),
+    "06": ("sleep", "咖啡因半衰期曲线"),
+    "07": ("sleep", "社会时差与值班睡眠窗口"),
+    "08": ("cardio", "运动心率分区与消耗换算"),
+    "09": ("cardio", "运动心率与热量换算"),
+    "10": ("ergo", "颈椎负荷与工位尺寸"),
+    "11": ("ergo", "工位桌椅与屏幕几何计算"),
+    "12": ("ergo", "耳机声压安全剂量 (NIOSH/WHO)"),
+    "13": ("mental", "HRV 基线与情绪自筛"),
+    "14": ("mental", "个人 HRV 基线对照"),
+    "15": ("mental", "PHQ-9 / GAD-7 匿名本地自筛"),
+    "16": ("checkup", "体检单初筛 (eGFR / 血脂 / FIB-4)"),
+    "17": ("diet", "13 类 122 项外食红绿灯速查"),
+    "18": ("checkup", "交互工作台（网页版计算器）"),
+}
+
+H1_PREFIX = re.compile(r"(<h1[^>]*>)\s*[A-Z]+-(\d{2})｜([^｜<]+)｜")
+H2_RUNBOOK = re.compile(r"(<h2[^>]*>第\s*6\s*章\s*·\s*)Runbook([：:])")
+
+
+def _workbench_bar(src_uri):
+    """Build a lightweight bidirectional navigation bar linking back to the Workbench."""
+    name = Path(src_uri).name
+    is_index = name in ("README.md", "index.md")
+    root_rel = "../" if is_index else "../../"
+
+    m = re.match(r"^(\d{2})-", name)
+    if m and m.group(1) in CHAPTER_WORKBENCH_TOOL:
+        tab, label = CHAPTER_WORKBENCH_TOOL[m.group(1)]
+        right = (
+            f'<a class="wb-cta" href="{root_rel}#{tab}">打开对应网页工具：{label} →</a>'
+        )
+    else:
+        right = (
+            '<span class="wb-pills">'
+            f'<a href="{root_rel}#checkup">体检初筛</a>'
+            f'<a href="{root_rel}#sleep">咖啡与睡眠</a>'
+            f'<a href="{root_rel}#diet">外食红绿灯</a>'
+            f'<a href="{root_rel}#ergo">工位与耳机</a>'
+            f'<a href="{root_rel}#cardio">心率分区</a>'
+            f'<a href="{root_rel}#mental">情绪自筛</a>'
+            "</span>"
+        )
+
+    return (
+        '<div class="workbench-bar">'
+        f'<a class="wb-back" href="{root_rel}">← 交互工作台</a>'
+        f"{right}"
+        "</div>\n"
+    )
+
+
+def on_page_content(html, page, config, files):
+    """Clean rendered headings and prepend the bidirectional workbench link bar."""
+
+    def _clean_h1(m):
+        tag, num, stage = m.group(1), m.group(2), m.group(3).strip()
+        kicker = (
+            "公开笔记 · 总览" if num == "00" else f"公开笔记 · {stage} · 第 {num} 篇"
+        )
+        return f'<p class="note-kicker">{kicker}</p>\n{tag}'
+
+    html = H1_PREFIX.sub(_clean_h1, html, count=1)
+    html = H2_RUNBOOK.sub(r"\1自查清单\2", html)
+    return _workbench_bar(page.file.src_uri) + html

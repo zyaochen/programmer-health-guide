@@ -1,8 +1,8 @@
 # Online edition of book/, published to GitHub Pages by .github/workflows/pages.yml.
 # Local preview: pip install -r docs-site/requirements.txt && mkdocs serve
-site_name: 程序员的健康指南
-site_url: https://zyaochen.github.io/programmer-health-guide/
-site_description: 把身体当作 7×24 生产系统来运维：写给程序员的循证、可验算、手绘风健康指南（饮食、作息、锻炼、工作人体工学、心理健康与体检解读）。
+site_name: 程序员的健康指南 · 公开笔记
+site_url: https://zyaochen.github.io/programmer-health-guide/notes/
+site_description: 面向软件工程师的循证健康公开笔记与交互工作台，覆盖代谢饮食、睡眠作息、锻炼、工位人体工学、心理压力与体检解读。
 repo_url: https://github.com/zyaochen/programmer-health-guide
 repo_name: zyaochen/programmer-health-guide
 edit_uri: blob/main/book/

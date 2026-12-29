@@ -133,6 +133,36 @@ class HooksTest(unittest.TestCase):
         self.assertEqual(self.render("`[c](../02-ledger)`"), "`[c](../02-ledger)`")
         self.assertEqual(self.render("[u](https://x.org/a)"), "[u](https://x.org/a)")
 
+    def test_page_content_cleans_h1_and_adds_workbench_bar(self):
+        raw = (
+            '<h1 id="top">HLT-06｜作息与睡眠｜咖啡因、酒精与入睡困难</h1>'
+            '<h2 id="rb">第 6 章 · Runbook：自检清单</h2>'
+        )
+        rendered = hooks.on_page_content(
+            raw,
+            page("06-caffeine-alcohol-and-sleep-hygiene.md"),
+            self.config,
+            self.files,
+        )
+        self.assertIn('href="../../"', rendered)
+        self.assertIn('href="../../#sleep"', rendered)
+        self.assertIn(
+            '<p class="note-kicker">公开笔记 · 作息与睡眠 · 第 06 篇</p>', rendered
+        )
+        self.assertNotIn("HLT-06｜", rendered)
+        self.assertIn("第 6 章 · 自查清单：自检清单", rendered)
+
+    def test_page_content_index_links_one_level_up(self):
+        rendered = hooks.on_page_content(
+            "<h1>HLT-00｜索引｜公开笔记</h1>",
+            page("README.md"),
+            self.config,
+            self.files,
+        )
+        self.assertIn('href="../"', rendered)
+        self.assertIn('href="../#checkup"', rendered)
+        self.assertIn("公开笔记 · 总览", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

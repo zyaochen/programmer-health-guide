@@ -1,10 +1,11 @@
 # 程序员的健康指南
 
-一本写给软件工程师的循证、可验算、手绘风健康手册，覆盖饮食代谢、睡眠作息、科学锻炼、工位人体工学、心理压力与年度体检六个主题。
+写给久坐、盯屏、作息容易打乱的软件工程师：由两部分双向配合组成——
 
-- 全书共 **18 篇**（16 篇核心章节加 2 篇速查与工具索引卷）、**145 张**纯原生手绘风 SVG（每章 8 张加总览 1 张）、**64 个**不重复多画像实战案例、**462 条**同行评审论文与临床指南引用、**284 条**可勾选检查项。
-- 在线阅读：<https://zyaochen.github.io/programmer-health-guide/>
-- 正文入口：[book/README.md](book/README.md)（全书地图与按痛点速读路径）
+1. **交互工作台（在线直达）**：<https://zyaochen.github.io/programmer-health-guide/>
+   纯本地浏览器计算、不上传任何数据，涵盖体检单初筛（eGFR / non-HDL-C / FIB-4）、咖啡因半衰期曲线与社会时差、热量预算与 13 类 122 项外食红绿灯实时筛选、工位桌椅尺寸与耳机声压剂量、运动心率区间，以及 HRV 基线与 PHQ-9/GAD-7 本地自筛。每条结果下方都直连对应的公开笔记章节。
+2. **公开笔记 / 电子书**：<https://zyaochen.github.io/programmer-health-guide/notes/>（源文件在 [book/README.md](book/README.md)）
+   我整理并持续维护的 18 篇循证健康笔记，保留完整医学文献引用、公式推导、多画像示意案例与日常自查项，建议按需检索，不必从头通读。每篇顶部可直接跳回对应的网页计算工具。
 
 ## 六大模块一览
 
@@ -35,26 +36,30 @@ python3 tools/arith.py checkup --sex male --age 35 --scr-umol 88 --tc 5.4 --ldl 
 
 | 路径 | 说明 |
 |---|---|
-| `book/README.md` | HLT-00 全书总览与阅读路径 |
-| `book/NN-slug.md` | 第 01–18 篇正文 |
-| `book/assets/NN-slug/fig-KK.svg` | 145 张已构建的纯原生手绘 SVG 配图（深浅色主题双通） |
-| `figures/NN-slug/KK.json` | 配图 JSON spec，版式与抖动由 `sketch-figure` 引擎确定性生成 |
-| `tools/arith.py`、`tools/test_arith.py` | 12 组健康公式 CLI 计算器与全书算例零漂移单元测试 |
-| `tools/check_book.py`、`tools/build_figures.py` | 书稿门禁校验脚本与手绘 SVG 批量构建脚本 |
-| `mkdocs.yml`、`docs-site/` | MkDocs Material 在线阅读站配置、构建钩子与锁定依赖 |
+| `workbench/` | 根路径 `/` 交互工作台（纯原生 HTML/CSS/JS，`calc.js` 与 `tools/arith.py` 公式一致） |
+| `book/README.md` | 公开笔记总览与按问题查阅路径（发布于 `/notes/`） |
+| `book/NN-slug.md` | 第 01–18 篇公开笔记正文 |
+| `book/assets/NN-slug/fig-KK.svg` | 145 张纯原生 SVG 配图 |
+| `figures/NN-slug/KK.json` | 配图 JSON 规格 |
+| `tools/arith.py`、`tools/test_arith.py` | 12 组健康公式 CLI 计算器与单测 |
+| `tools/build_site.py`、`tools/check_book.py` | 统一站点构建脚本（工作台 + `/notes/` + 旧路径跳转）与书稿校验脚本 |
+| `mkdocs.yml`、`docs-site/` | `/notes/` 公开笔记站点配置、构建钩子与样式 |
 
 ## 本地预览与校验
 
 ```bash
-# 运行全部单元测试（门禁 + 计算器 + 站点钩子）
+# 运行全部单元测试（门禁 + 计算器 + 站点构建与 JS/Python 公式一致测试 + 钩子）
 python3 -m unittest discover -s tools
 python3 -m unittest discover -s docs-site
 
-# 运行全书 19 份 Markdown 门禁校验
+# 运行全书 19 份 Markdown 门禁与外食数据一致性校验
 python3 tools/check_book.py --all
+python3 tools/build_site.py --check
 
-# 本地预览在线阅读站
-pip install -r docs-site/requirements.txt && mkdocs serve
+# 构建统一站点（工作台在 site/，公开笔记在 site/notes/）并本地预览
+pip install -r docs-site/requirements.txt
+python3 tools/build_site.py
+python3 -m http.server -d site 8000
 ```
 
 ## 边界与免责声明
