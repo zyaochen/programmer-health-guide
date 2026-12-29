@@ -1,0 +1,64 @@
+{
+  "type": "decision_tree",
+  "title": "满屏红箭头体检单四级排优先级：先急症假警报再逆转",
+  "subtitle": "面对十几项异常不要从头焦虑到尾：用四级分流漏斗把致命红旗、假警报与可逆代谢项 5 分钟排清",
+  "badge": "报告分诊",
+  "width": 1140,
+  "nodes": [
+    {
+      "id": "p0",
+      "kind": "question",
+      "label": "有无 P0 硬红旗（肉眼血尿、中重度贫血、便潜血+、心率<30、>8mm 肺结节/4B+ 甲状腺）？",
+      "tone": "red"
+    },
+    {
+      "id": "er",
+      "kind": "antipattern",
+      "label": "P0 优先级：2 周内携原片挂三甲对应专科确诊",
+      "detail": "含 FPG>=7.0/HbA1c>=6.5%、BP 持续 >=140/90 或意外减重 >5%：跳过观望，直接进规范临床诊疗",
+      "tone": "red"
+    },
+    {
+      "id": "fake",
+      "kind": "question",
+      "label": "是否属高频假警报（举重后 AST/ALT 升、补肌酸肌酐升、无症状 CA19-9 轻升、Gilbert 胆红素）？",
+      "tone": "amber"
+    },
+    {
+      "id": "recheck",
+      "kind": "recommend",
+      "label": "P1 排雷：停训戒酒 1–2 周复查或加查胱抑素 C + UACR",
+      "detail": "无症状肿瘤标志物轻升 PPV 仅 ~0.9%，先排除炎症与采样误差，遵医嘱复测或针对性影像评估",
+      "tone": "teal"
+    },
+    {
+      "id": "metab",
+      "kind": "question",
+      "label": "是否为可逆代谢/营养项（脂肪肝、高 TG/残粒、FPG 5.6–6.9、高尿酸、缺铁/维 D 低）？",
+      "tone": "blue"
+    },
+    {
+      "id": "rev",
+      "kind": "recommend",
+      "label": "P2 主动逆转：录入 3–5 年纵向表，跑 90–180 天生活/医食闭环",
+      "detail": "算 non-HDL-C、残粒胆固醇与 FIB-4；落实减重 5%–10%、戒糖酒减钠与运动，3–6 个月闭环复查",
+      "tone": "green"
+    },
+    {
+      "id": "watch",
+      "kind": "recommend",
+      "label": "P3 良性定期随访（<6 mm 肺结节、TI-RADS 2–3、BI-RADS 3、运动窦缓）",
+      "detail": "设好日历 6–12 个月同院同机复查提醒，不频繁加照 CT、不每天搜百度制造失眠焦虑",
+      "tone": "purple"
+    }
+  ],
+  "edges": [
+    {"from": "p0", "to": "er", "label": "是（P0 红旗）", "tone": "red"},
+    {"from": "p0", "to": "fake", "label": "否", "tone": "green"},
+    {"from": "fake", "to": "recheck", "label": "是（先排干扰）", "tone": "teal"},
+    {"from": "fake", "to": "metab", "label": "否", "tone": "blue"},
+    {"from": "metab", "to": "rev", "label": "是（可逆主轴）", "tone": "green"},
+    {"from": "metab", "to": "watch", "label": "否（良性随访）", "tone": "purple"}
+  ],
+  "note": "依据 KDIGO 2024、Fleischner 2017、ACR/C-TIRADS、ADA 2025 与中国血脂/早筛指南建立四级报告处理队列。"
+}

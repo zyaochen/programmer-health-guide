@@ -1,0 +1,50 @@
+{
+  "type": "matrix_diff",
+  "title": "三类扩展画像仪表盘对照：25 岁增重、36 岁四高与 45 岁女高管",
+  "subtitle": "在标准 30 岁男 / 28 岁女之外，扩展三套高频差异化画像的 CLI 真实输出与首要瓶颈路由",
+  "badge": "多画像面板",
+  "width": 1220,
+  "name_col_width": 185,
+  "name_col_title": "扩展工程师画像",
+  "columns": ["核心输入参数（CLI 直算）", "真实 CLI 数值快照", "首要高杠杆瓶颈", "跨章执行组合"],
+  "col_weights": [1.25, 1.4, 1.25, 1.0],
+  "rows": [
+    {
+      "name": "画像 C：25 岁偏瘦男",
+      "subtitle": "176 cm / 54 kg · BMI 17.4",
+      "badge": "健康增重",
+      "tone": "blue",
+      "cells": [
+        "bmr: 54kg/176cm/25y M/PAL 1.45；gl: 2520 kcal / 1.6 g/kg",
+        "MSJ BMR 1520 / TDEE 2204；增重目标 ~2520 kcal (+320)；蛋白 86–95 g/d",
+        "1. 脾胃弱靠液态加餐增盈；2. 必配抗阻防长内脏脂",
+        "HLT-01 (5.3) + HLT-02 (4.4) + HLT-09"
+      ]
+    },
+    {
+      "name": "画像 D：36 岁大基数男",
+      "subtitle": "176 cm / 92 kg · BMI 29.7",
+      "badge": "四高+护膝",
+      "tone": "red",
+      "cells": [
+        "bmr: 92kg/腰99；checkup: Scr85/TC5.7/LDL3.4/HDL1.0/TG3.1/AST38/ALT62/PLT210",
+        "MSJ 1845 / WHtR 0.562；eGFR 104.9；non-HDL 4.70 / Remnant 1.30；FIB-4 0.83",
+        "1. 心内/风湿并行控压降酸；2. 零硬跑切 8 周坡度快走",
+        "HLT-04 (5.3) + HLT-08 (4.4) + HLT-16 (5.2)"
+      ]
+    },
+    {
+      "name": "画像 E：45 岁女总监",
+      "subtitle": "163 cm / 60 kg · 围绝经期",
+      "badge": "血脂+骨肌",
+      "tone": "purple",
+      "cells": [
+        "bmr: 60kg/163cm/45y F/PAL 1.45；hr: 45y/RHR 64；checkup: Scr68/TC5.8/LDL3.8/HDL1.4/TG1.3",
+        "MSJ 1233 / TDEE 1788；HRmax 176.5 / Z2 131.5–142.8；eGFR 97.0；non-HDL 4.40；FIB-4 0.94",
+        "1. 查铁蛋白/TSH/血脂与胃肠镜；2. 抗阻保肌保骨拒绝食",
+        "HLT-04 (5.5) + HLT-09 + HLT-11 + HLT-16 (5.3)"
+      ]
+    }
+  ],
+  "note": "所有数值均经 python3 tools/arith.py 本地实测核对，支持 --json 直接并入个人季度健康档案。"
+}

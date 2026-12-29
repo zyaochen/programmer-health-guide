@@ -2,7 +2,7 @@
 
 把身体当作一台需要长期守住 SLO 的 7×24 生产系统来运维。这是一本写给软件工程师的循证、可验算、手绘风健康手册，覆盖饮食代谢、睡眠作息、科学锻炼、工位人体工学、心理压力与年度体检六大模块。
 
-- 全书共 **18 篇**（16 篇核心章节 + 2 篇速查与计算器索引卷），**109 张**纯原生 Excalidraw 手绘涂鸦风 SVG，**429 条**同行评审论文与权威临床指南引用，**216 条**可勾选 Runbook 检查项。
+- 全书共 **18 篇**（16 篇核心章节 + 2 篇速查与计算器索引卷），**145 张**纯原生 Excalidraw 手绘涂鸦风 SVG（每章 8 张 + 总览 1 张），**80 个**多画像实战 Case（涵盖大基数护膝、偏瘦健康增重、女性经期与围绝经期、45+ 岁慢病早筛、996/On-Call/出差酒局与高频踩坑反例），**462 条**同行评审论文与权威临床指南引用，**284 条**可勾选 Runbook 检查项。
 - 在线阅读：<https://zyaochen.github.io/programmer-health-guide/>
 - 正文入口：[`book/README.md`](book/README.md)（HLT-00 全书地图与按痛点速读路径）
 
@@ -37,7 +37,7 @@ python3 tools/arith.py checkup --sex male --age 35 --scr-umol 88 --tc 5.4 --ldl 
 |---|---|
 | `book/README.md` | HLT-00 全书总览与阅读路径 |
 | `book/NN-slug.md` | 第 01–18 篇正文 |
-| `book/assets/NN-slug/fig-KK.svg` | 109 张已构建的纯原生手绘 SVG 配图（深浅色主题双通） |
+| `book/assets/NN-slug/fig-KK.svg` | 145 张已构建的纯原生手绘 SVG 配图（深浅色主题双通） |
 | `figures/NN-slug/KK.json` | 配图 JSON spec，版式与抖动由 `sketch-figure` 引擎确定性生成 |
 | `tools/arith.py`、`tools/test_arith.py` | 12 组健康公式 CLI 计算器与全书算例零漂移单元测试 |
 | `tools/check_book.py`、`tools/build_figures.py` | 书稿门禁校验脚本与手绘 SVG 批量构建脚本 |
@@ -61,7 +61,7 @@ pip install -r docs-site/requirements.txt && mkdocs serve
 
 - 本书内容仅作循证健康科普与个人习惯工程参考，**不构成医学诊断、处方或临床治疗建议**；存在基础疾病、孕期/哺乳期、持续躯体异常或心理危机时，请及时前往正规医疗机构就诊（中国大陆统一心理援助热线：**12356**，紧急情况请拨打 **120**）。
 - 所有数值模型与个体算例均标注了适用前提与参考指南，个体生理参数存在显著差异，需结合真实体检结果与医嘱微调。
-- 手绘配图渲染引擎不包含在本仓库内，全部 109 张成品 SVG 已随正文提交，离线与网页均可直接浏览。
+- 手绘配图渲染引擎不包含在本仓库内，全部 145 张成品 SVG 已随正文提交，离线与网页均可直接浏览。
 
 ## 许可
 

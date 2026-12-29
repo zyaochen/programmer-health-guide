@@ -1,0 +1,67 @@
+{
+  "type": "decision_tree",
+  "title": "半夜痛风发作前 48 小时：先冷敷制动，严禁乱启停降酸药",
+  "subtitle": "区分急诊红旗与居家止损：热敷泡脚与发作期自行启停降尿酸药会加剧剧痛，抗炎药须由医生评估肾胃心风险后开具",
+  "badge": "急性分诊",
+  "width": 1200,
+  "nodes": [
+    {
+      "id": "root",
+      "kind": "question",
+      "label": "半夜足趾突发红肿热痛（48h内）",
+      "detail": "典型第一跖趾关节急性发作，先排急诊红旗",
+      "tone": "blue"
+    },
+    {
+      "id": "q_redflag",
+      "kind": "question",
+      "label": "高热寒战、多关节或重度肾胃病史？",
+      "detail": "急排化脓性关节炎；CKD≥3/胃出血禁自用止痛药",
+      "tone": "purple"
+    },
+    {
+      "id": "q_drug",
+      "kind": "question",
+      "label": "发作期物理处置与用药边界？",
+      "detail": "严守「稳尿酸、慎抗炎、禁热敷」三条边界",
+      "tone": "amber"
+    },
+    {
+      "id": "rec_er",
+      "kind": "recommend",
+      "label": "立刻急诊就医，不等天亮",
+      "detail": "发热寒战排化脓性关节炎；多关节肿痛或肾/胃基础病须急诊规范评估，勿居家硬扛",
+      "tone": "red"
+    },
+    {
+      "id": "rec_home",
+      "kind": "recommend",
+      "label": "居家 48h 止损 + 挂风湿免疫科",
+      "detail": "抬高患肢制动 + 毛巾隔冰冷敷 15 min/次 + 饮白水 2–2.5 L/d + 禁酒禁甜饮；遵医嘱选用抗炎药",
+      "tone": "green"
+    },
+    {
+      "id": "rec_ult",
+      "kind": "recommend",
+      "label": "降酸药不突启不突停，缓解后评估",
+      "detail": "原本规律服药者维持原量不擅停；未服药者待疼痛缓解 2–4 周后查 HLA-B*5801 再按指征慢滴定",
+      "tone": "teal"
+    },
+    {
+      "id": "anti_flare",
+      "kind": "antipattern",
+      "label": "高危反模式：热敷泡脚、乱吃 ULT、猛吞秋水仙碱",
+      "detail": "热水/活血膏药扩血管加重渗出；突发降尿酸诱发溶晶痛；大剂量秋水仙碱腹泻率 76.9% 且有中毒风险",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {"from": "root", "to": "q_redflag", "label": "第一步：急诊红旗筛查", "tone": "purple"},
+    {"from": "root", "to": "q_drug", "label": "第二步：居家与用药边界", "tone": "amber"},
+    {"from": "q_redflag", "to": "rec_er", "label": "任一为「是」", "tone": "red"},
+    {"from": "q_redflag", "to": "rec_home", "label": "均「否」", "tone": "green"},
+    {"from": "q_drug", "to": "rec_ult", "label": "规范稳控路径", "tone": "teal"},
+    {"from": "q_drug", "to": "anti_flare", "label": "常见踩坑红线", "tone": "red"}
+  ],
+  "note": "依据 ACR 2020 痛风指南（FitzGerald et al.）、中国高尿酸与痛风诊疗指南（2019/2026）与 AGREE 试验（Terkeltaub 2010）绘制。"
+}

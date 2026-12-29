@@ -1,0 +1,35 @@
+{
+  "type": "spacetime",
+  "title": "用两周均线反推真实 TDEE，周期对齐避开节食反弹",
+  "subtitle": "以连续两周 7 天移动均重校准真实维护热量，并在黄体期储水窗口用同周期环比拦截误判",
+  "badge": "闭环校准",
+  "width": 1160,
+  "lane_height": 106,
+  "nodes": [
+    {"id": "intake", "label": "饮食与步数日志", "role": "固定输入端", "tone": "blue", "icon": "clock"},
+    {"id": "scale", "label": "晨起 7 天均线", "role": "滤除单日抖动", "tone": "green", "icon": "server"},
+    {"id": "cycle", "label": "经期/水钠周期", "role": "生理水分校验", "tone": "purple", "icon": "bolt"},
+    {"id": "budget", "label": "真实 TDEE 决策", "role": "参数微调引擎", "tone": "amber", "icon": "crown"}
+  ],
+  "events": [
+    {"node": "intake", "t": 0.8, "label": "W1 稳吃 1950 kcal", "tone": "blue", "kind": "dot", "pos": "above"},
+    {"node": "scale", "t": 1.0, "label": "W1 均重 78.10 kg", "tone": "green", "kind": "dot", "pos": "below"},
+    {"node": "scale", "t": 3.4, "label": "W2 均重 77.77 kg", "tone": "green", "kind": "commit", "pos": "above"},
+    {"node": "budget", "t": 5.2, "label": "真 TDEE ≈ 2311 kcal", "tone": "green", "kind": "commit", "pos": "below"},
+    {"node": "cycle", "t": 6.6, "label": "黄体期储水 +1.4 kg", "tone": "amber", "kind": "dot", "pos": "below"},
+    {"node": "budget", "t": 9.5, "label": "守原缺口稳降体脂", "tone": "green", "kind": "commit", "pos": "below"}
+  ],
+  "messages": [
+    {"from": "intake", "to": "scale", "t1": 1.4, "t2": 2.9, "label": "固定步数与摄入 14 天", "tone": "blue"},
+    {"from": "scale", "to": "budget", "t1": 3.8, "t2": 4.9, "label": "ΔW = -0.33 kg/周", "tone": "green"},
+    {"from": "cycle", "to": "scale", "t1": 6.8, "t2": 7.4, "label": "非脂肪水分抬升", "tone": "purple", "dashed": true},
+    {"from": "scale", "to": "budget", "t1": 7.7, "t2": 8.4, "label": "误判砍至 1100 kcal", "tone": "red", "lost": true},
+    {"from": "cycle", "to": "budget", "t1": 8.5, "t2": 9.3, "label": "下月同阶段环比确认", "tone": "teal"}
+  ],
+  "callouts": [
+    {"node": "scale", "t": 2.1, "side": "bottom", "text": "阶段一：固定步数与称重饮食 14 天，分别算第 1 周与第 2 周晨起 7 天均重", "tone": "blue"},
+    {"node": "budget", "t": 5.2, "side": "bottom", "text": "阶段二：真 TDEE = 日均摄入 − (Δ周均重 × 7700 / 7)，无需代谢舱即可校准", "tone": "green"},
+    {"node": "cycle", "t": 8.2, "side": "bottom", "text": "阶段三：黄体期 +1~2 kg 属水钠潴留，拦截砍破 BMR 的盲目节食反弹闭环", "tone": "red"}
+  ],
+  "note": "依据 White et al. (Obstet Gynecol Int 2011) 经期水钠潴留节律与 Hall (Lancet 2011) 能量守恒反推法绘制。"
+}

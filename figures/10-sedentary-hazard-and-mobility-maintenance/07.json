@@ -1,0 +1,57 @@
+{
+  "type": "decision_tree",
+  "title": "急性落枕闪腰前 48 小时：先排马尾神经红旗，再温和活动",
+  "subtitle": "突发僵痛切忌暴力正骨推拿或卧床一周不动，先排急诊神经压迫，再走温和局部热敷与早下床路径",
+  "badge": "48h 分诊",
+  "width": 1140,
+  "nodes": [
+    {
+      "id": "cauda",
+      "kind": "question",
+      "label": "有会阴麻木、大小便失禁/潴留、下肢无力或高热？",
+      "tone": "red"
+    },
+    {
+      "id": "er",
+      "kind": "antipattern",
+      "label": "立刻急诊脊柱外科（怀疑马尾综合征/重度压迫）",
+      "detail": "此属骨科急症黄金窗口，绝对禁止任何按摩、牵引或居家观望，立即前往急诊查 MRI",
+      "tone": "red"
+    },
+    {
+      "id": "radic",
+      "kind": "question",
+      "label": "伴手臂/小腿过电放射麻痛、握力骤降或外伤跌倒？",
+      "tone": "amber"
+    },
+    {
+      "id": "ortho",
+      "kind": "recommend",
+      "label": "停止自练，48 小时内挂骨科/脊柱外科面诊",
+      "detail": "急性神经根受压或外伤须医师体检与影像学排除椎间盘脱出/骨折，禁去非医疗店暴力掰脖子",
+      "tone": "purple"
+    },
+    {
+      "id": "home",
+      "kind": "recommend",
+      "label": "无红旗急性落枕/闪腰：前 48h 温和居家处治",
+      "detail": "避免绝对卧床（卧床反延缓康复），改短时平缓散步 + 表浅热敷 15 min（ACP 2017）；痛甚遵医嘱短期用非处方 NSAIDs",
+      "tone": "green"
+    },
+    {
+      "id": "rehab",
+      "kind": "recommend",
+      "label": "72h 缓解后切回温和活动；>2 周不退转康复科",
+      "detail": "痛感降至 <=3/10 后逐步恢复低负荷步行、下巴后缩与 McGill Big 3；切勿久戴护腰带致核心废用",
+      "tone": "teal"
+    }
+  ],
+  "edges": [
+    {"from": "cauda", "to": "er", "label": "是（急症红旗）", "tone": "red"},
+    {"from": "cauda", "to": "radic", "label": "否", "tone": "green"},
+    {"from": "radic", "to": "ortho", "label": "是（神经/外伤）", "tone": "purple"},
+    {"from": "radic", "to": "home", "label": "否（单纯机械痛）", "tone": "green"},
+    {"from": "home", "to": "rehab", "label": "48–72h 演进", "tone": "teal"}
+  ],
+  "note": "依据 ACP 2017 下腰痛临床指南 (Qaseem et al., Ann Intern Med 2017) 与 WHO 2023 慢性腰痛非手术管理指南整理。"
+}

@@ -1,0 +1,43 @@
+{
+  "type": "evolution_chain",
+  "title": "用 tools/arith.py JSON 管道搭建季度健康监控与趋势复盘",
+  "subtitle": "像运维生产集群一样采集个人健康快照：从首次基线 JSON、季度 diff 到年度体检斜率预警",
+  "badge": "自动化闭环",
+  "width": 1160,
+  "cols": 2,
+  "steps": [
+    {
+      "era": "Step 1 · 建基线快照",
+      "title": "跑通 12 条 --json 命令落盘季度档案",
+      "problem": "零散指标留在微信截图或纸质体检本里，过半年就忘了基线数字",
+      "breakthrough": "将 bmr/sleep/caffeine/ergo/noise/hrv/screen/checkup --json 汇总存入个人季度 JSON 文件",
+      "new_pain": "只记录真实测量值（体重取 7 天均线、血压取 2 周家庭均值），过滤单日噪声",
+      "tone": "blue"
+    },
+    {
+      "era": "Step 2 · 定位 Top 2 瓶颈",
+      "title": "按 P0 急症 → P1 假警报 → P2 代谢排序",
+      "problem": "同时想改 12 个红灯导致第 3 周意志力耗尽全部弃坑",
+      "breakthrough": "先清 P0/P1 红旗（如题 9>=1 或 75 cm 桌耸肩），每季度只主攻 1–2 项 P2 默认项",
+      "new_pain": "用环境默认项与 66 天周期固化，不靠鸡血打卡",
+      "tone": "amber"
+    },
+    {
+      "era": "Step 3 · 季度自动 Diff",
+      "title": "追踪 3–5 年纵向斜率而非单次无箭头",
+      "problem": "FPG 4.8→5.3→5.8 连续三年均未触发国内 6.1 红标却已逼近前期",
+      "breakthrough": "对比跨季度 JSON 里的 WHtR、non-HDL-C、Remnant-C、SE 与 ΔMS 斜率提前拦截漂移",
+      "new_pain": "切忌把单次运动后肌酐或熬夜后 HRV 当作永久趋势误判",
+      "tone": "teal"
+    },
+    {
+      "era": "Step 4 · 闭环复查与校验",
+      "title": "体检前 72h 防污染 + 携纵向表就医",
+      "problem": "体检前一天举铁喝酒造成假性转氨酶/甘油三酯升高，看诊讲不清历史",
+      "breakthrough": "检前 72 h 停大重抗阻、24 h 禁酒，将 3 年纵向趋势带入三甲专科实现高信噪比诊疗",
+      "new_pain": "所有模型均属辅助参考，临床确诊与处方决策始终以执业医师为准",
+      "tone": "green"
+    }
+  ],
+  "note": "仓库自带 python3 -m unittest discover -s tools 单测护栏，确保 12 组子命令公式与全书算例零漂移。"
+}

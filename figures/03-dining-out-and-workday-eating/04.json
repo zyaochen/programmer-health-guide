@@ -76,5 +76,5 @@
       "callout": "周六超标 800 kcal 靠 5 个工作日各留 150 kcal 缓冲即可归零；若放任周末双日 +600 kcal，周盈余达 +1200 kcal"
     }
   ],
-  "note": "依据 Racette et al. (Obesity 2008)、Orsama et al. (Obes Facts 2014) 与 calc/03.py 复算绘制。"
+  "note": "依据 Racette et al. (Obesity 2008)、Orsama et al. (Obes Facts 2014) 与本书复算绘制。"
 }

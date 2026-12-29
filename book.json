@@ -12,11 +12,11 @@
     "工作与工学",
     "心理与体检"
   ],
-  "min_chars": 16000,
-  "max_chars": 48000,
-  "min_figs": 6,
-  "min_refs": 14,
-  "min_runbook_items": 8,
+  "min_chars": 32000,
+  "max_chars": 75000,
+  "min_figs": 8,
+  "min_refs": 16,
+  "min_runbook_items": 12,
   "max_inline_bold": 3,
   "max_contrast": 2
 }
