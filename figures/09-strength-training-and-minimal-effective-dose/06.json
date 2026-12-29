@@ -1,25 +1,91 @@
 {
   "type": "decision_tree",
-  "title": "区分良性 DOMS 与关节神经红旗，按信号即时止损",
+  "title": "区分良性肌肉酸痛与关节神经危险信号，异常即刻停练",
   "subtitle": "肌腹迟发酸痛属于正常适应反馈，关节内锐痛与神经放射痛则是需要立刻熔断的告警",
   "badge": "痛感分诊树",
   "width": 1140,
   "nodes": [
-    {"id": "q1", "kind": "question", "label": "是否发力瞬间锐痛，或痛在关节内/脊柱？"},
-    {"id": "red_stop", "kind": "antipattern", "label": "立即停训：急性关节/神经红旗", "detail": "刺痛、弹响卡锁、关节肿胀或沿肢体放射麻木，立刻中止动作，48h 不缓解就诊骨科/运动医学科", "tone": "red"},
-    {"id": "q2", "kind": "question", "label": "是否训后 24–72 h 肌腹对称酸胀且热身缓解？"},
-    {"id": "ok_doms", "kind": "recommend", "label": "典型良性 DOMS（迟发性肌肉酸痛）", "detail": "陌生离心负荷激活 NGF/GDNF 痛觉敏化，多在 3–7 天自愈；保持轻走动、充足蛋白与睡眠即可", "tone": "green"},
-    {"id": "q3", "kind": "question", "label": "是否剧烈肿硬难行，或伴浓茶色尿？"},
-    {"id": "warn_rhabdo", "kind": "antipattern", "label": "警惕过度负荷或横纹肌溶解红旗", "detail": "若尿色呈浓茶/酱油色或肌群异常肿硬剧痛，立即急诊查肌酸激酶（CK）与肾功能，切勿硬扛", "tone": "red"},
-    {"id": "adj_load", "kind": "recommend", "label": "微调节奏：下练减重 15% 或换肌群", "detail": "下次加足动态热身，保持 1–3 RIR，两周重复适应后 DOMS 显著减轻", "tone": "amber"}
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "是否发力瞬间锐痛，或痛在关节内/脊柱？"
+    },
+    {
+      "id": "red_stop",
+      "kind": "antipattern",
+      "label": "立即停训：急性关节/神经红旗",
+      "detail": "刺痛、弹响卡锁、关节肿胀或沿肢体放射麻木，立刻中止动作，48h 不缓解就诊骨科/运动医学科",
+      "tone": "red"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "是否训后 24–72 h 肌腹对称酸胀且热身缓解？"
+    },
+    {
+      "id": "ok_doms",
+      "kind": "recommend",
+      "label": "典型良性 DOMS（迟发性肌肉酸痛）",
+      "detail": "陌生离心负荷激活 NGF/GDNF 痛觉敏化，多在 3–7 天自愈；保持轻走动、充足蛋白与睡眠即可",
+      "tone": "green"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "是否剧烈肿硬难行，或伴浓茶色尿？"
+    },
+    {
+      "id": "warn_rhabdo",
+      "kind": "antipattern",
+      "label": "警惕过度负荷或横纹肌溶解红旗",
+      "detail": "若尿色呈浓茶/酱油色或肌群异常肿硬剧痛，立即急诊查肌酸激酶（CK）与肾功能，切勿硬扛",
+      "tone": "red"
+    },
+    {
+      "id": "adj_load",
+      "kind": "recommend",
+      "label": "微调节奏：下练减重 15% 或换肌群",
+      "detail": "下次加足动态热身，保持 1–3 RIR，两周重复适应后 DOMS 显著减轻",
+      "tone": "amber"
+    }
   ],
   "edges": [
-    {"from": "q1", "to": "red_stop", "label": "是（急性/关节/放射）", "tone": "red"},
-    {"from": "q1", "to": "q2", "label": "否（非瞬间锐痛）", "tone": "blue"},
-    {"from": "q2", "to": "q3", "label": "是（24–72h 肌腹酸胀）", "tone": "green"},
-    {"from": "q2", "to": "adj_load", "label": "局部单侧肌腱隐痛", "tone": "amber"},
-    {"from": "q3", "to": "ok_doms", "label": "轻中度可正常活动", "tone": "green"},
-    {"from": "q3", "to": "warn_rhabdo", "label": "异常剧痛或浓茶尿", "tone": "red"}
+    {
+      "from": "q1",
+      "to": "red_stop",
+      "label": "是（急性/关节/放射）",
+      "tone": "red"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "否（非瞬间锐痛）",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "是（24–72h 肌腹酸胀）",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "adj_load",
+      "label": "局部单侧肌腱隐痛",
+      "tone": "amber"
+    },
+    {
+      "from": "q3",
+      "to": "ok_doms",
+      "label": "轻中度可正常活动",
+      "tone": "green"
+    },
+    {
+      "from": "q3",
+      "to": "warn_rhabdo",
+      "label": "异常剧痛或浓茶尿",
+      "tone": "red"
+    }
   ],
   "note": "依据 Mizumura & Taguchi (2016) DOMS 机制及临床运动损伤红旗分诊原则绘制；红旗症状请及时就医。"
 }

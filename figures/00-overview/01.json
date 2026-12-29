@@ -1,6 +1,6 @@
 {
   "type": "quorum_ring",
-  "title": "六大健康维度首尾耦合，靠量化监控与低摩擦默认项闭环",
+  "title": "六大健康维度互相牵动，靠量化指标与日常习惯稳住节奏",
   "subtitle": "《程序员的健康指南》18 篇全景阅读地图：从代谢能量输入到年度体检可观测性",
   "badge": "全书地图",
   "width": 1140,
@@ -57,27 +57,67 @@
   "groups": [
     {
       "label": "输入与恢复底座",
-      "members": ["diet", "sleep"],
+      "members": [
+        "diet",
+        "sleep"
+      ],
       "tone": "green"
     },
     {
       "label": "载荷与办公环境",
-      "members": ["fit", "ergo"],
+      "members": [
+        "fit",
+        "ergo"
+      ],
       "tone": "blue"
     },
     {
       "label": "控制面与可观测性",
-      "members": ["mind", "check"],
+      "members": [
+        "mind",
+        "check"
+      ],
       "tone": "amber"
     }
   ],
   "edges": [
-    { "from": "diet", "to": "sleep", "label": "控糖与咖啡因截止", "tone": "green" },
-    { "from": "sleep", "to": "fit", "label": "恢复支撑训练适应", "tone": "purple" },
-    { "from": "fit", "to": "ergo", "label": "微中断抵消久坐", "tone": "blue" },
-    { "from": "ergo", "to": "mind", "label": "边界阻断慢性过载", "tone": "teal" },
-    { "from": "mind", "to": "check", "label": "PHQ-9 与 HRV 预警", "tone": "amber" },
-    { "from": "check", "to": "diet", "label": "年度生化反馈调参", "tone": "red", "dashed": true }
+    {
+      "from": "diet",
+      "to": "sleep",
+      "label": "控糖与咖啡因截止",
+      "tone": "green"
+    },
+    {
+      "from": "sleep",
+      "to": "fit",
+      "label": "恢复支撑训练适应",
+      "tone": "purple"
+    },
+    {
+      "from": "fit",
+      "to": "ergo",
+      "label": "微中断抵消久坐",
+      "tone": "blue"
+    },
+    {
+      "from": "ergo",
+      "to": "mind",
+      "label": "边界阻断慢性过载",
+      "tone": "teal"
+    },
+    {
+      "from": "mind",
+      "to": "check",
+      "label": "PHQ-9 与 HRV 预警",
+      "tone": "amber"
+    },
+    {
+      "from": "check",
+      "to": "diet",
+      "label": "年度生化反馈调参",
+      "tone": "red",
+      "dashed": true
+    }
   ],
   "side_notes": [
     {

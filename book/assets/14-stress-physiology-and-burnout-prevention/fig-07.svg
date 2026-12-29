@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-label="三套高压现场即刻降载剧本：P0 复盘、方案被拒与周日晚焦虑" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-label="三种高压现场即刻降温方案：事故复盘、方案被拒与周日晚焦虑" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 <clipPath id="hc1"><rect x="30.0" y="100.0" width="1140.0" height="36.0" rx="8.0"/></clipPath>
 </defs>
 <rect x="0" y="0" width="1200" height="460" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1180" height="440" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
-<path d="M 31.0 34.4 Q 378.2 30.7, 725.4 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
-<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">三套高压现场即刻降载剧本：P0 复盘、方案被拒与周日晚焦虑</text>
+<path d="M 31.0 34.4 Q 384.0 30.7, 736.9 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">三种高压现场即刻降温方案：事故复盘、方案被拒与周日晚焦虑</text>
 <rect x="1084.2" y="18.0" width="81.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1091.0 17.8 Q 1125.2 17.1, 1158.9 17.6 Q 1165.4 18.4, 1166.1 24.4 Q 1166.6 30.1, 1165.3 37.9 Q 1166.2 43.8, 1159.3 43.5 Q 1124.3 44.2, 1091.1 44.6 Q 1084.0 44.4, 1083.8 37.6 Q 1084.0 32.1, 1083.5 25.0 Q 1084.5 18.4, 1091.1 17.3" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1090.3 17.5 Q 1123.7 18.7, 1158.7 18.7 Q 1165.8 18.9, 1166.3 25.0 Q 1165.5 30.5, 1166.5 37.8 Q 1166.9 44.5, 1160.1 44.1 Q 1125.2 45.6, 1089.7 44.3 Q 1084.6 43.2, 1084.0 38.4 Q 1084.4 32.7, 1084.3 24.2 Q 1084.1 17.4, 1090.7 18.0" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="1125.1" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">现场剧本</text>
 <text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">情绪飙升瞬间大脑前额叶被杏仁核劫持，先用 30 秒生理叹息给自主神经降温，再切认知重评</text>

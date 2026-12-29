@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="632" viewBox="0 0 1180 632" role="img" aria-label="连熬两夜、跨洋早晚会与长途东飞，各有专属光餐锚点" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="632" viewBox="0 0 1180 632" role="img" aria-label="连熬两夜、跨洋早晚会与长途东飞，各有对应的光照进食方案" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 <clipPath id="hc1"><rect x="30.0" y="100.0" width="1120.0" height="36.0" rx="8.0"/></clipPath>
 </defs>
 <rect x="0" y="0" width="1180" height="632" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1160" height="612" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
-<path d="M 31.0 34.4 Q 334.1 31.6, 637.2 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
-<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">连熬两夜、跨洋早晚会与长途东飞，各有专属光餐锚点</text>
+<path d="M 31.0 34.4 Q 371.5 31.6, 712.0 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">连熬两夜、跨洋早晚会与长途东飞，各有对应的光照进食方案</text>
 <rect x="1049.2" y="18.0" width="96.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1056.4 17.7 Q 1097.0 17.9, 1139.0 17.5 Q 1145.6 17.5, 1145.6 24.2 Q 1146.4 30.4, 1145.7 37.5 Q 1145.8 44.0, 1139.4 44.6 Q 1097.0 44.7, 1055.8 43.6 Q 1048.6 43.7, 1048.8 37.9 Q 1048.5 30.2, 1049.7 24.6 Q 1048.6 18.4, 1056.1 18.4" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1056.3 18.5 Q 1097.7 19.1, 1139.6 17.8 Q 1145.8 18.2, 1146.4 24.7 Q 1145.5 30.7, 1145.8 37.6 Q 1146.4 44.8, 1139.1 44.0 Q 1096.5 43.4, 1056.0 43.2 Q 1048.7 43.7, 1048.6 38.0 Q 1048.6 31.1, 1050.0 25.1 Q 1050.0 18.3, 1055.8 17.6" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="1097.6" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">多场景协议</text>
 <text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">把中枢光照 PRC 与外周三餐时钟按场景拆开配置，避免用「白天猛睡」把单次扰动拖成一周节律紊乱</text>

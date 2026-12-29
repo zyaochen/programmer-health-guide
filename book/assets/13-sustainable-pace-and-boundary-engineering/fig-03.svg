@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="642" viewBox="0 0 1140 642" role="img" aria-label="环境默认项比意志力更稳：降好习惯摩擦并抬坏习惯阻力" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="642" viewBox="0 0 1140 642" role="img" aria-label="环境安排比意志力更稳：降低好习惯阻力并抬高坏习惯门槛" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 </defs>
 <rect x="0" y="0" width="1140" height="642" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1120" height="622" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
-<path d="M 31.0 34.4 Q 346.6 30.9, 662.2 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
-<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">环境默认项比意志力更稳：降好习惯摩擦并抬坏习惯阻力</text>
+<path d="M 31.0 34.4 Q 359.0 30.9, 687.1 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">环境安排比意志力更稳：降低好习惯阻力并抬高坏习惯门槛</text>
 <rect x="1009.2" y="18.0" width="96.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1015.4 18.6 Q 1058.2 17.2, 1099.1 18.1 Q 1105.5 18.0, 1106.1 25.0 Q 1106.0 30.4, 1105.6 37.0 Q 1106.1 43.7, 1099.1 43.4 Q 1058.7 43.0, 1016.3 44.7 Q 1009.0 43.8, 1009.1 37.0 Q 1009.6 32.2, 1009.8 24.5 Q 1008.7 18.6, 1016.3 17.7" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1016.4 18.8 Q 1057.8 16.7, 1099.8 18.0 Q 1106.5 18.8, 1106.3 24.8 Q 1105.6 31.0, 1105.7 37.1 Q 1106.8 43.2, 1098.8 44.0 Q 1056.0 45.2, 1015.8 44.9 Q 1008.6 44.6, 1010.1 37.2 Q 1010.5 30.4, 1009.3 24.7 Q 1008.6 18.7, 1014.9 17.1" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="1057.6" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">默认项拓扑</text>
 <text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">用物理布置与数字开关重构选择架构，把健康动作做成低阻力默认路径</text>

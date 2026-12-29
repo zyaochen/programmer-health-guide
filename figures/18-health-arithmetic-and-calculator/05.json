@@ -1,23 +1,92 @@
 {
   "type": "state_machine",
-  "title": "HRV 与心理自筛状态机以第九题红旗为硬覆盖",
+  "title": "HRV 与心理自筛状态机以第九题危险信号为最高优先级",
   "subtitle": "结合个人 30 天 RMSSD 基线 z 值与 PHQ-9/GAD-7 分档触发分级响应（HLT-14..15）",
   "badge": "分诊状态机",
   "width": 1120,
   "row_height": 172,
   "states": [
-    {"id": "green", "label": "GREEN / P4 正常", "sub": "HRV 在 +/-0.5 SD；PHQ-9 0-4", "row": 0, "col": 0, "tone": "green", "icon": "crown"},
-    {"id": "yellow", "label": "YELLOW / P3 警戒", "sub": "z < -0.5 或量表 5-9 分", "row": 0, "col": 1, "tone": "amber", "icon": "clock"},
-    {"id": "red", "label": "RED / P2-P1 评估", "sub": "z < -1.5 或量表 >= 10 分", "row": 1, "col": 1, "tone": "purple", "icon": "bolt"},
-    {"id": "p0", "label": "P0 危机红旗", "sub": "PHQ-9 第 9 题 >= 1 -> 12356", "row": 1, "col": 0, "tone": "red", "icon": "crash"}
+    {
+      "id": "green",
+      "label": "GREEN / P4 正常",
+      "sub": "HRV 在 +/-0.5 SD；PHQ-9 0-4",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "yellow",
+      "label": "YELLOW / P3 警戒",
+      "sub": "z < -0.5 或量表 5-9 分",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "red",
+      "label": "RED / P2-P1 评估",
+      "sub": "z < -1.5 或量表 >= 10 分",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "bolt"
+    },
+    {
+      "id": "p0",
+      "label": "P0 危机红旗",
+      "sub": "PHQ-9 第 9 题 >= 1 -> 12356",
+      "row": 1,
+      "col": 0,
+      "tone": "red",
+      "icon": "crash"
+    }
   ],
   "transitions": [
-    {"from": "green", "to": "yellow", "label": "熬夜/轻度症状", "tone": "amber", "curve": -22},
-    {"from": "yellow", "to": "red", "label": "连续过载/三标尺越线", "tone": "purple", "curve": 52},
-    {"from": "red", "to": "yellow", "label": "降载/专科规范干预", "tone": "green", "style": "dashed", "curve": 52},
-    {"from": "yellow", "to": "green", "label": "2 周复测回 SWC", "tone": "green", "curve": -22},
-    {"from": "yellow", "to": "p0", "label": "第 9 题 >= 1 硬覆盖", "tone": "red", "curve": -16},
-    {"from": "red", "to": "p0", "label": "第 9 题 >= 1 硬覆盖", "tone": "red", "curve": 18}
+    {
+      "from": "green",
+      "to": "yellow",
+      "label": "熬夜/轻度症状",
+      "tone": "amber",
+      "curve": -22
+    },
+    {
+      "from": "yellow",
+      "to": "red",
+      "label": "连续过载/三标尺越线",
+      "tone": "purple",
+      "curve": 52
+    },
+    {
+      "from": "red",
+      "to": "yellow",
+      "label": "降载/专科规范干预",
+      "tone": "green",
+      "style": "dashed",
+      "curve": 52
+    },
+    {
+      "from": "yellow",
+      "to": "green",
+      "label": "2 周复测回 SWC",
+      "tone": "green",
+      "curve": -22
+    },
+    {
+      "from": "yellow",
+      "to": "p0",
+      "label": "第 9 题 >= 1 硬覆盖",
+      "tone": "red",
+      "curve": -16
+    },
+    {
+      "from": "red",
+      "to": "p0",
+      "label": "第 9 题 >= 1 硬覆盖",
+      "tone": "red",
+      "curve": 18
+    }
   ],
   "guards_title": "生理与心理分诊不变量（Safety Guards）",
   "guards": [
