@@ -1,0 +1,25 @@
+{
+  "type": "decision_tree",
+  "title": "按体脂与 BMI 分流：减脂、维稳与增重各守独立预算",
+  "subtitle": "三类程序员（偏瘦肠胃弱、超重/中心脂偏高、正常维稳）的每日热量、蛋白与 NEAT 分流决策",
+  "badge": "三路分流",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "体型与腰高比分流判断"},
+    {"id": "o_gain", "kind": "recommend", "label": "偏瘦增重（+250~350 kcal/d）", "detail": "三正餐七分饱 + 两顿液态高密度加餐 + 每周 3 次抗阻，日步 6000–7500", "tone": "purple"},
+    {"id": "o_cut", "kind": "recommend", "label": "可持续减脂（−300~500 kcal/d）", "detail": "先扩 NEAT 至 7500–9000 步，摄入 ≥ BMR，蛋白 1.6 g/kg，大基数禁硬跑跳", "tone": "green"},
+    {"id": "o_maint", "kind": "recommend", "label": "体成分维稳（摄入 ≈ TDEE）", "detail": "日步 ≥ 7500 + 每周 2 次抗阻；45+ 岁盯紧腰围（男 < 90 / 女 < 85 cm）", "tone": "blue"},
+    {"id": "anti_gain", "kind": "antipattern", "label": "反模式：猛灌奶茶脏增重", "detail": "缺抗阻信号叠加精碳水暴食，多余热量直奔内脏脂肪长肚腩", "tone": "red"},
+    {"id": "anti_cut", "kind": "antipattern", "label": "反模式：跌破 BMR 极端节食", "detail": "1100–1200 kcal 节食触发 RMR 与 NEAT 降载，加班极易暴食反弹", "tone": "red"},
+    {"id": "o_age", "kind": "recommend", "label": "45+ 岁保肌微调：餐后走 15 min", "detail": "对抗每年 0.4%–0.5% 肌肉流失，守住瘦体重与腰高比 < 0.50", "tone": "teal"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_gain", "label": "BMI < 18.5 偏瘦", "tone": "purple"},
+    {"from": "q1", "to": "o_cut", "label": "BMI ≥ 24 或 WHtR ≥ 0.5", "tone": "green"},
+    {"from": "q1", "to": "o_maint", "label": "BMI 18.5–23.9 且正常", "tone": "blue"},
+    {"from": "o_gain", "to": "anti_gain", "label": "避坑红线", "tone": "red"},
+    {"from": "o_cut", "to": "anti_cut", "label": "避坑红线", "tone": "red"},
+    {"from": "o_maint", "to": "o_age", "label": "35/45+ 岁加固", "tone": "teal"}
+  ],
+  "note": "综合 WS/T 428-2013、Slater et al. (Front Nutr 2019) 保守盈余与 Morton et al. (BJSM 2018) 1.6 g/kg 蛋白拐点绘制。"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "decision_tree",
+  "title": "下午晕碳先查餐盘 GL 与睡眠，断碳反弹须回退复合碳水",
+  "subtitle": "针对程序员高频的 14:00 犯困、极端生酮反弹与长期乏力，按因果顺序逐级排障",
+  "badge": "餐盘排障",
+  "width": 1160,
+  "nodes": [
+    {"id": "q1", "kind": "question", "label": "14:00 犯困：午餐是否高 GL 或先吃精碳？"},
+    {"id": "o_gl", "kind": "recommend", "label": "午餐降 GL + 进食顺序 + 餐后走 10–15 min", "detail": "先吃菜肉 5–10 min 再吃 1 捧杂粮饭，停含糖饮；轻走比久坐降餐后血糖 ~17% (Buffey 2022)", "tone": "green"},
+    {"id": "q2", "kind": "question", "label": "是否极端断碳/生酮且出现手抖、易怒或反弹？"},
+    {"id": "o_keto", "kind": "recommend", "label": "停极端断碳，切回每餐 1 拳复合碳水", "detail": "碳水回调至 45%–55%、蛋白稳在 1.2–1.6 g/kg，解除 T3 下调与暴食反扑", "tone": "teal"},
+    {"id": "q3", "kind": "question", "label": "午餐低 GL 且宏量合理，仍持续嗜睡乏力？"},
+    {"id": "o_sleep", "kind": "recommend", "label": "排查睡眠债、呼吸暂停、甲状腺与缺铁贫血", "detail": "优先还清 <7 h 睡眠债；若持续乏力/面色苍白/怕冷，门诊查 TSH、血常规与血清铁蛋白", "tone": "blue"},
+    {"id": "warn", "kind": "antipattern", "label": "反模式：猛灌下午浓美式，或反弹后继续砍碳水", "detail": "15:00 后高咖啡因拖垮深睡放大次日犯困；越饿越砍碳水只会加速深夜报复性进食", "tone": "red"}
+  ],
+  "edges": [
+    {"from": "q1", "to": "o_gl", "label": "是（高 GL 午餐）", "tone": "green"},
+    {"from": "q1", "to": "q2", "label": "否（非高 GL）", "tone": "amber"},
+    {"from": "q2", "to": "o_keto", "label": "是（断碳过头）", "tone": "teal"},
+    {"from": "q2", "to": "q3", "label": "否（宏量合理）", "tone": "blue"},
+    {"from": "q3", "to": "o_sleep", "label": "是（排除饮食因素）", "tone": "blue"},
+    {"from": "o_gl", "to": "warn", "label": "只靠咖啡不改盘", "tone": "red"}
+  ],
+  "note": "依据 Shukla (2015, 2017)、Afaghi (2007)、Buffey (Sports Med 2022)、Iacovides (2022) 与 Crosby (2021)；持续不明乏力须临床评估。"
+}

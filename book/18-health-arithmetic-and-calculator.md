@@ -104,7 +104,7 @@ $ python3 tools/arith.py gl --gi 76 --carb 10.2 --weight 75 --kcal 1800 --protei
   WHO 游离糖上限: <10% = 45.0 g/d | <5% = 22.5 g/d
 ```
 
-若要直接对比等热量（1800 kcal/d）下高蛋白结构（25% P / 45% C / 30% F）与高精制碳水外卖结构（12% P / 60% C / 28% F）的 TEF 差距，只需传入 `--protein-pct` 与 `--carb-pct`，二者 TEF 中值分别为 181.4 kcal 与 142.6 kcal，日均相差 +38.8 kcal（与 `calc/02.py` 完全一致）。
+若要直接对比等热量（1800 kcal/d）下高蛋白结构（25% P / 45% C / 30% F）与高精制碳水外卖结构（12% P / 60% C / 28% F）的 TEF 差距，只需传入 `--protein-pct` 与 `--carb-pct`，二者 TEF 中值分别为 181.4 kcal 与 142.6 kcal，日均相差 +38.8 kcal（与正文第 2 章完全一致）。
 
 ### 1.3 `budget`：周热量均值回归与聚餐次日体重拆解
 
@@ -460,7 +460,15 @@ $ python3 tools/arith.py checkup --age 35 --sex male --scr-umol 115 --scys 0.78 
 
 两位工程师的首要瓶颈完全不同：前者在代谢四高、社会时差与听力负荷；后者生化指标优良，真正高杠杆动作是解决 163 cm 身高面对 75 cm 固定桌的 +10.6 cm 耸肩落差、停掉 17:00 高咖啡因奶茶，并跟进冲刺期轻度焦虑复测。
 
-### 5.4 用 `--json` 把健康算术接入个人日志管道
+### 5.4 三类扩展差异化画像端到端面板与 JSON 季度监控管道
+
+为了覆盖更广泛的体型与年龄边界，再补充三套直接经 `tools/arith.py` 实测复算的扩展画像仪表盘（25 岁 54 kg 偏瘦健康增重男、36 岁 92 kg 四高大基数男、45 岁 60 kg 围绝经期女高管），并与 JSON 自动化季度档案流程串联成闭环：
+
+- **画像 C（25 岁偏瘦健康增重男，176 cm / 54 kg，BMI 17.43，PAL 1.45）**：CLI 实测 Mifflin-St Jeor BMR 1520 kcal/d、TDEE 2204 kcal/d；增重目标设定温和盈余 +320 kcal/d（约 2520 kcal/d）、蛋白质锚定 86–95 g/d，靠液态高密度加餐 + 每周 3 次抗阻把盈余导向肌肉而非内脏脂肪（联动 [HLT-01](./01-metabolism-and-energy-budget.md) 5.3 节与 [HLT-09](./09-strength-training-and-minimal-effective-dose.md)）。
+- **画像 D（36 岁四高大基数架构师，176 cm / 92 kg，腰围 99 cm，BMI 29.70，PAL 1.2）**：CLI 实测 MSJ BMR 1845 kcal/d、WHtR 0.562；`checkup` 输出 `eGFRcr = 104.9`、non-HDL-C 4.70 mmol/L、Remnant-C 1.30 mmol/L、TG/HDL 3.10、FIB-4 0.83（低危）；首要路径是心内/风湿并行控压降酸 + 8 周护膝坡度快走/功率车起步（联动 [HLT-04](./04-metabolic-risks-fatty-liver-and-uric-acid.md) 与 [HLT-08](./08-aerobic-fitness-and-zone2-vo2max.md)）。
+- **画像 E（45 岁围绝经期女性高管，163 cm / 60 kg，BMI 22.58，RHR 64 bpm）**：CLI 实测 MSJ BMR 1233 kcal/d、TDEE 1788 kcal/d、Tanaka HRmax 176.5 bpm（Zone 2 131.5–142.8 bpm）、`eGFRcr = 97.0`、non-HDL-C 4.40 mmol/L、FIB-4 0.94；75 cm 固定桌高出其理想坐姿桌高 10.6 cm；核心路径是排查铁蛋白/TSH/血脂与 45 岁基线胃肠镜，靠抗阻保肌保骨拒绝极端节食。
+
+![三类扩展画像仪表盘对照：25 岁增重、36 岁四高与 45 岁女高管](assets/18-health-arithmetic-and-calculator/fig-07.svg)
 
 所有 12 个子命令均支持 `--json`，输出不含多余装饰字符的标准 UTF-8 JSON，可直接与 `jq` 或本地记录脚本串联，例如每月体检或换季复盘时留存一份个人基线快照：
 
@@ -469,6 +477,8 @@ $ python3 tools/arith.py checkup --age 35 --sex male --scr-umol 115 --scys 0.78 
 python3 tools/arith.py bmr --weight 78 --height 175 --age 30 --sex male --body-fat 26 --waist 91 --pal 1.45 --json
 python3 tools/arith.py checkup --age 30 --sex male --scr-umol 88 --tc 5.4 --ldl 3.1 --hdl 1.1 --tg 2.4 --ast 28 --alt 48 --plt 230 --json
 ```
+
+![用 tools/arith.py JSON 管道搭建季度健康监控与趋势复盘](assets/18-health-arithmetic-and-calculator/fig-08.svg)
 
 ## 第 6 章 · Runbook：用 `tools/arith.py` 搭建个人健康算术运维例行检查
 

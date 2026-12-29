@@ -25,5 +25,5 @@
     {"from": "q4", "to": "a4", "label": "是（含糖或饮酒）", "tone": "green"},
     {"from": "q4", "to": "anti", "label": "四关全放行", "tone": "red"}
   ],
-  "note": "依据 Rolls (2017) 低能密前置饱腹规律、USDA FDC 核校数据与 13 类场景单顿复算（calc/03.py）绘制。"
+  "note": "依据 Rolls (2017) 低能密前置饱腹规律、USDA FDC 核校数据与 13 类场景单顿复算绘制。"
 }

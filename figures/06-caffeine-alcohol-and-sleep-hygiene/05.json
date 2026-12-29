@@ -28,5 +28,5 @@
     "固定锚点：无论昨晚几点睡着，每天起床时间锁定不变（如 07:00），周末亦不后移超过 1 小时",
     "医学禁忌：双相情感障碍、癫痫、重度日间嗜睡或需高危驾驶/机械作业者，须在睡眠专科医生指导下实施"
   ],
-  "note": "依据 Edinger et al. (AASM 2021)、Trauer et al. (2015)、Kyle et al. (Lancet HABIT 2023) 与 calc/06.py 算例绘制。"
+  "note": "依据 Edinger et al. (AASM 2021)、Trauer et al. (2015)、Kyle et al. (Lancet HABIT 2023) 与本书算例绘制。"
 }

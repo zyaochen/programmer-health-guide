@@ -1,0 +1,57 @@
+{
+  "type": "decision_tree",
+  "title": "运动前先过 ACSM 风险筛查，胸闷晕厥立刻熔断就医",
+  "subtitle": "依据 Riebe 等 (ACSM 2015) 预筛三维度：当前活动水平、已知心代谢肾病及红旗症状，决定能否直接启动",
+  "badge": "安全门禁",
+  "width": 1140,
+  "nodes": [
+    {
+      "id": "symp",
+      "kind": "question",
+      "label": "有胸痛胸闷、呼吸困难、晕厥黑矇或心悸？",
+      "tone": "red"
+    },
+    {
+      "id": "stop",
+      "kind": "antipattern",
+      "label": "立刻中止运动，第一时间心内科/急诊评估",
+      "detail": "无论年龄与既往体能，静息或运动诱发胸痛压榨感、头晕黑矇、夜间阵发呼吸困难均属硬红旗",
+      "tone": "red"
+    },
+    {
+      "id": "active",
+      "kind": "question",
+      "label": "近 3 个月是否每周 >=3 天规律运动 >=30 min？",
+      "tone": "blue"
+    },
+    {
+      "id": "dis_inact",
+      "kind": "question",
+      "label": "久坐者有无确诊心血管、糖尿病或慢性肾病？",
+      "tone": "amber"
+    },
+    {
+      "id": "med_clear",
+      "kind": "recommend",
+      "label": "先完成医师医学许可（含心电图/血压评估）",
+      "detail": "40+ 岁久坐合并高血压/糖尿病/肾病者，经医生评估许可后从轻至中等强度渐进起步",
+      "tone": "purple"
+    },
+    {
+      "id": "start_mod",
+      "kind": "recommend",
+      "label": "无需等检查，可直接从轻-中等强度起步",
+      "detail": "先执行 8 周 Zone 2 快走/功率车打底；规律运动且无症状慢病者可安全维持并温和进阶高强度",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {"from": "symp", "to": "stop", "label": "是（任意症状）", "tone": "red"},
+    {"from": "symp", "to": "active", "label": "否（无症状）", "tone": "green"},
+    {"from": "active", "to": "start_mod", "label": "是（规律运动）", "tone": "green"},
+    {"from": "active", "to": "dis_inact", "label": "否（长期久坐）", "tone": "amber"},
+    {"from": "dis_inact", "to": "med_clear", "label": "是（已知慢病）", "tone": "purple"},
+    {"from": "dis_inact", "to": "start_mod", "label": "否（无已知病）", "tone": "green"}
+  ],
+  "note": "依据 Riebe 等 (ACSM Preparticipation Health Screening, MSSE 2015)：筛查旨在消除健康人运动门槛并精准拦截高危人群。"
+}

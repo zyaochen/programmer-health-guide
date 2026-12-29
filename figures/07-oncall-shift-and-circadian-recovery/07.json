@@ -1,0 +1,35 @@
+{
+  "type": "spacetime",
+  "title": "凌晨两点半 P0 告警后，按逐小时剧本 48 小时无痛收敛",
+  "subtitle": "从 02:30 接警到次晚 22:45 提前清债，把光照、咖啡因、进食与短小睡对齐 Process S 动力学",
+  "badge": "P0 剧本",
+  "width": 1180,
+  "lane_height": 98,
+  "nodes": [
+    {"id": "night", "label": "告警夜 T+0", "role": "02:30–07:00", "tone": "red", "icon": "bolt"},
+    {"id": "am", "label": "次晨 T+8", "role": "07:00–13:00", "tone": "amber", "icon": "clock"},
+    {"id": "pm", "label": "午后 T+12", "role": "13:00–18:00", "tone": "blue", "icon": "zzz"},
+    {"id": "rec", "label": "次晚 T+20", "role": "18:00–次晨07:00", "tone": "green", "icon": "crown"}
+  ],
+  "events": [
+    {"node": "night", "t": 1.0, "label": "02:30 极暗屏接警", "tone": "red", "kind": "dot"},
+    {"node": "night", "t": 2.6, "label": "04:00 3min 写记要回睡", "tone": "amber", "kind": "commit"},
+    {"node": "am", "t": 3.4, "label": "07:00 锁起见晨光 20m", "tone": "amber", "kind": "commit"},
+    {"node": "am", "t": 5.0, "label": "09:30 单早杯+延高危变更", "tone": "blue", "kind": "dot"},
+    {"node": "pm", "t": 5.8, "label": "12:15 先菜肉低 GL 午餐", "tone": "teal", "kind": "dot"},
+    {"node": "pm", "t": 6.8, "t2": 7.6, "label": "13:30 20m 黄金小睡", "tone": "blue", "kind": "gc_pause", "pos": "above"},
+    {"node": "pm", "t": 8.4, "label": "15:00 硬截止禁睡禁因", "tone": "red", "kind": "crash"},
+    {"node": "rec", "t": 8.8, "label": "21:30 提前暖光关机", "tone": "teal", "kind": "dot"},
+    {"node": "rec", "t": 10.2, "label": "22:45 睡满 8.25h 收敛", "tone": "green", "kind": "commit"}
+  ],
+  "messages": [
+    {"from": "night", "to": "am", "t1": 2.6, "t2": 3.4, "label": "实睡>=4h 锁锚", "tone": "amber", "dashed": true},
+    {"from": "am", "to": "pm", "t1": 5.0, "t2": 5.8, "label": "控糖降载", "tone": "blue"},
+    {"from": "pm", "to": "rec", "t1": 8.4, "t2": 8.8, "label": "保住 S=0.629", "tone": "green"}
+  ],
+  "callouts": [
+    {"node": "night", "t": 6.8, "text": "反模式：接警夜喝咖啡吃甜宵或白天连睡 3 小时，直接把第二晚拉崩", "side": "top", "tone": "red"},
+    {"node": "rec", "t": 4.2, "text": "若整夜实睡 <2–3 h，改在 12:00 前补 1 次 90 min 完整周期且当日严禁驾车", "side": "bottom", "tone": "amber"}
+  ],
+  "note": "依据 Daan-Borbely 动力学复算：推荐协议下 Day 3 07:00 残余压 S=0.088，48 小时内无缝收敛至基线。"
+}

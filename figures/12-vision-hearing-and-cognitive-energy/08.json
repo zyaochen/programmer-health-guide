@@ -1,0 +1,57 @@
+{
+  "type": "decision_tree",
+  "title": "突发耳鸣或单侧听力骤降抢 72 小时窗口，勿当作上火硬扛",
+  "subtitle": "依据 AAO-HNS 突发性聋指南 (Chandrasekhar 2019)：单侧突发耳闷耳鸣或听不清属于耳科急症，越早诊治预后越好",
+  "badge": "听力红旗",
+  "width": 1140,
+  "nodes": [
+    {
+      "id": "sudden",
+      "kind": "question",
+      "label": "72 小时内突发单侧听力骤降、耳闷堵或尖锐新发耳鸣？",
+      "tone": "red"
+    },
+    {
+      "id": "er_ent",
+      "kind": "antipattern",
+      "label": "立刻耳鼻喉科急诊/门诊查纯音测听（抢黄金救治窗）",
+      "detail": "突发性感音神经性聋（ISSNHL）需尽快排除耵聍栓塞并由医师在黄金期内（最好 72 h–2 周内）评估规范激素等治疗，拖延数周恢复率陡降",
+      "tone": "red"
+    },
+    {
+      "id": "infect",
+      "kind": "question",
+      "label": "伴耳道剧痛、流液渗水、剧烈瘙痒或发热？",
+      "tone": "amber"
+    },
+    {
+      "id": "otitis",
+      "kind": "recommend",
+      "label": "停戴一切入耳耳机，48 小时内耳鼻喉科诊治外耳道炎",
+      "detail": "Kim (2025) 显示 21% 耳机族曾发外耳道炎；勿自行拿棉签深掏或乱滴偏方，由医师耳镜清洁后对症滴耳液",
+      "tone": "purple"
+    },
+    {
+      "id": "chronic",
+      "kind": "recommend",
+      "label": "无红旗但常感听后耳鸣/发闷：立即审计声压剂量",
+      "detail": "核查手机 7 天耳机暴露（锁死 <=75–80 dBA）、通勤开 ANC 降音量、工位换头戴式并执行 60/60 透气",
+      "tone": "green"
+    },
+    {
+      "id": "check",
+      "kind": "recommend",
+      "label": "耳鸣持续 >2 周或吵闹环境听不清人声：约听力评估",
+      "detail": "早期噪声性听损先伤 4 kHz 高频区，定期纯音测听可提前截断不可逆毛细胞损伤",
+      "tone": "teal"
+    }
+  ],
+  "edges": [
+    {"from": "sudden", "to": "er_ent", "label": "是（突聋红旗）", "tone": "red"},
+    {"from": "sudden", "to": "infect", "label": "否", "tone": "green"},
+    {"from": "infect", "to": "otitis", "label": "是（感染红旗）", "tone": "purple"},
+    {"from": "infect", "to": "chronic", "label": "否（慢性过载）", "tone": "green"},
+    {"from": "chronic", "to": "check", "label": "仍持续 >2 周", "tone": "teal"}
+  ],
+  "note": "依据 AAO-HNS Clinical Practice Guideline: Sudden Hearing Loss (Chandrasekhar et al., 2019) 与 WHO-ITU H.870 整理。"
+}

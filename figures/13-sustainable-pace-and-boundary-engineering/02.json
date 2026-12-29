@@ -70,5 +70,5 @@
       ]
     }
   ],
-  "note": "年超额工时按 50 工作周复算（calc/13.py）；相对风险引自 Pega 2021、Descatha 2020、Li 2020、Kivimäki 2015 与 Dembe 2005。"
+  "note": "年超额工时按 50 工作周复算；相对风险引自 Pega 2021、Descatha 2020、Li 2020、Kivimäki 2015 与 Dembe 2005。"
 }

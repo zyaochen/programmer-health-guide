@@ -48,5 +48,5 @@
       "callout": "总睡眠仅少 25%（120 min），但记忆整合与情绪去敏核心窗口 REM 损失超一半（仅余 55 min）"
     }
   ],
-  "note": "示意周期参数校准自 Patel et al. (StatPearls 2024) 成人常模（N1 ~5%、N2 ~45%、N3 ~25%、REM ~25%）与 calc/05.py 输出。"
+  "note": "示意周期参数校准自 Patel et al. (StatPearls 2024) 成人常模（N1 ~5%、N2 ~45%、N3 ~25%、REM ~25%）与本书算例输出。"
 }

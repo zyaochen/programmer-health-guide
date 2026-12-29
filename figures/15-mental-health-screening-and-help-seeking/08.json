@@ -1,0 +1,64 @@
+{
+  "type": "decision_tree",
+  "title": "挑选正规循证心理咨询师四步排雷，避开伪咨询与乱劝停药",
+  "subtitle": "心理咨询市场良莠不齐：先核验分诊边界与流派资质，遇到四大伪咨询红旗立刻终止止损",
+  "badge": "咨询避坑",
+  "width": 1140,
+  "nodes": [
+    {
+      "id": "med",
+      "kind": "question",
+      "label": "PHQ-9/GAD-7 >=10、伴惊恐/早醒或题 9>=1？",
+      "tone": "red"
+    },
+    {
+      "id": "psych",
+      "kind": "recommend",
+      "label": "先赴公立三甲精神科医学评估，再决定是否联合咨询",
+      "detail": "心理咨询师无处方权与医学诊断权；中重度障碍须医生先排除躯体病与双相，再按需配合 CBT",
+      "tone": "blue"
+    },
+    {
+      "id": "cred",
+      "kind": "question",
+      "label": "是否查清受训背景（CBT/ACT/IPT）、伦理注册与持续督导？",
+      "tone": "amber"
+    },
+    {
+      "id": "verify",
+      "kind": "recommend",
+      "label": "核验资质三问：流派、注册系统与每周督导",
+      "detail": "优先三甲医院心理治疗师或中国心理学会注册系统可查成员；警惕仅凭几天速成证上岗者",
+      "tone": "teal"
+    },
+    {
+      "id": "redflag",
+      "kind": "question",
+      "label": "首谈中是否出现劝停处方药、玄学解梦或推销高额预存卡？",
+      "tone": "purple"
+    },
+    {
+      "id": "run",
+      "kind": "antipattern",
+      "label": "立刻终止并换人（典型伪咨询/越界红旗）",
+      "detail": "正规咨询师严守设置边界：绝不擅自让来访者停精神科药、不建立双重私人关系、不制造依赖",
+      "tone": "red"
+    },
+    {
+      "id": "go",
+      "kind": "recommend",
+      "label": "签明确知情同意与阶段目标，4–6 次复盘进展",
+      "detail": "约定每周 1 次、每次 50 min 的可观察目标（如暴露阶梯/认知重构作业），定期共同评估疗效",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {"from": "med", "to": "psych", "label": "是（医学优先）", "tone": "red"},
+    {"from": "med", "to": "cred", "label": "否（轻度/联合）", "tone": "green"},
+    {"from": "cred", "to": "verify", "label": "尚未核查", "tone": "amber"},
+    {"from": "cred", "to": "redflag", "label": "已核查合规", "tone": "teal"},
+    {"from": "redflag", "to": "run", "label": "是（踩红线）", "tone": "red"},
+    {"from": "redflag", "to": "go", "label": "否（安全专业）", "tone": "green"}
+  ],
+  "note": "依据 Cuijpers (World Psychiatry 2023, 409 项 RCT)：结构化 CBT 长期疗效稳健且与药物联合显著优于单药。"
+}
