@@ -1,6 +1,6 @@
 {
   "type": "decision_tree",
-  "title": "半夜痛风发作前 48 小时：先冷敷制动，严禁乱启停降酸药",
+  "title": "半夜痛风发作前 48 小时：先冷敷制动，勿自行启停降酸药",
   "subtitle": "区分急诊红旗与居家止损：热敷泡脚与发作期自行启停降尿酸药会加剧剧痛，抗炎药须由医生评估肾胃心风险后开具",
   "badge": "急性分诊",
   "width": 1200,
@@ -56,12 +56,42 @@
     }
   ],
   "edges": [
-    {"from": "root", "to": "q_redflag", "label": "第一步：急诊红旗筛查", "tone": "purple"},
-    {"from": "root", "to": "q_drug", "label": "第二步：居家与用药边界", "tone": "amber"},
-    {"from": "q_redflag", "to": "rec_er", "label": "任一为「是」", "tone": "red"},
-    {"from": "q_redflag", "to": "rec_home", "label": "均「否」", "tone": "green"},
-    {"from": "q_drug", "to": "rec_ult", "label": "规范稳控路径", "tone": "teal"},
-    {"from": "q_drug", "to": "anti_flare", "label": "常见踩坑红线", "tone": "red"}
+    {
+      "from": "root",
+      "to": "q_redflag",
+      "label": "第一步：急诊红旗筛查",
+      "tone": "purple"
+    },
+    {
+      "from": "root",
+      "to": "q_drug",
+      "label": "第二步：居家与用药边界",
+      "tone": "amber"
+    },
+    {
+      "from": "q_redflag",
+      "to": "rec_er",
+      "label": "任一为「是」",
+      "tone": "red"
+    },
+    {
+      "from": "q_redflag",
+      "to": "rec_home",
+      "label": "均「否」",
+      "tone": "green"
+    },
+    {
+      "from": "q_drug",
+      "to": "rec_ult",
+      "label": "规范稳控路径",
+      "tone": "teal"
+    },
+    {
+      "from": "q_drug",
+      "to": "anti_flare",
+      "label": "常见踩坑红线",
+      "tone": "red"
+    }
   ],
   "note": "依据 ACR 2020 痛风指南（FitzGerald et al.）、中国高尿酸与痛风诊疗指南（2019/2026）与 AGREE 试验（Terkeltaub 2010）绘制。"
 }

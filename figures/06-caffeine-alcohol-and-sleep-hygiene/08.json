@@ -1,6 +1,6 @@
 {
   "type": "decision_tree",
-  "title": "慢性失眠先靠日志与 CBT-I，安眠药与酒精严禁混用",
+  "title": "慢性失眠先靠日志与 CBT-I，安眠药不可与酒精同服",
   "subtitle": "面对连续数周入睡难或早醒，先排除呼吸暂停与情绪障碍，再走一线非药物 CBT-I 与规范医疗评估",
   "badge": "失眠分诊",
   "width": 1140,
@@ -47,11 +47,36 @@
     }
   ],
   "edges": [
-    {"from": "root", "to": "acute", "label": "否（<3 月）", "tone": "green"},
-    {"from": "root", "to": "redflag", "label": "是（慢性）", "tone": "amber"},
-    {"from": "redflag", "to": "clinic", "label": "是（有红旗）", "tone": "blue"},
-    {"from": "redflag", "to": "cbti", "label": "否（原发为主）", "tone": "teal"},
-    {"from": "cbti", "to": "danger", "label": "用药安全铁律", "tone": "red"}
+    {
+      "from": "root",
+      "to": "acute",
+      "label": "否（<3 月）",
+      "tone": "green"
+    },
+    {
+      "from": "root",
+      "to": "redflag",
+      "label": "是（慢性）",
+      "tone": "amber"
+    },
+    {
+      "from": "redflag",
+      "to": "clinic",
+      "label": "是（有红旗）",
+      "tone": "blue"
+    },
+    {
+      "from": "redflag",
+      "to": "cbti",
+      "label": "否（原发为主）",
+      "tone": "teal"
+    },
+    {
+      "from": "cbti",
+      "to": "danger",
+      "label": "用药安全铁律",
+      "tone": "red"
+    }
   ],
-  "note": "依据 AASM 2017/2021 指南、ACP 2016 指南与 HABIT (Lancet 2023)：CBT-I 为一线首选，处方助眠药须严禁混酒。"
+  "note": "依据 AASM 2017/2021 指南、ACP 2016 指南与 HABIT (Lancet 2023)：CBT-I 为一线首选，处方助眠药不可与酒精同服。"
 }

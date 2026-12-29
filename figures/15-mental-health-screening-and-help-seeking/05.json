@@ -2,25 +2,95 @@
   "type": "quorum_ring",
   "mode": "quorum",
   "title": "躯体排雷打底，谈话药物与生活方式四柱协同",
-  "subtitle": "把医学排查、循证心理治疗、规范药物与日常生理支柱拧成合力，避免单点硬扛",
+  "subtitle": "把医学排查、循证心理治疗、规范药物与日常节律结合起来，不必独自承担",
   "badge": "四柱协同",
   "width": 1140,
   "body_height": 470,
   "nodes": [
-    {"id": "mimic", "label": "躯体排雷", "tag": "TSH/铁/B12/维D/OSA", "angle": -90, "tone": "amber", "icon": "clock"},
-    {"id": "psych", "label": "循证心理治疗", "tag": "CBT g=0.79 / ACT", "angle": -18, "tone": "blue", "icon": "crown"},
-    {"id": "med", "label": "规范药物治疗", "tag": "SSRI/SNRI 2–4周", "angle": 54, "tone": "purple", "icon": "bolt"},
-    {"id": "exer", "label": "运动与晨光", "tag": "步行g=-0.62 / 强光", "angle": 126, "tone": "green", "icon": "bolt"},
-    {"id": "sleep", "label": "睡眠与社会联结", "tag": "规律作息 / 真实支持", "angle": 198, "tone": "teal", "icon": "zzz"}
+    {
+      "id": "mimic",
+      "label": "躯体排雷",
+      "tag": "TSH/铁/B12/维D/OSA",
+      "angle": -90,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "psych",
+      "label": "循证心理治疗",
+      "tag": "CBT g=0.79 / ACT",
+      "angle": -18,
+      "tone": "blue",
+      "icon": "crown"
+    },
+    {
+      "id": "med",
+      "label": "规范药物治疗",
+      "tag": "SSRI/SNRI 2–4周",
+      "angle": 54,
+      "tone": "purple",
+      "icon": "bolt"
+    },
+    {
+      "id": "exer",
+      "label": "运动与晨光",
+      "tag": "步行g=-0.62 / 强光",
+      "angle": 126,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "sleep",
+      "label": "睡眠与社会联结",
+      "tag": "规律作息 / 真实支持",
+      "angle": 198,
+      "tone": "teal",
+      "icon": "zzz"
+    }
   ],
   "groups": [
-    {"label": "医院临床主航道", "members": ["mimic", "psych", "med"], "tone": "blue"},
-    {"label": "循证日常增效底座", "members": ["psych", "exer", "sleep"], "tone": "green"}
+    {
+      "label": "医院临床主航道",
+      "members": [
+        "mimic",
+        "psych",
+        "med"
+      ],
+      "tone": "blue"
+    },
+    {
+      "label": "循证日常增效底座",
+      "members": [
+        "psych",
+        "exer",
+        "sleep"
+      ],
+      "tone": "green"
+    }
   ],
   "edges": [
-    {"from": "mimic", "to": "med", "label": "排除模仿病因再定方", "tone": "amber", "curve": 28},
-    {"from": "psych", "to": "med", "label": "中重度联合增效 g=0.51", "tone": "purple", "curve": -22},
-    {"from": "exer", "to": "sleep", "label": "稳固昼夜与慢波睡眠", "tone": "green", "dashed": true, "curve": 16}
+    {
+      "from": "mimic",
+      "to": "med",
+      "label": "排除模仿病因再定方",
+      "tone": "amber",
+      "curve": 28
+    },
+    {
+      "from": "psych",
+      "to": "med",
+      "label": "中重度联合增效 g=0.51",
+      "tone": "purple",
+      "curve": -22
+    },
+    {
+      "from": "exer",
+      "to": "sleep",
+      "label": "稳固昼夜与慢波睡眠",
+      "tone": "green",
+      "dashed": true,
+      "curve": 16
+    }
   ],
   "side_notes": [
     {

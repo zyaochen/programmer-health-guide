@@ -37,7 +37,7 @@ $$
 
 Mifflin-St Jeor（MSJ）[[1]](https://doi.org/10.1093/ajcn/51.2.241)在现代成年人群中误差最窄，作为 `bmr` 计算 $`\text{TDEE} = \text{BMR}_{\text{MSJ}} \times \text{PAL}`$ 的日常基础；Roza-Shizgal（RS）是对 1919 年 Harris-Benedict 的修正，精度约 ±14%[[2]](https://doi.org/10.1093/ajcn/40.1.168)，对久坐偏高体脂者偏高约 4%–5%；若已有稳定体脂估算，Katch-McArdle / Cunningham 方程基于去脂体重可解释 65%–90% 的静息代谢变异[[3]](https://doi.org/10.1093/ajcn/54.6.963)。
 
-减脂推演切忌用 7700 kcal/kg 做多月线性外推。Hall《Lancet》动态模型表明，体重下降会同步降低代谢与活动耗能，稳态斜率约为每变动 100 kJ/d（约 23.90 kcal/d，$`1\text{ kcal}=4.184\text{ kJ}`$）引起 1 kg 体重变化，半衰期约 1 年（365 天），3 年达 95%[[4]](https://pmc.ncbi.nlm.nih.gov/articles/PMC3880593/)：
+做多月减脂推演时，不宜直接用 7700 kcal/kg 做线性外推。Hall《Lancet》动态模型表明，体重下降会同步降低代谢与活动耗能，稳态斜率约为每变动 100 kJ/d（约 23.90 kcal/d，$`1\text{ kcal}=4.184\text{ kJ}`$）引起 1 kg 体重变化，半衰期约 1 年（365 天），3 年达 95%[[4]](https://pmc.ncbi.nlm.nih.gov/articles/PMC3880593/)：
 
 $$
 \Delta W_{\text{steady}} = \frac{\Delta E}{100 / 4.184},\qquad \Delta W_{\text{Hall}}(d) = \Delta W_{\text{steady}} \cdot \left(1 - 2^{-d/365}\right)
@@ -437,7 +437,7 @@ $ python3 tools/arith.py checkup --age 35 --sex male --scr-umol 115 --scys 0.78 
 
 以下为按机制构造的示意场景，数字为算例。
 
-画像参数：30 岁男性后端工程师，身高 175 cm、体重 78 kg、体脂 26%、腰围 91 cm、静息心率 62 bpm、工作日久坐（PAL 1.2），午间常吃白米饭外卖与两杯美式，周末报复性熬夜补觉，通勤无降噪耳机，近期连续发布后 HRV 下滑，年度体检见轻度脂肪肝与高甘油三酯。
+画像参数：30 岁男性后端工程师，身高 175 cm、体重 78 kg、体脂 26%、腰围 91 cm、静息心率 62 bpm、工作日久坐（PAL 1.2），午间常吃白米饭外卖与两杯美式，周末常熬夜再晚起补觉，通勤无降噪耳机，近期连续发布后 HRV 下滑，年度体检见轻度脂肪肝与高甘油三酯。
 
 逐项运行 `tools/arith.py` 12 个子命令后，得到如下端到端全量仪表盘（每个数字均与真实命令行输出逐位对齐）：
 
@@ -501,7 +501,7 @@ python3 tools/arith.py checkup --age 30 --sex male --scr-umol 88 --tc 5.4 --ldl 
 
 ![用 tools/arith.py JSON 管道搭建季度健康监控与趋势复盘](assets/18-health-arithmetic-and-calculator/fig-08.svg)
 
-## 第 6 章 · Runbook：用 `tools/arith.py` 搭建个人健康算术运维例行检查
+## 第 6 章 · Runbook：用 `tools/arith.py` 做个人健康数据定期核对
 
 - [ ] **验证本地工具与单测零漂移**：在仓库根目录运行 `python3 -m unittest discover -s tools`，确认 test_arith.py 与 test_check_book.py 全部通过（0 FAIL），保证计算器与全书 01–16 章口径逐位一致。
 - [ ] **建立季度 BMR 与腰高比基线**：每季度初测空腹体重与脐平腰围，运行 `python3 tools/arith.py bmr --weight <W> --height <H> --age <A> --sex <male|female> --waist <C> --pal <PAL>`，核对 WHtR < 0.5 且减脂摄入不低于 BMR。

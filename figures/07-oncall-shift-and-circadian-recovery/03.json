@@ -1,33 +1,147 @@
 {
   "type": "spacetime",
-  "title": "凌晨告警后锁死起床与短午睡，48 小时阻断双夜连环崩",
+  "title": "凌晨告警后稳住起床与短午睡，48 小时防止连崩两夜",
   "subtitle": "02:30–04:00 线上 P0 告警后，推荐止损协议（B）与午后狂睡 3 小时反模式（A1）的 Process S 轨迹对比",
   "badge": "48h 止损线",
   "width": 1160,
   "lane_height": 98,
   "nodes": [
-    {"id": "pc", "label": "昼夜时钟 C", "role": "SCN / 光照锚定", "tone": "purple", "icon": "clock"},
-    {"id": "pb", "label": "协议 B · 止损", "role": "定起+20m睡+早睡", "tone": "green", "icon": "crown"},
-    {"id": "pa", "label": "反模式 A1", "role": "午后狂补 3 小时", "tone": "red", "icon": "crash"},
-    {"id": "ps", "label": "睡眠压 S", "role": "tau_w=18.2/tau_s=4.2", "tone": "blue", "icon": "zzz"}
+    {
+      "id": "pc",
+      "label": "昼夜时钟 C",
+      "role": "SCN / 光照锚定",
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "pb",
+      "label": "协议 B · 止损",
+      "role": "定起+20m睡+早睡",
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "pa",
+      "label": "反模式 A1",
+      "role": "午后狂补 3 小时",
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "ps",
+      "label": "睡眠压 S",
+      "role": "tau_w=18.2/tau_s=4.2",
+      "tone": "blue",
+      "icon": "zzz"
+    }
   ],
   "events": [
-    {"node": "pb", "t": 1.2, "t2": 2.4, "kind": "gc_pause", "label": "P0 02:30–04:00", "pos": "above", "tone": "amber"},
-    {"node": "pc", "t": 3.5, "kind": "dot", "label": "T+8 07:00 晨光锚定", "tone": "purple"},
-    {"node": "pb", "t": 5.4, "t2": 5.9, "kind": "gc_pause", "label": "20m 小睡", "pos": "above", "tone": "green"},
-    {"node": "pa", "t": 5.6, "t2": 7.3, "kind": "gc_pause", "label": "14:00–17:00 狂睡 3h", "pos": "below", "tone": "red"},
-    {"node": "pb", "t": 8.2, "kind": "dot", "label": "T+16 22:45 速睡", "tone": "green"},
-    {"node": "pa", "t": 9.3, "kind": "crash", "label": "23:30 失眠至 01:00", "tone": "red"}
+    {
+      "node": "pb",
+      "t": 1.2,
+      "t2": 2.4,
+      "kind": "gc_pause",
+      "label": "P0 02:30–04:00",
+      "pos": "above",
+      "tone": "amber"
+    },
+    {
+      "node": "pc",
+      "t": 3.5,
+      "kind": "dot",
+      "label": "T+8 07:00 晨光锚定",
+      "tone": "purple"
+    },
+    {
+      "node": "pb",
+      "t": 5.4,
+      "t2": 5.9,
+      "kind": "gc_pause",
+      "label": "20m 小睡",
+      "pos": "above",
+      "tone": "green"
+    },
+    {
+      "node": "pa",
+      "t": 5.6,
+      "t2": 7.3,
+      "kind": "gc_pause",
+      "label": "14:00–17:00 狂睡 3h",
+      "pos": "below",
+      "tone": "red"
+    },
+    {
+      "node": "pb",
+      "t": 8.2,
+      "kind": "dot",
+      "label": "T+16 22:45 速睡",
+      "tone": "green"
+    },
+    {
+      "node": "pa",
+      "t": 9.3,
+      "kind": "crash",
+      "label": "23:30 失眠至 01:00",
+      "tone": "red"
+    }
   ],
   "messages": [
-    {"from": "pb", "to": "ps", "t1": 3.5, "t2": 4.2, "label": "07:00 S=0.180", "mono": true, "tone": "blue"},
-    {"from": "pb", "to": "ps", "t1": 5.9, "t2": 6.5, "label": "14:00 S=0.399", "mono": true, "tone": "green"},
-    {"from": "pa", "to": "ps", "t1": 7.3, "t2": 7.9, "label": "17:00 S 降至 0.216", "mono": true, "tone": "red", "dashed": true},
-    {"from": "pb", "to": "ps", "t1": 8.2, "t2": 8.8, "label": "22:45 S=0.629 稳态", "mono": true, "tone": "green"},
-    {"from": "pa", "to": "ps", "t1": 8.9, "t2": 9.6, "label": "23:30 S=0.452(-29.4%)", "mono": true, "tone": "red", "dashed": true}
+    {
+      "from": "pb",
+      "to": "ps",
+      "t1": 3.5,
+      "t2": 4.2,
+      "label": "07:00 S=0.180",
+      "mono": true,
+      "tone": "blue"
+    },
+    {
+      "from": "pb",
+      "to": "ps",
+      "t1": 5.9,
+      "t2": 6.5,
+      "label": "14:00 S=0.399",
+      "mono": true,
+      "tone": "green"
+    },
+    {
+      "from": "pa",
+      "to": "ps",
+      "t1": 7.3,
+      "t2": 7.9,
+      "label": "17:00 S 降至 0.216",
+      "mono": true,
+      "tone": "red",
+      "dashed": true
+    },
+    {
+      "from": "pb",
+      "to": "ps",
+      "t1": 8.2,
+      "t2": 8.8,
+      "label": "22:45 S=0.629 稳态",
+      "mono": true,
+      "tone": "green"
+    },
+    {
+      "from": "pa",
+      "to": "ps",
+      "t1": 8.9,
+      "t2": 9.6,
+      "label": "23:30 S=0.452(-29.4%)",
+      "mono": true,
+      "tone": "red",
+      "dashed": true
+    }
   ],
   "callouts": [
-    {"node": "ps", "t": 6.2, "text": "协议 B 次日 07:00 醒后 S=0.088 彻底清债；A1 抽干夜间腺苷压引发第二夜继续失眠。", "side": "bottom", "tone": "green"}
+    {
+      "node": "ps",
+      "t": 6.2,
+      "text": "协议 B 次日 07:00 醒后 S=0.088 彻底清债；A1 抽干夜间腺苷压引发第二夜继续失眠。",
+      "side": "bottom",
+      "tone": "green"
+    }
   ],
   "note": "依据 Daan, Beersma & Borbely (1984) 参数（tau_w=18.2 h, tau_s=4.2 h）由标准库脚本复算绘制。"
 }
